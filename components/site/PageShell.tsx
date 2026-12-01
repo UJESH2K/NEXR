@@ -51,27 +51,31 @@ export function PageShell({
           <RoomSky sky={section.sky} accent={section.accent} />
 
           <header data-tour="page-intro" className="mx-auto max-w-6xl">
-            <p data-route-eyebrow className="t-kicker flex items-center gap-2.5 text-ember-soft">
+            <p data-route-eyebrow className="flex items-center gap-2.5 text-[15px] font-medium text-ember-soft">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ember shadow-[0_0_0_4px_rgb(255_121_1/0.2)]" />
               {eyebrow}
             </p>
-            <div className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-20">
+            <div className="mt-6 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
               <div>
                 {kicker ? (
-                  <p data-route-lede className="t-kicker mb-4 text-bone/60">
+                  <p data-route-lede className="mb-4 text-[clamp(1.05rem,1.6vw,1.3rem)] leading-[1.5] text-bone/60">
                     {kicker}
                   </p>
                 ) : null}
                 <h1
                   data-route-title
-                  className="t-display max-w-[18ch] text-bone"
+                  className="text-balance font-display text-[clamp(2.4rem,5.4vw,4.6rem)] font-semibold leading-[1.04] text-bone"
                 >
                   {title}
                 </h1>
               </div>
               {lede || actions ? (
                 <div className="lg:pb-2">
-                  {lede ? <Lede text={lede} /> : null}
+                  {lede ? (
+                    <p data-route-lede className="max-w-[52ch] text-[15.5px] leading-[1.85] text-sand/75">
+                      {lede}
+                    </p>
+                  ) : null}
                   {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
                 </div>
               ) : null}
@@ -118,24 +122,12 @@ export function PageShell({
   )
 }
 
-/** First sentence large, the rest as supporting text — same words, clearer order. */
-function Lede({ text }: { text: string }) {
-  const m = text.match(/^(.+?[.?!])\s+(.+)$/s)
-  const [lead, rest] = m ? [m[1], m[2]] : [text, '']
-  return (
-    <div data-route-lede className="max-w-[50ch]">
-      <p className="t-lead text-bone/90">{lead}</p>
-      {rest ? <p className="t-body mt-4 text-sand/70">{rest}</p> : null}
-    </div>
-  )
-}
-
 /** A section heading used inside the pages, so every page sets them alike. */
 export function SectionHeading({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <h2
       data-beat-heading
-      className={`t-h2 text-bone ${className}`}
+      className={`text-balance font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-medium leading-[1.1] text-bone ${className}`}
     >
       {children}
     </h2>

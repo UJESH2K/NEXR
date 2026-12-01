@@ -1,6 +1,5 @@
 'use client'
 
-import { FOOTER_BG, FooterBody } from '@/components/site/SiteFooter'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SECTIONS } from '@/lib/sections'
@@ -106,11 +105,6 @@ export function StaticHome() {
           </section>
         )
       })}
-      {/* No WebGL / reduced motion: the site footer is hidden on '/', so the
-          company details are rendered here instead. */}
-      <footer className="pointer-events-auto border-t border-white/10" style={{ backgroundColor: FOOTER_BG }}>
-        <FooterBody />
-      </footer>
     </div>
   )
-}
+}

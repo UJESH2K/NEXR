@@ -1,10 +1,10 @@
 'use client'
 
 import { useRef } from 'react'
-import { beatNav, beatStepper, installBeatStepper, nearestBeat, restProgress } from '@/lib/beatStepper'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { setHomeProgress, syncSnapshot } from '@/lib/scrollStore'
+import { SECTION_COUNT } from '@/lib/sections'
+import { SECTION_REST_POINT, setHomeProgress, syncSnapshot } from '@/lib/scrollStore'
 import { useScrollApi } from '@/lib/ScrollProvider'
 
 /**
@@ -44,9 +44,16 @@ export function HomeScrollDriver() {
           // Nearest rest point, not "the next one": snapping forward on a small
           // upward scroll is the classic way a snapped page starts fighting the
           // person using it.
-          // Only matters for a dragged scrollbar now — wheel, touch and keys
-          // go through the beat stepper, which always lands on a rest point.
-          snapTo: (value: number) => (beatStepper.animating ? value : restProgress(nearestBeat(value))),
+          snapTo: (value: number) => {
+            const nearest = Math.round(value * SECTION_COUNT - SECTION_REST_POINT)
+            const clamped = Math.min(Math.max(nearest, 0), SECTION_COUNT - 1)
+            const rest = (clamped + SECTION_REST_POINT) / SECTION_COUNT
+            // The very top is a resting place of its own: the page loads there
+            // and beat 01 is already in the frame, with the NEXR wordmark
+            // behind the figure until the scroll carries it off.
+            if (clamped === 0 && value < rest / 2) return 0
+            return rest
+          },
           delay: 0.12,
           duration: { min: 0.45, max: 0.9 },
           ease: 'power2.inOut',
@@ -63,17 +70,7 @@ export function HomeScrollDriver() {
       // otherwise leave the trigger sized against a stale document height.
       ScrollTrigger.refresh()
 
-      // One gesture = one beat. See lib/beatStepper.ts.
-      const stepper = lenis
-        ? installBeatStepper(lenis, () => document.getElementById('home-footer-sheet'))
-        : null
-      if (stepper) beatNav.goTo = stepper.goTo
-
-      return () => {
-        trigger.kill()
-        stepper?.destroy()
-        beatNav.goTo = null
-      }
+      return () => trigger.kill()
     },
     { dependencies: [lenis] },
   )

@@ -15,15 +15,16 @@ import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CARDS } from './cards'
-import { beatNav, beatStepper, restProgress } from './beatStepper'
 import { consumeReturnIntent, rememberSection } from './returnStore'
 import {
+  SECTION_REST_POINT,
   clamp01,
   resetScrollState,
   scroll,
   scrollCommands,
   syncSnapshot,
 } from './scrollStore'
+import { SECTION_COUNT } from './sections'
 import { usePointer } from './usePointer'
 import { useReducedMotion } from './useReducedMotion'
 
@@ -85,10 +86,6 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       wheelMultiplier: 0.9,
       touchMultiplier: 1.4,
       autoRaf: false,
-      // On the home route every wheel/touch event goes to the beat stepper
-      // first (one gesture = one beat). Elsewhere this is a pass-through.
-      virtualScroll: (data) =>
-        beatStepper.intercept ? beatStepper.intercept(data as Parameters<NonNullable<typeof beatStepper.intercept>>[0]) : true,
     })
     instance.on('scroll', ScrollTrigger.update)
 
@@ -279,7 +276,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
         // Straight to the beat's rest point rather than an animated scroll:
         // easing through five beats they did not ask to see again is exactly
         // the trip this feature exists to save them.
-        lenis?.scrollTo(restProgress(returnTo) * span, {
+        lenis?.scrollTo(((returnTo + SECTION_REST_POINT) / SECTION_COUNT) * span, {
           immediate: true,
           force: true,
         })
@@ -327,16 +324,11 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
    */
   const goToSection = useCallback(
     (index: number) => {
-      // Same rest point and pacing as a scroll step, so a jump from the
-      // navigator lands on a settled pose exactly like scrolling there does.
-      if (beatNav.goTo) {
-        beatNav.goTo(index)
-        return
-      }
       const span =
         document.documentElement.scrollHeight - window.innerHeight
       if (span <= 0) return
-      lenis?.scrollTo(restProgress(index) * span, { duration: 1.7, force: true })
+      const target = ((index + 0.55) / SECTION_COUNT) * span
+      lenis?.scrollTo(target, { duration: 1.6 })
     },
     [lenis],
   )

@@ -10,7 +10,6 @@ export const belief: ExploreTopic = {
   lede:
     'We all experience life differently. So why should the way we approach well-being be any different? We believe everyone deserves a way to begin that feels comfortable, personal, and right for them.',
   hero: '/models/imgs/art/approach.webp',
-  heroRef: 'BEL-00',
   face: '/brand/melo/face-2.webp',
   accent: '#ff8118',
   tint: ['#a25f20', '#321c08'],
@@ -18,7 +17,6 @@ export const belief: ExploreTopic = {
   chapters: [
     {
       id: 'one-size',
-      media: { ref: 'BEL-01', shape: '4:3' },
       heading: 'The way forward isn’t one-size-fits-all',
       paragraphs: [
         'Some people are ready to talk. Others need time, privacy, or a different way to explore what they’re experiencing. When well-being follows just one path, too many people can be left feeling that it isn’t for them.',
@@ -27,7 +25,6 @@ export const belief: ExploreTopic = {
     },
     {
       id: 'changes-everything',
-      media: { ref: 'BEL-02', shape: '4:3', src: '/models/imgs/art/vr-left.webp' },
       heading: 'A belief that changes everything',
       paragraphs: [
         'Wellbeing shouldn’t come with a prescribed starting point. It should give people the freedom to find what feels right for them, at their own pace and on their own terms.',
@@ -37,7 +34,6 @@ export const belief: ExploreTopic = {
     },
     {
       id: 'brought-to-life',
-      media: { ref: 'BEL-03', shape: '16:9' },
       heading: 'How does NEXR bring this belief to life?',
       paragraphs: [
         'NEXR brings together immersive VR experiences, anonymous access, and expert guidance to make well-being feel more personal, private, and approachable.',

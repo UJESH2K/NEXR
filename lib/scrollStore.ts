@@ -62,8 +62,6 @@ export const scroll = {
   /** 0..1 asset load progress, and whether the load curtain has lifted. */
   loadProgress: 0,
   entered: false,
-  /** True once the character has rendered a few frames (shaders warm). */
-  sceneReady: false,
   /** Whether the ambient bed is audible. Written by the HUD's sound toggle. */
   audioOn: false,
 

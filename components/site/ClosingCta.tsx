@@ -44,10 +44,10 @@ export function ClosingCta({
         />
         <div className="grid gap-10 md:grid-cols-[1.2fr_auto] md:items-end">
           <div>
-            <h2 className="t-h2 max-w-[18ch] font-semibold text-bone">
+            <h2 className="max-w-[18ch] text-balance font-display text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-[1.08] text-bone">
               {CLOSING.heading}
             </h2>
-            <p className="t-body mt-5 max-w-[58ch] text-sand/80">
+            <p className="mt-5 max-w-[58ch] text-[15px] leading-[1.8] text-sand/75">
               {CLOSING.body}
             </p>
           </div>

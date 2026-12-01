@@ -12,7 +12,6 @@ import { SkipLink } from '@/components/site/SkipLink'
 import { SiteGuide } from '@/components/site/SiteGuide'
 import { ScrollProvider } from '@/lib/ScrollProvider'
 import { CONTACT_EMAIL } from '@/lib/contact'
-import { COMPANY } from '@/lib/content/company'
 import { SITE_NAME, SITE_URL, clamp } from '@/lib/seo'
 import './globals.css'
 
@@ -138,16 +137,6 @@ const ORGANISATION_JSON_LD = {
   url: SITE_URL,
   logo: `${SITE_URL}/brand/meloworld-mark.webp`,
   email: CONTACT_EMAIL,
-  legalName: COMPANY.legalName,
-  telephone: COMPANY.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'No. 57, 2nd Block, BTM Layout 4th Stage, near RTO Circle, Arekere',
-    addressLocality: 'Bengaluru',
-    addressRegion: 'Karnataka',
-    postalCode: '560076',
-    addressCountry: 'IN',
-  },
 }
 
 // themeColor lives here rather than in metadata — Next moved it in v14.
