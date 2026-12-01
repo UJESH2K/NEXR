@@ -14,7 +14,7 @@
  *
  * The line under the door is the home page's own opening headline.
  */
-const LINE = ['Step', 'into', 'wellbeing.', 'On', 'your', 'terms.']
+const LINE = ['Heading', '1']
 
 export function Curtain() {
   return (

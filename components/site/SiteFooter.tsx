@@ -33,23 +33,23 @@ import HalftoneWordmarkFooter from '@/components/ui/halftone-wordmark-footer'
  */
 
 const ROOMS = [
-  { label: 'The Gap', href: '/explore/gap' },
-  { label: 'Belief', href: '/explore/belief' },
-  { label: 'MeloWorld', href: '/explore/meloworld' },
-  { label: 'VR Wellness', href: '/explore/vr-wellness' },
+  { label: 'Subpage 1', href: '/explore/gap' },
+  { label: 'Subpage 2', href: '/explore/belief' },
+  { label: 'Subpage 3', href: '/explore/meloworld' },
+  { label: 'Subpage 4', href: '/explore/vr-wellness' },
 ]
 
 const COMPANY = [
-  { label: 'Explore', href: '/explore' },
-  { label: 'Our Approach', href: '/approach' },
-  { label: 'Trust', href: '/trust' },
-  { label: 'Let’s Talk', href: '/contact' },
+  { label: 'Subpage 8', href: '/explore' },
+  { label: 'Subpage 5', href: '/approach' },
+  { label: 'Subpage 6', href: '/trust' },
+  { label: 'Subpage 7', href: '/contact' },
 ]
 
 const AUDIENCES = [
-  { label: 'Workplaces', href: '/explore/vr-wellness#workplaces' },
-  { label: 'Educational Institutions', href: '/explore/vr-wellness#education' },
-  { label: 'Healthcare Providers', href: '/explore/vr-wellness#healthcare' },
+  { label: 'Heading 1', href: '/explore/vr-wellness#workplaces' },
+  { label: 'Heading 2', href: '/explore/vr-wellness#education' },
+  { label: 'Heading 3', href: '/explore/vr-wellness#healthcare' },
 ]
 
 /** The footer's own ground — the halftone band is painted to match it. */
@@ -155,7 +155,7 @@ export function SiteFooter() {
             </Link>
 
             <p className="mt-7 max-w-[24ch] font-display text-[clamp(1.35rem,2.2vw,1.7rem)] leading-[1.25] text-bone/85">
-              Step into wellbeing. On your terms.
+              Text 1
             </p>
 
             <div className="mt-8 flex flex-col items-start gap-4">
@@ -178,10 +178,10 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3">
-            <Column heading="Rooms" links={ROOMS} />
-            <Column heading="NEXR" links={COMPANY} />
+            <Column heading="Heading 1" links={ROOMS} />
+            <Column heading="Heading 2" links={COMPANY} />
             <div className="col-span-2 sm:col-span-1">
-              <Column heading="Who it’s for" links={AUDIENCES} />
+              <Column heading="Heading 3" links={AUDIENCES} />
             </div>
           </nav>
         </div>

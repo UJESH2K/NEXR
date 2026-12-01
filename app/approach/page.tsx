@@ -7,8 +7,8 @@ import { PageShell, SectionHeading } from '@/components/site/PageShell'
 import { Contrast, FeatureLink, PillarTabs } from '@/components/site/PageBlocks'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Our Approach',
-  description: APPROACH.lede,
+  title: 'Subpage 5',
+  description: 'Text 1',
   path: '/approach',
   image: '/models/imgs/OurApproach.png',
 })

@@ -124,7 +124,7 @@ export function BeatAside({
         {/* A plain list, not cards: three doors, one hairline apart. The
             heading says they open; the arrow on each row is the handle. */}
         <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.28em] text-bone/55">
-          Who it is for <span className="text-ember-soft/90">&middot; pick one to explore</span>
+          Heading 1 <span className="text-ember-soft/90">&middot; Text 1</span>
         </p>
 
         <ul className="border-t border-bone/15">

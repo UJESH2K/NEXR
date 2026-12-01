@@ -87,31 +87,31 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NEXR — Step into wellbeing. On your terms.',
+    default: 'NEXR — Section 1',
     // Pages pass a bare name ("MeloWorld") and get the brand added here, so
     // the suffix is written once instead of on every route.
     template: `%s — ${SITE_NAME}`,
   },
   description: clamp(
-    'Experience a more private way to prioritize your well-being through immersive VR experiences and anonymous access to expert support, all designed around you.',
+    'Text 1',
   ),
   applicationName: SITE_NAME,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
-    title: 'NEXR — Step into wellbeing. On your terms.',
+    title: 'NEXR — Section 1',
     description: clamp(
-      'Experience a more private way to prioritize your well-being through immersive VR experiences and anonymous access to expert support, all designed around you.',
+      'Text 1',
     ),
     url: SITE_URL,
     images: [{ url: '/models/imgs/gap.png' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NEXR — Step into wellbeing. On your terms.',
+    title: 'NEXR — Section 1',
     description: clamp(
-      'Experience a more private way to prioritize your well-being through immersive VR experiences and anonymous access to expert support, all designed around you.',
+      'Text 1',
     ),
     images: ['/models/imgs/gap.png'],
   },

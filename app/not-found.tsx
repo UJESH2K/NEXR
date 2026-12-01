@@ -8,11 +8,11 @@ import { PageShell } from '@/components/site/PageShell'
 export default function NotFound() {
   return (
     <PageShell
-      eyebrow="Page not found"
+      eyebrow="Subpage 9"
       beatId="nexr"
       image="/models/imgs/art/approach.webp"
-      title="This page doesn’t exist."
-      lede="The link may be out of date. Head back to the experience, or pick a room to explore."
+      title="Heading 1"
+      lede="Text 1"
       closing={false}
       actions={
         <Link href="/explore" className="btn-primary">

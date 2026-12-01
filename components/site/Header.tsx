@@ -14,14 +14,14 @@ import { openContactModal } from '@/lib/contactModalStore'
 // Approach | Trust.
 const NAV: NavItem[] = [
   {
-    label: 'Explore',
+    label: 'Subpage 8',
     href: '/explore',
     match: (p) => p === '/explore' || p === '/explore/gap' || p === '/explore/belief',
   },
-  { label: 'MeloWorld', href: '/explore/meloworld' },
-  { label: 'VR Wellness', href: '/explore/vr-wellness' },
-  { label: 'Approach', href: '/approach' },
-  { label: 'Trust', href: '/trust' },
+  { label: 'Subpage 3', href: '/explore/meloworld' },
+  { label: 'Subpage 4', href: '/explore/vr-wellness' },
+  { label: 'Subpage 5', href: '/approach' },
+  { label: 'Subpage 6', href: '/trust' },
 ]
 
 const isActive = (item: NavItem, pathname: string) =>

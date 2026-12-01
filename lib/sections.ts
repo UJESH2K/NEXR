@@ -103,14 +103,13 @@ export type Section = {
 export const SECTIONS: Section[] = [
   {
     id: 'nexr',
-    word: 'NEXR',
+    word: 'Section 1',
     // 01 / NEXR. The opening beat, and now the first thing on the page: the
     // held title frame that used to sit above it has been removed, so this is
     // where the visit starts.
-    headline: 'Step into wellbeing. On your terms.',
-    body:
-      'Experience a more private way to prioritize your well-being through immersive VR experiences and anonymous access to expert support, all designed around you.',
-    cta: { label: 'Explore NEXR', route: '/explore' },
+    headline: 'Heading 1',
+    body: 'Text 1',
+    cta: { label: 'Explore', route: '/explore' },
     images: ['/models/imgs/gap.webp'],
     sky: ['#9f6021', '#311c08'],
     fog: '#84501d',
@@ -118,12 +117,11 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'meloworld',
-    word: 'MeloWorld',
+    word: 'Section 2',
     // 02 / MELOWORLD.
-    headline: 'A safe space to begin with',
-    body:
-      'Share what’s on your mind in an immersive VR environment, speak with professionals through virtual characters, and get guidance anonymously, without the pressure of revealing your identity or fear of being judged.',
-    cta: { label: 'Explore Meloworld', route: '/explore/meloworld' },
+    headline: 'Heading 2',
+    body: 'Text 2',
+    cta: { label: 'Explore', route: '/explore/meloworld' },
     images: ['/models/imgs/meloworld.webp'],
     mark: '/brand/meloworld-mark.webp',
     sky: ['#a25f20', '#321c08'],
@@ -142,28 +140,27 @@ export const SECTIONS: Section[] = [
      * a phone), with their copy unchanged apart from the renamed first tile.
      */
     id: 'vr-wellness',
-    word: 'VR Wellness',
-    headline: 'A new way to face what life brings.',
-    body:
-      'Explore immersive VR experiences designed to help you practice relaxation, build confidence, and develop emotional resilience in a guided virtual environment.',
+    word: 'Section 3',
+    headline: 'Heading 3',
+    body: 'Text 3',
     tiles: [
       {
-        title: 'Workplaces',
-        body: 'Create more approachable ways for employees to explore wellbeing, build healthier habits and access professional support.',
+        title: 'Heading 3.1',
+        body: 'Text 3.1',
         href: '/explore/vr-wellness#workplaces',
       },
       {
-        title: 'Educational Institutes',
-        body: 'Give students safe, engaging ways to understand their wellbeing, build emotional skills and access support when they need it.',
+        title: 'Heading 3.2',
+        body: 'Text 3.2',
         href: '/explore/vr-wellness#education',
       },
       {
-        title: 'Healthcare',
-        body: 'Extend the toolkit available to mental health professionals with immersive environments and digital experiences that can complement existing care.',
+        title: 'Heading 3.3',
+        body: 'Text 3.3',
         href: '/explore/vr-wellness#healthcare',
       },
     ],
-    cta: { label: 'Explore Solutions', route: '/explore/vr-wellness' },
+    cta: { label: 'Explore', route: '/explore/vr-wellness' },
     images: ['/models/imgs/vrworld.webp'],
     sky: ['#a65f20', '#341c08'],
     fog: '#89501c',
@@ -171,13 +168,12 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'approach',
-    word: 'Our Approach',
+    word: 'Section 4',
     // 04 / OUR APPROACH.
-    kicker: 'Wellbeing doesn’t need another rulebook.',
-    headline: 'Different people. Different needs. A more human approach.',
-    body:
-      'Not everyone finds support in the same way. We combine immersive VR experiences, anonymity, and expert guidance to give people more choice in how they engage with wellbeing. Less pressure to take a prescribed path. More freedom to find what feels right for them.',
-    cta: { label: 'Discover Our Approach', route: '/approach' },
+    kicker: 'Subheading 4',
+    headline: 'Heading 4',
+    body: 'Text 4',
+    cta: { label: 'Explore', route: '/approach' },
     images: ['/models/imgs/OurApproach.webp'],
     sky: ['#a95e1f', '#361c08'],
     fog: '#8c4f1c',
@@ -185,12 +181,11 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'trust',
-    word: 'Built on Trust',
+    word: 'Section 5',
     // 05 / BUILT ON TRUST.
-    headline: 'Feel safe enough to take the first step.',
-    body:
-      'Your wellbeing journey should begin with comfort, not concern. NEXR brings together anonymous access, immersive virtual spaces, and expert guidance to help you explore what’s on your mind without the pressure of being judged or sharing more than you’re comfortable with.',
-    cta: { label: 'Our Standards', route: '/trust' },
+    headline: 'Heading 5',
+    body: 'Text 5',
+    cta: { label: 'Explore', route: '/trust' },
     images: ['/models/imgs/clinicallygrounded.webp'],
     sky: ['#ad5d1f', '#381c08'],
     fog: '#8f4f1c',
@@ -198,16 +193,15 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'contact',
-    word: 'Let’s Talk',
+    word: 'Section 6',
     // 06 / LET'S TALK.
-    headline: 'Make space for a better kind of wellbeing',
-    body:
-      'Discover how NEXR brings immersive VR experiences, anonymous access, and expert guidance together to make wellbeing more private, engaging, and accessible across workplaces, educational institutions, and healthcare settings.',
+    headline: 'Heading 6',
+    body: 'Text 6',
     // The script gives this beat a headline, a body and a call to action and
     // nothing else, so that is all it carries. The flag only tells BeatAside
     // to draw that call to action as the closing card.
     closing: true,
-    cta: { label: 'Book A Demo', route: '/contact' },
+    cta: { label: 'Contact', route: '/contact' },
     images: ['/models/imgs/letsconnect.webp'],
     sky: ['#b05c1e', '#391c08'],
     fog: '#924e1b',

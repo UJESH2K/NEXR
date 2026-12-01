@@ -8,8 +8,8 @@ import { PageShell, SectionHeading } from '@/components/site/PageShell'
 import { SafeguardList } from '@/components/site/PageBlocks'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Built on Trust',
-  description: TRUST.lede,
+  title: 'Subpage 6',
+  description: 'Text 1',
   path: '/trust',
   image: '/models/imgs/clinicallygrounded.png',
 })

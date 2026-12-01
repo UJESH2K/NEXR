@@ -7,16 +7,16 @@ import { PageShell, SectionHeading } from '@/components/site/PageShell'
 import { DemoForm } from '@/components/site/PageBlocks'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Book A Demo',
-  description: CLOSING.body,
+  title: 'Subpage 7',
+  description: 'Text 1',
   path: '/contact',
   image: '/models/imgs/letsconnect.png',
 })
 
 const SETTINGS = [
-  { label: 'Workplaces', icon: BriefcaseBusiness, href: '/explore/vr-wellness#workplaces' },
-  { label: 'Educational Institutions', icon: GraduationCap, href: '/explore/vr-wellness#education' },
-  { label: 'Healthcare Providers', icon: Stethoscope, href: '/explore/vr-wellness#healthcare' },
+  { label: 'Heading 3', icon: BriefcaseBusiness, href: '/explore/vr-wellness#workplaces' },
+  { label: 'Heading 4', icon: GraduationCap, href: '/explore/vr-wellness#education' },
+  { label: 'Heading 5', icon: Stethoscope, href: '/explore/vr-wellness#healthcare' },
 ]
 
 /**
@@ -26,7 +26,7 @@ const SETTINGS = [
 export default function ContactPage() {
   return (
     <PageShell
-      eyebrow="Let’s Talk"
+      eyebrow="Subpage 7"
       beatId="contact"
       image="/models/imgs/art/approach.webp"
       title={CLOSING.heading}
@@ -35,7 +35,7 @@ export default function ContactPage() {
     >
       <section data-route-beat className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
         <div>
-          <SectionHeading>Book A Demo</SectionHeading>
+          <SectionHeading>Heading 2</SectionHeading>
           <ul className="mt-8 space-y-3">
             {SETTINGS.map(({ label, icon: Icon, href }) => (
               <li key={label} data-beat-item>

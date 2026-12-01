@@ -657,7 +657,7 @@ export function ExploreExperience({
       <section data-explore-block className="room-section">
         <div className="flex flex-col gap-5 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:justify-between">
           <h2 data-explore-lead className="font-display text-[clamp(1.4rem,2.4vw,1.9rem)] text-bone">
-            Keep exploring
+            Heading 9
           </h2>
           <ul className="flex flex-wrap gap-3">
             {topic.deeper.map((link) => (

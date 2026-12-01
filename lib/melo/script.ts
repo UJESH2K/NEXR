@@ -72,40 +72,40 @@ export type RouteContext = {
  * list of three is.
  */
 export const AUDIENCES = (sectionById('vr-wellness').tiles ?? []).map((t) => ({ label: t.title, href: t.href }))
-export const AUDIENCE_LABEL = 'Who It’s For'
+export const AUDIENCE_LABEL = 'Heading 1'
 
 const BACK_STEP: TourStep = {
   target: '[data-tour="header-back"]',
-  title: 'Back',
-  text: 'Takes you back to the exact moment you left the story on the home page.',
+  title: 'Heading 1',
+  text: 'Text 1',
   pose: EXPRESSION.point,
 }
 
 const HOME_STEP: TourStep = {
   target: '[data-tour="header-home"]',
-  title: 'Home',
-  text: 'Starts the story on the home page again from the beginning.',
+  title: 'Heading 2',
+  text: 'Text 2',
   pose: EXPRESSION.point,
 }
 
 const DEMO_STEP: TourStep = {
   target: '[data-tour="header-demo"]',
-  title: 'Get in touch',
-  text: 'This button is on every page. Use it whenever you want to talk to the team or book a demo.',
+  title: 'Heading 3',
+  text: 'Text 3',
   pose: EXPRESSION.offer,
 }
 
 const MENU_STEP: TourStep = {
   target: '[data-tour="header-menu"]',
-  title: 'Every page',
-  text: 'Open the menu to jump to any page on the site.',
+  title: 'Heading 4',
+  text: 'Text 4',
   pose: EXPRESSION.point,
 }
 
 const MELO_STEP: TourStep = {
   target: '[data-tour="melo"]',
-  title: 'Any time you need me',
-  text: 'Tap me for the next part, a way back to where you were, or to start over.',
+  title: 'Heading 5',
+  text: 'Text 5',
   pose: EXPRESSION.connect,
 }
 
@@ -116,8 +116,8 @@ const MELO_STEP: TourStep = {
  */
 export const WELCOME_STEP: TourStep = {
   target: '[data-tour="melo"]',
-  title: "Hi, I'm Melo",
-  text: "There's a lot on this page, so let me show you around. It only takes a moment, and you can skip at any point.",
+  title: 'Heading 6',
+  text: 'Text 6',
   pose: EXPRESSION.hello,
 }
 
@@ -126,23 +126,23 @@ function roomTour(topic: ExploreTopic): TourStep[] {
   const steps: TourStep[] = [
     {
       target: '[data-tour="room-intro"]',
-      title: topic.word,
-      text: 'Each part of the story on the home page opens into a room like this one. This is where it is told in full.',
+      title: 'Heading 7',
+      text: 'Text 7',
       pose: EXPRESSION.point,
     },
   ]
   if (topic.chapters.length) {
     steps.push({
       target: '[data-tour="room-chapters"]',
-      title: 'In this room',
-      text: 'These are the chapters. Tap one to jump straight to it.',
+      title: 'Heading 8',
+      text: 'Text 8',
       pose: EXPRESSION.explain,
     })
   }
   steps.push(BACK_STEP, HOME_STEP, MENU_STEP, DEMO_STEP, {
     target: '[data-tour="room-next"]',
-    title: 'Next room',
-    text: `At the end of the room, carry on to ${next.word}, or step back to the one before.`,
+    title: 'Heading 9',
+    text: 'Text 9',
     pose: EXPRESSION.offer,
   })
   steps.push(MELO_STEP)
@@ -152,8 +152,8 @@ function roomTour(topic: ExploreTopic): TourStep[] {
 const PAGE_TOUR: TourStep[] = [
   {
     target: '[data-tour="page-intro"]',
-    title: 'This page',
-    text: 'Start here, then scroll down to read on.',
+    title: 'Heading 10',
+    text: 'Text 10',
     pose: EXPRESSION.point,
   },
   BACK_STEP,
@@ -166,8 +166,8 @@ const PAGE_TOUR: TourStep[] = [
 const INDEX_TOUR: TourStep[] = [
   {
     target: '[data-tour="explore-list"]',
-    title: 'Every room',
-    text: 'One room for each part of the story. Point at a name to preview it, then pick one to start reading.',
+    title: 'Heading 11',
+    text: 'Text 11',
     pose: EXPRESSION.point,
   },
   BACK_STEP,
@@ -182,16 +182,16 @@ type PageEntry = { label: string; message: string; pose: MeloPose }
 /** Messages here are the pages' own headlines, not new copy. */
 const PAGES: Record<string, PageEntry> = {
   '/approach': {
-    label: 'Our Approach',
+    label: 'Subpage 5',
     message: APPROACH.title,
     pose: 2,
   },
   '/trust': {
-    label: 'Built on Trust',
+    label: 'Subpage 6',
     message: TRUST.title,
     pose: 4,
   },
-  '/contact': { label: 'Let’s Talk', message: CLOSING.headline, pose: 6 },
+  '/contact': { label: 'Subpage 7', message: CLOSING.headline, pose: 6 },
 }
 
 export function routeContext(pathname: string): RouteContext {
@@ -218,8 +218,8 @@ export function routeContext(pathname: string): RouteContext {
     return {
       key: 'page:/explore',
       pose: 1,
-      label: 'Explore',
-      message: 'Pick a room to start reading.',
+      label: 'Subpage 8',
+      message: 'Text 1',
       room: null,
       next: { href: `/explore/${EXPLORE_TOPICS[0].slug}`, label: `Start with ${EXPLORE_TOPICS[0].word}` },
       isLast: false,
@@ -249,7 +249,7 @@ export function arrivalBubble(ctx: RouteContext): MeloBubble {
     id: 'arrival',
     kind: 'arrival',
     pose: ctx.pose,
-    label: `You're in ${ctx.label}`,
+    label: ctx.label,
     text: ctx.message,
     // One way straight to the three audience pages, from every page that is
     // not already one of them.
@@ -277,7 +277,7 @@ export function connectBubble(id: string, kind: MeloBubble['kind'] = 'nudge'): M
     id,
     kind,
     pose: EXPRESSION.connect,
-    label: "Hey! Let's connect",
+    label: 'Heading 12',
     text: CLOSING.note,
     actions: [
       { label: CLOSING.action, kind: 'contact' },
@@ -306,7 +306,7 @@ export function idleBubble(ctx: RouteContext, chapterId: string | null, count: n
         id: `idle-chapter-${upcoming.id}`,
         kind: 'nudge',
         pose: EXPRESSION.think,
-        label: 'Next in this room',
+        label: 'Heading 13',
         text: upcoming.navLabel ?? upcoming.heading,
         actions: [
           { label: 'Take me there', kind: 'scroll', target: `#${upcoming.id}` },
@@ -324,7 +324,7 @@ export function idleBubble(ctx: RouteContext, chapterId: string | null, count: n
       id: 'idle-next',
       kind: 'nudge',
       pose: EXPRESSION.offer,
-      label: 'Still with me?',
+      label: 'Heading 14',
       text: ctx.next.label.replace('Continue to', 'Up next:'),
       actions: [
         { label: 'Continue', kind: 'href', href: ctx.next.href },
@@ -338,8 +338,8 @@ export function idleBubble(ctx: RouteContext, chapterId: string | null, count: n
     id: 'idle-help',
     kind: 'nudge',
     pose: EXPRESSION.hello,
-    label: 'Still with me?',
-    text: 'I can show you around this page, or take you to the next part.',
+    label: 'Heading 15',
+    text: 'Text 15',
     actions: [
       { label: 'Show me around', kind: 'tour' },
       { label: 'Not now', kind: 'dismiss' },
@@ -356,7 +356,7 @@ export function endBubble(ctx: RouteContext): MeloBubble | null {
     id: 'end',
     kind: 'nudge',
     pose: EXPRESSION.offer,
-    label: `That's ${ctx.label}`,
+    label: ctx.label,
     text: ctx.next.label.replace('Continue to', 'Up next:'),
     actions: [
       { label: 'Continue', kind: 'href', href: ctx.next.href },
@@ -373,7 +373,7 @@ export function quoteBubble(ctx: RouteContext): MeloBubble | null {
     id: 'quote',
     kind: 'nudge',
     pose: EXPRESSION.connect,
-    label: "Let's connect",
+    label: 'Heading 16',
     text: CLOSING.note,
     actions: [
       { label: CLOSING.action, kind: 'contact' },
