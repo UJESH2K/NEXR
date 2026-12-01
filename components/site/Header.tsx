@@ -30,12 +30,6 @@ const isActive = (item: NavItem, pathname: string) =>
 export function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const comingSoonRoute =
-    pathname === '/explore' ||
-    pathname.startsWith('/explore/') ||
-    pathname === '/approach' ||
-    pathname === '/trust' ||
-    pathname === '/contact'
 
   // On the home route the header floats over a full-bleed 3D room, so it drops
   // its bar entirely — a rule and a blurred panel across the top would cut the
@@ -58,8 +52,6 @@ export function Header() {
       document.body.style.overflow = previous
     }
   }, [open])
-
-  if (comingSoonRoute) return null
 
   return (
     <header
