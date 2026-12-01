@@ -69,6 +69,7 @@ function Character({ reduced }: { reduced: boolean }) {
   const mixerRef = useRef<AnimationMixer | null>(null)
   const groupRef = useRef<Group>(null)
   const durationRef = useRef(LAST_POSE_FRAME / FPS)
+  const readyFrames = useRef(0)
   const poseRef = useRef(0)
   const pathname = usePathname()
 
@@ -193,6 +194,14 @@ function Character({ reduced }: { reduced: boolean }) {
     const normalised = clamp01(poseRef.current / (SECTION_COUNT - 1))
     const first = FIRST_POSE_FRAME / FPS
     mixer.setTime(first + normalised * (durationRef.current - first))
+
+    // Tell the load curtain the figure has actually been drawn a few times —
+    // i.e. its shaders are compiled and uploaded — so the door never opens
+    // onto a scene that is still stalling on its first frames.
+    if (!scroll.sceneReady) {
+      readyFrames.current += 1
+      if (readyFrames.current > 4) scroll.sceneReady = true
+    }
   })
 
   return (

@@ -1,16 +1,13 @@
 import type { Metadata } from 'next'
-
+import { ComingSoon } from '@/components/site/ComingSoon'
 import { pageMeta } from '@/lib/seo'
-import { ExploreIndex } from '@/components/explore/ExploreIndex'
-import { EXPLORE_INTRO } from '@/lib/explore'
 
 export const metadata: Metadata = pageMeta({
   title: 'Explore',
-  description: EXPLORE_INTRO.body,
+  description: 'Coming soon.',
   path: '/explore',
-  image: '/models/imgs/gap.png',
 })
 
 export default function ExplorePage() {
-  return <ExploreIndex />
+  return <ComingSoon />
 }

@@ -98,7 +98,10 @@ export function Preloader({ waitForAssets = true }: { waitForAssets?: boolean })
       value = Math.max(value, value + (real - value) * 0.08)
       setLight(value)
 
-      const settled = waiting ? t > 0 && p >= 100 : true
+      // Assets downloaded is not the same as ready to show: the first frames
+      // after upload compile shaders and stall. Wait for the scene to report
+      // it has drawn the figure (CharacterModel sets sceneReady).
+      const settled = waiting ? t > 0 && p >= 100 && scroll.sceneReady : true
       if ((settled && elapsed >= minimum && value > 96) || elapsed > MAX_VISIBLE) {
         finished = true
         revealedOnce = true

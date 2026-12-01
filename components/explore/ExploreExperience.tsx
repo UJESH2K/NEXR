@@ -25,6 +25,8 @@ import { requestReturn } from '@/lib/returnStore'
 import { RoomSky } from '@/components/site/RoomSky'
 import { ClosingCta } from '@/components/site/ClosingCta'
 import { melo } from '@/lib/melo/store'
+import { MediaSlot } from '@/components/site/MediaSlot'
+import type { MediaSlot as MediaSlotType } from '@/lib/content/types'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -49,6 +51,25 @@ const hoverable = {
 
 type Neighbour = { slug: string; word: string; face: string }
 
+/* ── helpers ────────────────────────────────────────────────────────────── */
+
+/**
+ * Split a paragraph into its first sentence and the rest. The first sentence
+ * is set large (the line a skim-reader must get); the rest is supporting text.
+ * Nothing is rewritten — it is the same copy, given a hierarchy.
+ */
+function splitLead(paragraph: string): [string, string] {
+  const m = paragraph.match(/^(.+?[.?!])\s+(.+)$/s)
+  return m ? [m[1], m[2]] : [paragraph, '']
+}
+
+/** A paragraph short enough to be a closing line is set as one. */
+const isCoda = (paragraph: string, i: number, all: string[]) =>
+  all.length > 1 && i === all.length - 1 && paragraph.length <= 110
+
+const slotFor = (chapter: ExploreChapter): MediaSlotType | null =>
+  chapter.media ?? (chapter.image ? { ref: '', shape: '4:3', src: chapter.image } : null)
+
 /* ── hero media ─────────────────────────────────────────────────────────── */
 
 function HeroMedia({ topic }: { topic: ExploreTopic }) {
@@ -56,7 +77,7 @@ function HeroMedia({ topic }: { topic: ExploreTopic }) {
     return (
       <figure
         data-explore-art
-        className="relative aspect-video w-full overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl shadow-black/50"
+        className="relative aspect-video w-full overflow-hidden rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/50"
       >
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${topic.video.youtubeId}?rel=0`}
@@ -71,50 +92,40 @@ function HeroMedia({ topic }: { topic: ExploreTopic }) {
   }
 
   return (
-    <figure
-      data-explore-art
-      className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl shadow-black/50 sm:mx-auto lg:mx-0 lg:max-w-none"
-      style={{ backgroundImage: `linear-gradient(135deg, ${topic.tint[0]}, ${topic.tint[1]})` }}
-    >
-      <img src={topic.hero} alt="" className="h-full w-full object-cover opacity-90 mix-blend-luminosity" />
-      <div className="absolute inset-0 bg-gradient-to-t from-void/85 via-void/10 to-transparent" />
-      <figcaption className="absolute inset-x-6 bottom-6 flex items-center gap-3 md:inset-x-8 md:bottom-8">
+    <div data-explore-art className="relative mx-auto w-full max-w-[26rem] lg:mx-0 lg:ml-auto lg:max-w-none">
+      <MediaSlot slot={{ ref: topic.heroRef ?? '', shape: '4:5', src: topic.hero }} tint={topic.tint} priority />
+      <p className="absolute inset-x-6 bottom-6 flex items-center gap-3">
         <span
           aria-hidden="true"
           className="h-2 w-2 shrink-0 rounded-full"
           style={{ backgroundColor: topic.accent, boxShadow: `0 0 0 4px ${topic.accent}33` }}
         />
         <span className="font-display text-lg text-bone">{topic.word}</span>
-      </figcaption>
-    </figure>
+      </p>
+    </div>
   )
 }
 
-/* ── chapters: three different shapes ───────────────────────────────────── */
+/* ── chapter copy ───────────────────────────────────────────────────────── */
 
-/** A paragraph short enough to be a closing line is set as one. */
-const isCoda = (paragraph: string, i: number, all: string[]) =>
-  all.length > 1 && i === all.length - 1 && paragraph.length <= 110
-
-function Paragraphs({ chapter, accent }: { chapter: ExploreChapter; accent: string }) {
+function ChapterCopy({ chapter, accent }: { chapter: ExploreChapter; accent: string }) {
+  const [first, ...others] = chapter.paragraphs
+  const [lead, rest] = splitLead(first ?? '')
   return (
-    <div className="space-y-5">
-      {chapter.paragraphs.map((paragraph, i, all) =>
-        isCoda(paragraph, i, all) ? (
+    <div>
+      <p className="t-lead max-w-[46ch] text-bone/90">{lead}</p>
+      {rest ? <p className="t-body mt-4 max-w-[60ch] text-sand/70">{rest}</p> : null}
+      {others.map((paragraph, i) =>
+        isCoda(paragraph, i + 1, chapter.paragraphs) ? (
           <p
             key={paragraph.slice(0, 24)}
-            data-explore-lead
-            className="border-l-2 pl-5 font-display text-[clamp(1.15rem,1.8vw,1.4rem)] italic leading-[1.5] text-bone/90"
+            className="mt-7 max-w-[44ch] border-l-2 pl-5 font-display text-[clamp(1.15rem,1.7vw,1.375rem)] italic leading-[1.45] text-bone/90"
             style={{ borderColor: accent }}
           >
             {paragraph}
           </p>
         ) : (
-          <p
-            key={paragraph.slice(0, 24)}
-            data-explore-lead
-            className="max-w-[62ch] text-[15.5px] leading-[1.85] text-sand/75"
-          >
+          <p key={paragraph.slice(0, 24)} className="t-body mt-4 max-w-[60ch] text-sand/70">
             {paragraph}
           </p>
         ),
@@ -123,125 +134,70 @@ function Paragraphs({ chapter, accent }: { chapter: ExploreChapter; accent: stri
   )
 }
 
-/** Heading held on the left while the argument runs on the right. */
-function StatementChapter({ chapter, accent }: { chapter: ExploreChapter; accent: string }) {
+/** Picture on one side, copy on the other; the sides alternate down the page. */
+function SplitChapter({ chapter, flip, topic }: { chapter: ExploreChapter; flip: boolean; topic: ExploreTopic }) {
+  const slot = slotFor(chapter)
   return (
-    <section id={chapter.id} data-explore-block className="room-chapter">
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <span aria-hidden="true" className="block h-px w-14" style={{ backgroundColor: accent }} />
-          <h2
-            data-explore-lead
-            className="mt-6 text-balance font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-medium leading-[1.1] text-bone"
-          >
-            {chapter.heading}
-          </h2>
+    <section id={chapter.id} className="room-chapter scroll-mt-28">
+      <div className={`grid items-center gap-10 lg:gap-20 ${slot ? 'lg:grid-cols-2' : ''}`}>
+        {slot ? (
+          <div className={flip ? 'lg:order-2' : ''}>
+            <MediaSlot slot={slot} tint={topic.tint} />
+          </div>
+        ) : null}
+        <div className={flip ? 'lg:order-1' : ''}>
+          <span aria-hidden="true" className="block h-[3px] w-12 rounded-full" style={{ backgroundColor: topic.accent }} />
+          <h2 className="t-h2 mt-6 max-w-[20ch] text-bone">{chapter.heading}</h2>
+          <div className="mt-7">
+            <ChapterCopy chapter={chapter} accent={topic.accent} />
+          </div>
         </div>
-        <Paragraphs chapter={chapter} accent={accent} />
       </div>
     </section>
   )
 }
 
-/** A framed picture beside the copy. */
-function FramedChapter({
-  chapter,
-  accent,
-  tint,
-}: {
-  chapter: ExploreChapter
-  accent: string
-  tint: [string, string]
-}) {
+/** A wide picture carrying the heading, then the copy in two columns. */
+function WideChapter({ chapter, topic }: { chapter: ExploreChapter; topic: ExploreTopic }) {
+  const slot = slotFor(chapter)!
+  const [first, ...others] = chapter.paragraphs
+  const [lead, rest] = splitLead(first ?? '')
   return (
-    <section id={chapter.id} data-explore-block className="room-chapter">
-      <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-        <figure
-          data-explore-item
-          className="explore-frame--tilt relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/40"
-          style={{ backgroundImage: `linear-gradient(135deg, ${tint[0]}, ${tint[1]})` }}
-        >
-          {chapter.image ? (
-            <img src={chapter.image} alt="" loading="lazy" className="h-full w-full object-cover opacity-90 mix-blend-luminosity" />
-          ) : null}
-          <div
-            className="absolute inset-0"
-            style={{ background: `linear-gradient(200deg, transparent 40%, ${tint[1]}d9)` }}
-          />
-          <span
-            aria-hidden="true"
-            className="absolute bottom-0 left-0 h-1 w-1/3"
-            style={{ backgroundColor: accent }}
-          />
-        </figure>
+    <section id={chapter.id} className="room-chapter scroll-mt-28">
+      <div className="relative">
+        <MediaSlot slot={slot} tint={topic.tint} className="min-h-[18rem] w-full" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-10 md:p-14">
+          <h2 className="t-h2 max-w-[18ch] text-bone [text-shadow:0_2px_24px_rgb(0_0_0/0.5)]">{chapter.heading}</h2>
+        </div>
+      </div>
+      <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <p className="t-lead max-w-[40ch] text-bone/90">{lead}</p>
         <div>
-          <h2
-            data-explore-lead
-            className="text-balance font-display text-[clamp(1.7rem,3vw,2.5rem)] font-medium leading-[1.12] text-bone"
-          >
-            {chapter.heading}
-          </h2>
-          <div className="mt-6">
-            <Paragraphs chapter={chapter} accent={accent} />
-          </div>
+          {rest ? <p className="t-body max-w-[60ch] text-sand/70">{rest}</p> : null}
+          {others.map((paragraph, i) =>
+            isCoda(paragraph, i + 1, chapter.paragraphs) ? (
+              <p
+                key={paragraph.slice(0, 24)}
+                className={`${rest ? 'mt-7' : ''} border-l-2 pl-5 font-display text-[clamp(1.15rem,1.7vw,1.375rem)] italic leading-[1.45] text-bone/90`}
+                style={{ borderColor: topic.accent }}
+              >
+                {paragraph}
+              </p>
+            ) : (
+              <p key={paragraph.slice(0, 24)} className="t-body mt-4 max-w-[60ch] text-sand/70">
+                {paragraph}
+              </p>
+            ),
+          )}
         </div>
       </div>
     </section>
   )
 }
 
-/** A lit, centred panel — the room's conclusion. */
-function SpotlightChapter({ chapter, accent }: { chapter: ExploreChapter; accent: string }) {
-  return (
-    <section id={chapter.id} data-explore-block className="room-chapter">
-      <div
-        data-explore-item
-        className="relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-ink/60 px-6 py-12 sm:px-10 md:px-16 md:py-16"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{ background: `radial-gradient(60% 80% at 50% 0%, ${accent}24, transparent 70%)` }}
-        />
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            data-explore-lead
-            className="text-balance font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-medium leading-[1.1] text-bone"
-          >
-            {chapter.heading}
-          </h2>
-          <div className="mt-7 space-y-5 text-left sm:text-center">
-            {chapter.paragraphs.map((paragraph, i, all) =>
-              isCoda(paragraph, i, all) ? (
-                <p
-                  key={paragraph.slice(0, 24)}
-                  data-explore-lead
-                  className="font-display text-[clamp(1.15rem,1.8vw,1.45rem)] italic leading-[1.5]"
-                  style={{ color: accent }}
-                >
-                  {paragraph}
-                </p>
-              ) : (
-                <p
-                  key={paragraph.slice(0, 24)}
-                  data-explore-lead
-                  className="mx-auto max-w-[64ch] text-[15.5px] leading-[1.85] text-sand/75"
-                >
-                  {paragraph}
-                </p>
-              ),
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Chapter({ chapter, i, count, topic }: { chapter: ExploreChapter; i: number; count: number; topic: ExploreTopic }) {
-  if (chapter.image) return <FramedChapter chapter={chapter} accent={topic.accent} tint={topic.tint} />
-  if (i === count - 1 && count > 1) return <SpotlightChapter chapter={chapter} accent={topic.accent} />
-  return <StatementChapter chapter={chapter} accent={topic.accent} />
+function Chapter({ chapter, i, topic }: { chapter: ExploreChapter; i: number; topic: ExploreTopic }) {
+  if (slotFor(chapter)?.shape === '16:9') return <WideChapter chapter={chapter} topic={topic} />
+  return <SplitChapter chapter={chapter} flip={i % 2 === 1} topic={topic} />
 }
 
 /* ── highlights: one component per layout ───────────────────────────────── */
@@ -251,33 +207,25 @@ const BENTO_ICONS = [UserRound, Lock, Compass, Sparkles]
 function Bento({ topic }: { topic: ExploreTopic }) {
   const h = topic.highlights!
   return (
-    <section data-explore-block className="room-chapter">
-      <h2 data-explore-lead className="font-display text-[clamp(1.7rem,3vw,2.4rem)] font-medium text-bone">
-        {h.heading}
-      </h2>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+    <section className="room-chapter">
+      <h2 className="t-h2 text-bone">{h.heading}</h2>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {h.items.map((item, i) => {
           const Icon = BENTO_ICONS[i % BENTO_ICONS.length]
           return (
             <li
               key={item.title}
-              data-explore-item
-              className="bento-card group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-ink/55 p-7 md:p-8"
+              className="bento-card relative flex flex-col overflow-hidden rounded-[1.25rem] border border-white/10 bg-ink/60 p-6 md:p-7"
             >
               <span
                 aria-hidden="true"
-                className="flex h-11 w-11 items-center justify-center rounded-2xl"
+                className="flex h-11 w-11 items-center justify-center rounded-xl"
                 style={{ backgroundColor: `${topic.accent}1c`, color: topic.accent }}
               >
                 <Icon size={19} strokeWidth={1.6} />
               </span>
-              <h3 className="mt-6 font-display text-[1.4rem] leading-snug text-bone">{item.title}</h3>
-              <p className="mt-3 max-w-[40ch] text-[14.5px] leading-[1.75] text-sand/70">{item.body}</p>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
-                style={{ backgroundColor: `${topic.accent}2e` }}
-              />
+              <h3 className="t-h3 mt-6 text-bone">{item.title}</h3>
+              <p className="t-small mt-3 text-sand/70">{item.body}</p>
             </li>
           )
         })}
@@ -286,43 +234,32 @@ function Bento({ topic }: { topic: ExploreTopic }) {
   )
 }
 
-/** A path, not a list of numbers: the order is carried by the line itself. */
+/** These really are steps in order, so they are numbered. */
 function Steps({ topic }: { topic: ExploreTopic }) {
   const h = topic.highlights!
   return (
-    <section data-explore-block className="room-chapter">
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <h2 data-explore-lead className="font-display text-[clamp(1.8rem,3.2vw,2.6rem)] font-medium leading-[1.1] text-bone">
-            {h.heading}
-          </h2>
-        </div>
-        <ol className="relative">
-          <span
-            aria-hidden="true"
-            className="absolute bottom-6 left-[11px] top-3 w-px"
-            style={{ background: `linear-gradient(${topic.accent}, ${topic.accent}10)` }}
-          />
-          {h.items.map((item, i) => (
-            <li key={item.title} data-explore-item className="relative pb-10 pl-12 last:pb-0">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-1 flex h-6 w-6 items-center justify-center rounded-full border-2 bg-abyss"
-                style={{ borderColor: topic.accent }}
-              >
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: i === h.items.length - 1 ? topic.accent : `${topic.accent}80` }}
-                />
-              </span>
-              <div className="rounded-[1.25rem] border border-white/10 bg-ink/50 p-6 md:p-7">
-                <h3 className="font-display text-[1.35rem] leading-snug text-bone">{item.title}</h3>
-                <p className="mt-3 text-[14.5px] leading-[1.75] text-sand/70">{item.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section className="room-chapter">
+      <h2 className="t-h2 max-w-[22ch] text-bone">{h.heading}</h2>
+      <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+        <span
+          aria-hidden="true"
+          className="absolute left-6 right-6 top-6 hidden h-px md:block"
+          style={{ background: `linear-gradient(90deg, ${topic.accent}, ${topic.accent}22)` }}
+        />
+        {h.items.map((item, i) => (
+          <li key={item.title} className="relative">
+            <span
+              aria-hidden="true"
+              className="relative flex h-12 w-12 items-center justify-center rounded-full border-2 bg-abyss font-display text-[1.25rem] font-semibold"
+              style={{ borderColor: topic.accent, color: topic.accent }}
+            >
+              {i + 1}
+            </span>
+            <h3 className="t-h3 mt-6 text-bone">{item.title}</h3>
+            <p className="t-small mt-3 max-w-[38ch] text-sand/70">{item.body}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -332,44 +269,43 @@ const AUDIENCE_ICONS = [BriefcaseBusiness, GraduationCap, Stethoscope]
 function Audiences({ topic }: { topic: ExploreTopic }) {
   const h = topic.highlights!
   return (
-    <section data-explore-block className="room-chapter">
-      <h2 data-explore-lead className="font-display text-[clamp(1.7rem,3vw,2.4rem)] font-medium text-bone">
-        {h.heading}
-      </h2>
-      <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+    <section className="room-chapter">
+      <h2 className="t-h2 max-w-[22ch] text-bone">{h.heading}</h2>
+      <ul className="mt-10 grid gap-5 lg:grid-cols-3">
         {h.items.map((item, i) => {
           const Icon = AUDIENCE_ICONS[i % AUDIENCE_ICONS.length]
           return (
             <li
               key={item.title}
               id={item.id}
-              data-explore-item
-              className="audience-card group relative flex scroll-mt-32 flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-ink/55 p-7 md:p-8"
+              className="audience-card group relative flex scroll-mt-32 flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-ink/60"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-12 w-12 items-center justify-center rounded-full border"
-                style={{ borderColor: `${topic.accent}55`, color: topic.accent }}
-              >
-                <Icon size={20} strokeWidth={1.6} />
-              </span>
-              <h3 className="mt-7 font-display text-[1.5rem] leading-snug text-bone">{item.title}</h3>
-              <p className="mt-3 flex-1 text-[14.5px] leading-[1.75] text-sand/70">{item.body}</p>
-              {item.cta ? (
-                <Link
-                  href={item.cta.href}
-                  {...hoverable}
-                  className="mt-8 inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-4 py-2.5 text-[13px] font-medium text-bone/85 transition-colors hover:border-ember hover:text-ember"
-                >
-                  {item.cta.label}
-                  <ArrowUpRight size={14} />
-                </Link>
+              {item.media ? (
+                <MediaSlot slot={item.media} tint={topic.tint} className="!rounded-none !border-0 !shadow-none" />
               ) : null}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100"
-                style={{ backgroundColor: topic.accent }}
-              />
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <span className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border"
+                    style={{ borderColor: `${topic.accent}55`, color: topic.accent }}
+                  >
+                    <Icon size={18} strokeWidth={1.6} />
+                  </span>
+                  <h3 className="t-h3 text-bone">{item.title}</h3>
+                </span>
+                <p className="t-small mt-4 flex-1 text-sand/70">{item.body}</p>
+                {item.cta ? (
+                  <Link
+                    href={item.cta.href}
+                    {...hoverable}
+                    className="mt-7 inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-4 py-2.5 text-[14px] font-medium text-bone/85 transition-colors hover:border-ember hover:text-ember"
+                  >
+                    {item.cta.label}
+                    <ArrowUpRight size={14} />
+                  </Link>
+                ) : null}
+              </div>
             </li>
           )
         })}
@@ -399,10 +335,6 @@ export function ExploreExperience({
       if (!page) return
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-      // Phones skip the reveal: a viewport that resizes under the reader
-      // (collapsing address bar, late fonts) can leave a trigger stale and a
-      // block stuck invisible.
-      const skipReveal = window.matchMedia('(max-width: 1023px)').matches
       const triggers: ScrollTrigger[] = []
 
       // One trigger drives both the progress bar and the chapter strip.
@@ -440,6 +372,8 @@ export function ExploreExperience({
         }),
       )
 
+      // No per-section fade-ins: content is simply there when you reach it.
+      // The hero entrance is the page's one orchestrated moment.
       const art = page.querySelector<HTMLElement>('[data-explore-art] img')
       if (art) {
         gsap.to(art, {
@@ -450,33 +384,10 @@ export function ExploreExperience({
         })
       }
 
-      const cleanup = () => {
+      return () => {
         triggers.forEach((trigger) => trigger.kill())
         melo.setChapter(null)
       }
-      if (skipReveal) return cleanup
-
-      gsap.utils.toArray<HTMLElement>('[data-explore-block]').forEach((block) => {
-        const items = block.querySelectorAll<HTMLElement>('[data-explore-item]')
-        // toggleActions rather than `once`: a trigger that kills itself during
-        // another's refresh splices ScrollTrigger's list mid-iteration.
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: block, start: 'top 82%', toggleActions: 'play none none none' },
-        })
-        const leads = block.querySelectorAll('[data-explore-lead]')
-        if (leads.length) {
-          tl.from(leads, { y: 32, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 })
-        }
-        if (items.length) {
-          tl.from(
-            items,
-            { y: 40, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.1 },
-            leads.length ? '-=0.55' : 0,
-          )
-        }
-      })
-
-      return cleanup
     },
     { scope: root, dependencies: [topic.slug] },
   )
@@ -495,137 +406,153 @@ export function ExploreExperience({
       <RoomSky sky={topic.tint} accent={topic.accent} />
 
       {/* ── hero ─────────────────────────────────────────────────────── */}
-      <header data-explore-hero className="room-section room-hero relative pb-[var(--room-rhythm)]">
-        <div className="mx-auto max-w-6xl">
-          <motion.nav
-            aria-label="Breadcrumb"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="flex flex-wrap items-center gap-2 text-[13px] text-bone/55"
-          >
-            <Link href="/explore" {...hoverable} className="transition-colors hover:text-ember">
-              Explore
-            </Link>
-            <span aria-hidden="true" className="text-bone/25">/</span>
-            <span className="text-bone/85">{topic.word}</span>
-          </motion.nav>
+      <header data-explore-hero className="room-section room-hero relative">
+        <motion.nav
+          aria-label="Breadcrumb"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="t-meta flex flex-wrap items-center gap-2 text-bone/55"
+        >
+          <Link href="/explore" {...hoverable} className="transition-colors hover:text-ember">
+            Explore
+          </Link>
+          <span aria-hidden="true" className="text-bone/25">/</span>
+          <span className="text-bone/85">{topic.word}</span>
+        </motion.nav>
 
-          <div className={`mt-8 grid gap-10 md:mt-12 lg:items-center lg:gap-16 ${topic.video?.youtubeId ? 'lg:grid-cols-[1fr_1.1fr]' : 'lg:grid-cols-[1.05fr_0.95fr]'}`}>
-            <div data-tour="room-intro">
-              {topic.mark ? (
-                <motion.img
-                  src={topic.mark}
-                  alt=""
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-                  className="mb-7 h-12 w-auto"
-                />
-              ) : null}
+        <div className={`mt-8 grid gap-12 md:mt-12 lg:items-center lg:gap-20 ${topic.video?.youtubeId ? 'lg:grid-cols-[1fr_1.1fr]' : 'lg:grid-cols-[1.15fr_0.85fr]'}`}>
+          <div data-tour="room-intro">
+            {topic.mark ? (
+              <motion.img
+                src={topic.mark}
+                alt=""
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+                className="mb-7 h-11 w-auto"
+              />
+            ) : null}
 
-              {topic.eyebrow !== topic.word ? (
-                <motion.p
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, ease: EASE, delay: 0.12 }}
-                  className="text-[15px] font-medium text-ember-soft"
-                >
-                  {topic.eyebrow}
-                </motion.p>
-              ) : null}
-
-              <motion.h1
-                initial={{ opacity: 0, y: 36, filter: 'blur(12px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
-                className="mt-4 text-balance font-display text-[clamp(2.2rem,4.8vw,3.8rem)] font-semibold leading-[1.05] text-bone"
-              >
-                {topic.title}
-              </motion.h1>
-
-              <div className="mt-7 max-w-[54ch] space-y-4">
-                {lede.map((paragraph, i) => (
-                  <motion.p
-                    key={paragraph.slice(0, 24)}
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.9, ease: EASE, delay: 0.32 + i * 0.08 }}
-                    className="text-[15.5px] leading-[1.85] text-sand/75"
-                  >
-                    {paragraph}
-                  </motion.p>
-                ))}
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
+            {topic.eyebrow !== topic.word ? (
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
-                className="mt-9 flex flex-wrap items-center gap-3"
+                transition={{ duration: 0.8, ease: EASE, delay: 0.12 }}
+                className="t-kicker text-ember-soft"
               >
-                <Link href="/contact" {...hoverable} className="btn-primary group">
-                  Book a demo
-                  <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                {firstAnchor ? (
-                  <a href={`#${firstAnchor}`} {...hoverable} className="btn-ghost group">
-                    {topic.readMoreLabel ?? 'Keep Reading'}
-                    <ArrowRight size={14} className="rotate-90 transition-transform group-hover:translate-y-0.5" />
-                  </a>
-                ) : null}
-              </motion.div>
-            </div>
+                {topic.eyebrow}
+              </motion.p>
+            ) : null}
+
+            <motion.h1
+              initial={{ opacity: 0, y: 36, filter: 'blur(12px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
+              className="t-display mt-4 max-w-[16ch] text-bone"
+            >
+              {topic.title}
+            </motion.h1>
 
             <motion.div
-              initial={{ opacity: 0, y: 36, filter: 'blur(14px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.32 }}
+              className="mt-8 max-w-[52ch]"
             >
-              <HeroMedia topic={topic} />
+              {lede.map((paragraph, i) => {
+                if (i > 0) {
+                  return (
+                    <p key={paragraph.slice(0, 24)} className="t-body mt-4 text-sand/70">
+                      {paragraph}
+                    </p>
+                  )
+                }
+                const [lead, rest] = splitLead(paragraph)
+                return (
+                  <div key={paragraph.slice(0, 24)}>
+                    <p className="t-lead text-bone/90">{lead}</p>
+                    {rest ? <p className="t-body mt-4 text-sand/70">{rest}</p> : null}
+                  </div>
+                )
+              })}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
+              className="mt-10 flex flex-wrap items-center gap-3"
+            >
+              <Link href="/contact" {...hoverable} className="btn-primary group">
+                Book a demo
+                <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+              {firstAnchor ? (
+                <a href={`#${firstAnchor}`} {...hoverable} className="btn-ghost group">
+                  {topic.readMoreLabel ?? 'Keep Reading'}
+                  <ArrowRight size={14} className="rotate-90 transition-transform group-hover:translate-y-0.5" />
+                </a>
+              ) : null}
             </motion.div>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 36, filter: 'blur(14px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
+          >
+            <HeroMedia topic={topic} />
+          </motion.div>
         </div>
       </header>
 
-      {/* ── in this room ─────────────────────────────────────────────── */}
+      {/* ── in this room: the page at a glance ───────────────────────── */}
       {topic.chapters.length > 0 ? (
-        <nav
-          aria-label="In this room"
-          data-tour="room-chapters"
-          className="room-strip-wrap sticky top-[5.4rem] z-[25] mx-auto"
-        >
-          <div className="room-strip flex items-center gap-1.5 overflow-x-auto rounded-full border border-white/10 bg-abyss/80 p-1.5 backdrop-blur-md">
+        <nav aria-label="In this room" data-tour="room-chapters" className="room-section">
+          <p className="t-meta text-bone/50">In this room</p>
+          <ol className="mt-4 grid gap-3 sm:grid-cols-3">
             {topic.chapters.map((chapter) => {
               const active = chapter.id === activeChapter
               return (
-                <a
-                  key={chapter.id}
-                  href={`#${chapter.id}`}
-                  {...hoverable}
-                  aria-current={active ? 'true' : undefined}
-                  className="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-500"
-                  style={{
-                    color: active ? 'var(--color-ink)' : 'rgba(244,243,236,0.62)',
-                    backgroundColor: active ? topic.accent : 'transparent',
-                  }}
-                >
-                  {chapter.navLabel ?? chapter.heading}
-                </a>
+                <li key={chapter.id}>
+                  <a
+                    href={`#${chapter.id}`}
+                    {...hoverable}
+                    aria-current={active ? 'true' : undefined}
+                    className="group flex h-full items-start justify-between gap-4 rounded-2xl border border-white/10 bg-ink/50 p-5 transition-colors hover:border-white/25"
+                  >
+                    <span className="font-display text-[1.125rem] leading-snug text-bone/90 transition-colors group-hover:text-bone">
+                      {chapter.navLabel ?? chapter.heading}
+                    </span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={16}
+                      className="mt-1 shrink-0 rotate-90 transition-transform group-hover:translate-y-0.5"
+                      style={{ color: topic.accent }}
+                    />
+                  </a>
+                </li>
               )
             })}
-          </div>
+          </ol>
         </nav>
       ) : null}
 
+      {topic.band ? (
+        <div className="room-section">
+          <MediaSlot slot={topic.band} tint={topic.tint} className="w-full" />
+        </div>
+      ) : null}
+
       {/* ── chapters and cards ───────────────────────────────────────── */}
-      <div className="room-section mx-auto max-w-6xl">
+      <div className="room-section">
         {topic.chapters.map((chapter, i) => (
-          <Chapter key={chapter.id} chapter={chapter} i={i} count={topic.chapters.length} topic={topic} />
+          <Chapter key={chapter.id} chapter={chapter} i={i} topic={topic} />
         ))}
 
         {highlights ? (
-          <div id="room-highlights" className="scroll-mt-32">
+          <div id="room-highlights" className="scroll-mt-28">
             {highlights.layout === 'bento' ? <Bento topic={topic} /> : null}
             {highlights.layout === 'steps' ? <Steps topic={topic} /> : null}
             {highlights.layout === 'audiences' ? <Audiences topic={topic} /> : null}
@@ -635,7 +562,7 @@ export function ExploreExperience({
 
       {/* ── quote ────────────────────────────────────────────────────── */}
       {topic.quote ? (
-        <section data-explore-block data-melo-cue="quote" className="room-section room-band relative overflow-hidden">
+        <section data-melo-cue="quote" className="room-section room-band relative overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10"
@@ -644,8 +571,7 @@ export function ExploreExperience({
           <figure className="mx-auto max-w-3xl text-center">
             <HeartHandshake aria-hidden="true" size={26} strokeWidth={1.4} className="mx-auto" style={{ color: topic.accent }} />
             <blockquote
-              data-explore-lead
-              className="mt-6 text-balance font-display text-[clamp(1.6rem,3.4vw,2.7rem)] italic leading-[1.3] text-bone/90"
+              className="t-quote mt-6 text-bone/90"
             >
               {topic.quote}
             </blockquote>
@@ -654,14 +580,14 @@ export function ExploreExperience({
       ) : null}
 
       {/* ── keep exploring ───────────────────────────────────────────── */}
-      <section data-explore-block className="room-section">
+      <section className="room-section">
         <div className="flex flex-col gap-5 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:justify-between">
-          <h2 data-explore-lead className="font-display text-[clamp(1.4rem,2.4vw,1.9rem)] text-bone">
+          <h2 className="t-h3 text-bone">
             Keep exploring
           </h2>
           <ul className="flex flex-wrap gap-3">
             {topic.deeper.map((link) => (
-              <li key={link.href} data-explore-item>
+              <li key={link.href}>
                 <Link
                   href={link.href}
                   {...hoverable}

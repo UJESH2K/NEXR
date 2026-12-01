@@ -186,9 +186,9 @@ export function SafeguardList({ items }: { items: SafeguardItem[] }) {
             >
               {item.icon}
             </span>
-            <h3 className="font-display text-[clamp(1.25rem,2vw,1.55rem)] leading-snug text-bone">{item.title}</h3>
+            <h3 className="t-h3 text-bone">{item.title}</h3>
           </div>
-          <p className="max-w-[58ch] text-[15px] leading-[1.8] text-sand/75">{item.body}</p>
+          <p className="t-body max-w-[58ch] text-sand/75">{item.body}</p>
           <span
             aria-hidden="true"
             className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-ember/60 transition-transform duration-700 group-hover:scale-x-100"
@@ -231,8 +231,8 @@ export function FeatureLink({
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/60" />
       </div>
       <div className="flex flex-col justify-center p-8 md:p-12">
-        <h3 className="text-balance font-display text-[clamp(1.5rem,2.8vw,2.2rem)] leading-[1.15] text-bone">{title}</h3>
-        <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.8] text-sand/70">{body}</p>
+        <h3 className="t-h2 text-bone">{title}</h3>
+        <p className="t-body mt-4 max-w-[54ch] text-sand/70">{body}</p>
         <span className="mt-7 inline-flex items-center gap-2 text-[14px] font-medium text-ember">
           {label}
           <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -6,6 +6,18 @@
  * of their own.
  */
 
+/**
+ * A picture slot. `ref` is the code from NEXR-Image-Brief-v2.pdf; `shape` is
+ * the crop the brief asks for. Until `src` is set the slot shows a warm empty
+ * frame (and, in development only, its ref), so the layout never collapses.
+ */
+export type MediaSlot = {
+  ref: string
+  shape: '4:3' | '16:9' | '3:4' | '4:5'
+  src?: string
+  alt?: string
+}
+
 export type ExploreChapter = {
   id: string
   heading: string
@@ -14,6 +26,8 @@ export type ExploreChapter = {
   paragraphs: string[]
   /** Optional artwork drawn beside this chapter. */
   image?: string
+  /** The picture slot for this chapter (overrides `image`). */
+  media?: MediaSlot
 }
 
 export type ExploreHighlight = {
@@ -23,6 +37,7 @@ export type ExploreHighlight = {
   body: string
   /** A call to action on the card, where the document gives one. */
   cta?: { label: string; href: string }
+  media?: MediaSlot
 }
 
 export type ExploreLink = {
@@ -41,6 +56,10 @@ export type ExploreTopic = {
   /** One paragraph or several. */
   lede: string | string[]
   hero: string
+  /** Image-brief ref for the lead image. */
+  heroRef?: string
+  /** An optional wide picture between the hero and the rest of the room. */
+  band?: MediaSlot
   /**
    * An intro video beside the hero copy, where the document asks for one.
    * Until `youtubeId` is set the hero image stands in.

@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ExploreExperience } from '@/components/explore/ExploreExperience'
+import { ComingSoon } from '@/components/site/ComingSoon'
 import {
   EXPLORE_TOPICS,
   getExploreTopic,
-  getNextTopic,
-  getPrevTopic,
 } from '@/lib/explore'
 import { pageMeta } from '@/lib/seo'
 
@@ -53,14 +51,5 @@ export default async function ExploreTopicPage({
   const topic = getExploreTopic(slug)
   if (!topic) notFound()
 
-  const next = getNextTopic(slug)
-  const prev = getPrevTopic(slug)
-
-  return (
-    <ExploreExperience
-      topic={topic}
-      next={{ slug: next.slug, word: next.word, face: next.face }}
-      prev={{ slug: prev.slug, word: prev.word, face: prev.face }}
-    />
-  )
+  return <ComingSoon />
 }
