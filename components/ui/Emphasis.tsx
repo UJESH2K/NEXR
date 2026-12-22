@@ -21,11 +21,12 @@ function withNames(text: string) {
 /**
  * Script text with the important words lifted, so a glance finds them first:
  * our names in orange, and one key phrase per text (lib/content/emphasis.ts).
- * Only for the left column of the home scene. The words never change.
- * Looks: `.brand` and `.key` in app/home-scene.css.
+ * Pass `phrase` when a word matters in one place only and not in the list.
+ * For headlines and paragraphs, not for buttons, navigation or legal text.
+ * The words never change. Looks: `.brand` and `.key` in the stylesheets.
  */
-export function Emphasis({ children: text }: { children: string }) {
-  const phrase = KEY_PHRASES.find((candidate) => text.includes(candidate))
+export function Emphasis({ children: text, phrase: own }: { children: string; phrase?: string }) {
+  const phrase = own ?? KEY_PHRASES.find((candidate) => text.includes(candidate))
   if (!phrase) return withNames(text)
   const at = text.indexOf(phrase)
   return (

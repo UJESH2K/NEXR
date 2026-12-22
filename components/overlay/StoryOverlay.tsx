@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { Emphasis } from '@/components/ui/Emphasis'
 import { SECTIONS, type Section } from '@/lib/sections'
 import { useScrollSnapshot } from '@/lib/useScrollSnapshot'
+import { ConnectDetails } from './ConnectDetails'
 import { Arrow, AsideInline, BeatAside, CtaLink } from './BeatAside'
 
 /**
@@ -41,13 +42,14 @@ function Beat({ section, visible, index }: { section: Section; visible: boolean;
   // readers (and phones, where the big word is not drawn).
   const named = Boolean(section.bigWord && section.kicker)
   const long = section.headline.length > 34
+  const connect = section.id === 'connect'
 
   return (
     <div
       className="beat-layer"
       data-visible={visible ? 'true' : 'false'}
       data-beat-index={index}
-      id={section.id === 'connect' ? 'connect' : undefined}
+      id={connect ? 'connect' : undefined}
     >
       {/* Left column: the beat's own words, set straight onto the scene. */}
       <div className="story-col story-col--mid absolute" style={{ left: 'var(--gutter)' }}>
@@ -59,8 +61,10 @@ function Beat({ section, visible, index }: { section: Section; visible: boolean;
             <p className="beat-title beat-title--tagline"><Emphasis>{section.kicker ?? ''}</Emphasis></p>
           </>
         ) : (
-          <h2 className={`beat-title ${long ? 'beat-title--long' : ''}`}><Emphasis>{section.headline}</Emphasis></h2>
+          <h2 className={`beat-title ${long ? 'beat-title--long' : ''}`}><Emphasis phrase={connect ? 'Connect' : undefined}>{section.headline}</Emphasis></h2>
         )}
+
+        {connect ? <ConnectDetails /> : null}
 
         {section.body.map((paragraph, i) => (
           <p key={paragraph.slice(0, 24)} className={i === 0 && section.body.length > 1 ? 'beat-lead' : 'beat-body'}>

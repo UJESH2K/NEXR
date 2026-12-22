@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Emphasis } from '@/components/ui/Emphasis'
 import { SECTIONS, SECTION_COUNT } from '@/lib/sections'
 import { scroll } from '@/lib/scrollStore'
 import { useScrollSnapshot } from '@/lib/useScrollSnapshot'
@@ -93,10 +94,10 @@ export function SceneHud() {
                 the word clear on a short window without shrinking it on a tall
                 one. */}
             <span
-              className="font-display leading-[0.8] text-bone/90"
+              className="big-word font-display leading-[0.8] text-bone/90"
               style={{ fontSize: 'clamp(2rem, min(7vw, 11vh), 6.5rem)' }}
             >
-              {section.word}
+              <Emphasis>{section.word}</Emphasis>
             </span>
           </motion.div>
           ) : null}

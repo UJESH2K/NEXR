@@ -2,12 +2,17 @@
 
 Newest first. One entry per working session: what changed, where, and who supplied the words.
 
+## 2026-12-22 (sixth round) — Let's Connect
+
+- The empty left side now has the company email, phone and office under the title, in the same icon-and-text rows as "What Makes NEXR Different?". Heading stays at the normal section size. Desktop and tablet; on phones the form needs the room. Files: `components/overlay/ConnectDetails.tsx`, `.ways` in `app/home-scene.css`.
+- Tried and removed: a giant title with a group of people along the bottom. It did not match the rest of the site.
+
 ## 2026-12-22 (fifth round) — alignment, words that pop, contact form
 
 - One page edge for header, home, sub pages and footer (`--edge`, `--frame` in `app/globals.css`). Before, there were three different margins.
 - Sub pages: the top picture no longer runs off the right of the screen; it ends under "Let's Connect" with four rounded corners.
 - Home: every right side uses one column; the four points and the contact form moved right, away from the figure. "Contact details:" is a centred heading over the form.
-- Home, left column only: our names in orange, and one key phrase per text lifted. List in `lib/content/emphasis.ts`.
+- Every page: our names in shades of orange, and one key phrase per text lifted (tried on the home left column only, then NEXR chose it everywhere). List in `lib/content/emphasis.ts`, rules in `docs/DESIGN-GUIDE.md`.
 - Fixed: on tablets (1024 to 1279px) the header buttons on sub pages drifted to the middle.
 
 ## 2026-12-22 (fourth round) — home: "Who Can Benefit" and "What Makes NEXR Different"

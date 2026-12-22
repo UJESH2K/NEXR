@@ -7,6 +7,7 @@ import { SECTIONS, type Aside, type Cta, type Section } from '@/lib/sections'
 import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { useScrollApi } from '@/lib/ScrollProvider'
 import { CONTACT_EMAIL } from '@/lib/contact'
+import { Emphasis } from '@/components/ui/Emphasis'
 import { PointDoodle } from '@/components/ui/PointDoodle'
 
 /**
@@ -61,7 +62,7 @@ export function Arrow() {
 function Statement({ aside }: { aside: Extract<Aside, { kind: 'statement' }> }) {
   return (
     <div className="pointer-events-auto">
-      <p className="aside-statement">{aside.text}</p>
+      <p className="aside-statement"><Emphasis>{aside.text}</Emphasis></p>
       <div className="mt-8 flex flex-wrap gap-3">
         {aside.buttons.map((b, i) => (
           <CtaLink key={b.label} cta={b} className={`scene-btn ${i === 0 ? '' : 'scene-btn--dark'}`}>
@@ -81,7 +82,7 @@ function Detail({ aside }: { aside: Extract<Aside, { kind: 'detail' }> }) {
     <div>
       {aside.paragraphs.map((p, i) => (
         <p key={p.slice(0, 24)} className={i === 0 ? 'aside-lead' : 'aside-body'}>
-          {p}
+          <Emphasis>{p}</Emphasis>
         </p>
       ))}
     </div>
@@ -118,8 +119,8 @@ function Audiences({ aside, compact }: { aside: Extract<Aside, { kind: 'audience
             </span>
             <span className="door__more">
               <span>
-                <span className="door__question">{item.question}</span>
-                {compact ? null : <span className="door__body">{item.body}</span>}
+                <span className="door__question"><Emphasis>{item.question}</Emphasis></span>
+                {compact ? null : <span className="door__body"><Emphasis>{item.body}</Emphasis></span>}
               </span>
             </span>
           </Link>
@@ -172,7 +173,7 @@ function Testimonials({ aside }: { aside: Extract<Aside, { kind: 'testimonials' 
   const slots = aside.items.length ? aside.items : [null, null]
   return (
     <div>
-      <p className="aside-statement">{aside.heading}</p>
+      <p className="aside-statement"><Emphasis>{aside.heading}</Emphasis></p>
       <ul className="voices">
         {slots.map((t, i) => (
           <li key={i}>

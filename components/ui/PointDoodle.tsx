@@ -1,7 +1,7 @@
 import type { PointDoodleName } from '@/lib/sections'
 
 /**
- * Line drawings for "What Makes NEXR Different?", one per point. Same hand as
+ * Line drawings for the rows of "What Makes NEXR Different?" and "Let's Connect". Same hand as
  * AudienceDoodle: one stroke, round caps, slightly uneven curves. Each drawing
  * says what its point says, so the list can be read at a glance.
  *
@@ -29,6 +29,19 @@ const PATHS: Record<PointDoodleName, string[]> = {
     'M20 29 L27 28.500',
   ],
   // a home with a heart in it
+  mail: [
+    'M10 15 L53.500 14.500 Q57 15 57 18.500 L57.500 46 Q57 49.500 53.500 49.500 L10.500 50 Q7 49.500 7 46 L6.500 18.500 Q7 15 10 15 Z',
+    'M8.500 18 L30 34.500 Q32 36 34 34.500 L55.500 17.500',
+  ],
+  phone: [
+    'M21 7 L43.500 6.500 Q47 7 47 10.500 L47.500 53.500 Q47 57 43.500 57 L20.500 57.500 Q17 57 17 53.500 L16.500 10.500 Q17 7 21 7 Z',
+    'M28 13 L36.500 12.800',
+    'M29.500 50 L35 49.800',
+  ],
+  place: [
+    'M32 58 Q13 38 13.500 25 Q15 7.500 32 7 Q49.500 7.500 50.500 25 Q50.500 38 32 58 Z',
+    'M32 18 Q39 18.500 39 25 Q38.500 32 32 32 Q25 31.500 25 25 Q25.500 18.500 32 18 Z',
+  ],
   everyday: [
     'M6 31 L32 8 L58 31',
     'M13 26 L13.500 55 L51 55.500 L51 26',

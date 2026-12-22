@@ -14,18 +14,22 @@ One left line and one right line for the whole page, as on inner.world. The logo
 - Pictures end on the page edge with all four corners rounded. Never let one run off the screen.
 - New section on a sub page: put its content in `.sp-wrap` and it lines up by itself.
 - Home scene: text on the left, she stands in the middle, the rest on the right. Every right side uses the same column (`.story-col--aside`), which keeps clear of her. Content narrower than the column (the four points, the form) hugs the page edge, not her.
+- Every home section uses the same heading sizes and the same parts. If a side has only a few words, add rows in the existing icon-and-text style (`.point`), as Let's Connect does with email, phone and office. No oversized titles and no pictures of people on the 3D scene (tried, rejected by NEXR).
 - Form: heading centred over the fields, button centred under them (left-aligned on phones).
 
 ## Words that pop
 
-Only in the **left column of the home scene**. The right column, the other pages, buttons and footer stay plain.
+Approved by NEXR on 22 Dec 2026, on every page. Someone should get the point of a section from these words alone. Buttons, navigation, form, checklist questions and footer stay plain.
 
-| Level | What | Look |
-| --- | --- | --- |
-| Our names | NEXR, MeloWorld, MeloVR, every time | Bold. In headings NEXR `#ffa033`, MeloWorld `#ffb54a`, MeloVR `#ffca66`; in small text `#ffd08a` |
-| Key phrase | One per headline or paragraph ("VR therapy", "privacy") | Heading: apricot `#ffcf9c`, same weight. Small text: bold cream |
+| Level | What | On the home scene | On the cream pages |
+| --- | --- | --- | --- |
+| Our names, every time | NEXR | Heading `#ffa033`, small text `#ffd08a` | Heading `#d15a00`, small text `#a83f00` |
+| | MeloWorld | Heading `#ffb54a`, small text `#ffd08a` | Heading `#c24e00`, small text `#a83f00` |
+| | MeloVR | Heading `#ffca66`, small text `#ffd08a` | Heading `#a86400`, small text `#8a5200` |
+| Big name at the foot of the scene | NEXR / MeloWorld / MeloVR | `#ff7901` / `#ff9a3c` / `#ffb866` | |
+| Key phrase, one per text ("VR therapy", "privacy") | | Heading: apricot `#ffcf9c`, same weight. Small text: bold cream | Heading: `#9e4300`, same weight. Small text: bold |
 
-The pure brand orange is not used for these because it is hard to read on the brown sky. Change the phrases in `lib/content/emphasis.ts`; the component is `components/ui/Emphasis.tsx`.
+Names are always bold (800). The pure brand orange is only used on the dark rock, because it is hard to read on the brown sky and on cream. Change the phrases in `lib/content/emphasis.ts`; the component is `components/ui/Emphasis.tsx`. New text: wrap it in `<Emphasis>` and add its key phrase to the list.
 
 ## Fonts
 
@@ -54,6 +58,8 @@ Loaded in `app/layout.tsx`. Sizes grow with the screen (`clamp(min, vw, max)`), 
 | **Who Can Benefit:** description | `.door__body` | 20 | 17 | not shown | Manrope 400 |
 | **What Makes NEXR Different:** key words | `.point__key` | 42 | 32 | 24 | Playfair 600 |
 | **What Makes NEXR Different:** other words | `.point__rest` | 19 | 16 | 16 | Manrope 500 |
+| Let's Connect: email, phone | `.ways__link` | 24 | 19 | not shown | Manrope 600 |
+| Let's Connect: office | `.ways__place` | 19 | 16 | not shown | Manrope 500 |
 | Contact form heading | `.scene-form__heading` | 35 | 30 | 22 | Playfair 600 |
 
 ## Text sizes: sub pages (`app/globals.css`, "SUB PAGES v3")

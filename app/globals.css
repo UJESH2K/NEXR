@@ -2611,6 +2611,28 @@ html:has(.sp-page) body {
   color: var(--espresso-900);
 }
 
+/* Words that pop on the cream pages (components/ui/Emphasis.tsx). Our names:
+   bold, a shade of orange each; small text uses a darker tone than headlines
+   so it stays readable. The scene has its own shades in home-scene.css. */
+.brand {
+  font-weight: 800;
+  white-space: nowrap;
+  color: #a83f00;
+}
+.brand--melovr { color: #8a5200; }
+:is(.sp-hero__title, .sp-h2, .sp-split__text, .sp-check__yes, .sp-related__link) .brand--nexr { color: #d15a00; }
+:is(.sp-hero__title, .sp-h2, .sp-split__text, .sp-check__yes, .sp-related__link) .brand--meloworld { color: #c24e00; }
+:is(.sp-hero__title, .sp-h2, .sp-split__text, .sp-check__yes, .sp-related__link) .brand--melovr { color: #a86400; }
+
+/* The one key phrase of a text (lib/content/emphasis.ts), quieter than a name:
+   in running text only heavier, in a headline a warm tone at the same weight. */
+.key { font-weight: 700; }
+:is(.sp-hero__title, .sp-h2, .sp-split__text, .sp-story__line) .key {
+  font-weight: inherit;
+  color: #9e4300;
+}
+.sp-story__line .key { white-space: nowrap; }
+
 /* Header controls sit on the same two lines as the content below them. */
 .site-header {
   padding-inline: var(--edge);

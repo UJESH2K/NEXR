@@ -17,7 +17,7 @@
 /** A button. `href` goes to a page; `beat` scrolls the home scene to a beat id. */
 export type Cta = { label: string; href?: string; beat?: string }
 
-export type PointDoodleName = 'individual' | 'privacy' | 'immersive' | 'everyday'
+export type PointDoodleName = 'individual' | 'privacy' | 'immersive' | 'everyday' | 'mail' | 'phone' | 'place'
 
 /** `text` is the script's sentence. `key` is the part of it that is set large; it must appear in `text` as written. */
 export type Point = { text: string; key: string; doodle: PointDoodleName }

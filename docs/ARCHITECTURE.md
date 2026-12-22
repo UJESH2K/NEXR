@@ -35,6 +35,7 @@ Rule: components never hold copy; they render what these files give them. Every 
 - `components/overlay/StoryOverlay.tsx` — left column. `bigWord: true` on a beat means its name is the big word at the foot of the scene.
 - `app/home-scene.css` — all type, buttons and form styling for the scene. Rules: no cards, no glass, no gradients; navigator and header button solid black. `.scene-btn` is THE button, used on every page.
 - `components/overlay/BeatAside.tsx` — right column, one renderer per `aside.kind` (`statement`, `detail`, `audiences`, `points`, `testimonials`, `form`) + `CtaLink` (a button is either `href` → page or `beat` → glide to a beat).
+- `components/overlay/ConnectDetails.tsx` — email, phone and office under "Let's Connect".
 - `components/overlay/HomeScrollDriver.tsx` — scroll track (300svh per beat) → `lib/scrollStore.ts` progress. The track ends just after the last pose comes to rest (`lib/sceneTrack.ts`), then the footer slides over the still scene. While it does, `<html data-past-scene>` fades the navigator.
 - `components/r3f/*` — the 3D scene (character, sky, panels, camera). `lib/cards.ts` holds the model URL.
 - `components/site/StaticHome.tsx` — the no-WebGL / reduced-motion version of the same beats.

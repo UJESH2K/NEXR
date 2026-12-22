@@ -18,6 +18,7 @@ import {
 } from '@/lib/content/subpages'
 import { ActionButton } from './ActionButton'
 import { Campfire } from './Campfire'
+import { Emphasis } from '@/components/ui/Emphasis'
 import { pictureFor } from './assets'
 import { ClosingLine } from './ClosingLine'
 import { GatherChecklist } from './GatherChecklist'
@@ -105,18 +106,18 @@ export function Hero({ block, name }: { block: HeroBlock; name: string }) {
           {headline.length <= 40
             ? headline.split(/(?<=\.)\s+/).map((sentence) => (
                 <span key={sentence} className="block">
-                  {sentence}{' '}
+                  <Emphasis>{sentence}</Emphasis>{' '}
                 </span>
               ))
-            : headline}
+            : <Emphasis>{headline}</Emphasis>}
         </h1>
-        {block.sub ? <p className="sp-hero__sub">{block.sub}</p> : null}
+        {block.sub ? <p className="sp-hero__sub"><Emphasis>{block.sub}</Emphasis></p> : null}
         <div className="sp-hero__actions" id={block.actionsId}>
           {block.actions.map((action) => (
             <ActionButton key={action.label} action={action} />
           ))}
         </div>
-        {block.note ? <p className="sp-hero__note">{block.note}</p> : null}
+        {block.note ? <p className="sp-hero__note"><Emphasis>{block.note}</Emphasis></p> : null}
       </div>
 
       <div className="sp-collage">
@@ -127,18 +128,6 @@ export function Hero({ block, name }: { block: HeroBlock; name: string }) {
     </section>
   )
 }
-
-/** A hyphenated word never splits across two lines at display size. */
-const keepHyphens = (text: string) =>
-  text.split(/(\S+-\S+)/).map((part, i) =>
-    i % 2 ? (
-      <span key={part} className="whitespace-nowrap">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  )
 
 // ── story ─────────────────────────────────────────────────────────────────
 
@@ -153,7 +142,7 @@ export function Story({ block }: { block: StoryBlock }) {
         {block.panels.map((panel, i) => (
           <div key={panel.line} className={`sp-story__panel${i === block.panels.length - 1 ? ' sp-story__panel--turn' : ''}`}>
             <Picture src={panel.image} className="sp-story__pic" sizes="(min-width: 900px) 48vw, 92vw" />
-            <p className="sp-story__line">{keepHyphens(panel.line)}</p>
+            <p className="sp-story__line"><Emphasis>{panel.line}</Emphasis></p>
           </div>
         ))}
       </div>
@@ -182,7 +171,7 @@ export function Features({ block }: { block: FeaturesBlock }) {
     <section className="sp-band" aria-labelledby="sp-features">
       <div className="sp-wrap">
         <h2 id="sp-features" className="sp-h2">
-          {block.heading}
+          <Emphasis>{block.heading}</Emphasis>
         </h2>
         <ul className="sp-features">
           {block.items.map((item) => (
@@ -192,8 +181,8 @@ export function Features({ block }: { block: FeaturesBlock }) {
               ) : (
                 <People people={item.image.people} />
               )}
-              <h3 className="sp-feature__title">{item.title}</h3>
-              <p className="sp-feature__text">{item.text}</p>
+              <h3 className="sp-feature__title"><Emphasis>{item.title}</Emphasis></h3>
+              <p className="sp-feature__text"><Emphasis>{item.text}</Emphasis></p>
             </li>
           ))}
         </ul>
@@ -209,7 +198,7 @@ export function Steps({ block }: { block: StepsBlock }) {
     <section className="sp-band sp-steps-band" aria-labelledby="sp-steps">
       <div className="sp-wrap">
         <h2 id="sp-steps" className="sp-h2 sp-steps__heading">
-          {block.heading}
+          <Emphasis>{block.heading}</Emphasis>
         </h2>
         <ol className="sp-steps">
           {block.steps.map((step, i) => {
@@ -265,12 +254,12 @@ export function Checklist({ block }: { block: ChecklistBlock }) {
     <section className="sp-band" aria-labelledby="sp-check">
       <div className="sp-wrap sp-check">
         <h2 id="sp-check" className="sp-h2 sp-check__heading">
-          {block.heading}
+          <Emphasis>{block.heading}</Emphasis>
         </h2>
         <GatherChecklist items={block.items} people={people} />
         <div className="sp-check__outro">
-          <p className="sp-check__yes">{block.outro}</p>
-          {block.outroBody ? <p className="sp-check__body">{block.outroBody}</p> : null}
+          <p className="sp-check__yes"><Emphasis>{block.outro}</Emphasis></p>
+          {block.outroBody ? <p className="sp-check__body"><Emphasis>{block.outroBody}</Emphasis></p> : null}
           {block.action ? <ActionButton action={block.action} /> : null}
         </div>
       </div>
@@ -285,8 +274,8 @@ export function Split({ block, flip }: { block: SplitBlock; flip: boolean }) {
     <section className={`sp-band sp-split${flip ? ' sp-split--flip' : ''}`}>
       <div className="sp-wrap sp-split__grid">
         <div className="sp-split__copy">
-          {block.text ? <h2 className="sp-split__text">{block.text}</h2> : null}
-          {block.body ? <p className="sp-split__body">{block.body}</p> : null}
+          {block.text ? <h2 className="sp-split__text"><Emphasis>{block.text}</Emphasis></h2> : null}
+          {block.body ? <p className="sp-split__body"><Emphasis>{block.body}</Emphasis></p> : null}
           {block.todo ? <Todo lines={block.todo} /> : null}
         </div>
         <Picture
@@ -307,7 +296,7 @@ export function List({ block }: { block: ListBlock }) {
     <section className="sp-band sp-band--alt" aria-labelledby="sp-list">
       <div className="sp-wrap">
         <h2 id="sp-list" className="sp-h2">
-          {block.heading}
+          <Emphasis>{block.heading}</Emphasis>
         </h2>
         <ul className="sp-list">
           {block.items.map((item) => (
@@ -337,12 +326,12 @@ export function Related({ block }: { block: RelatedBlock }) {
       <div className="sp-wrap sp-related__grid">
         {block.groups.map((group) => (
           <div key={group.heading}>
-            <h2 className="sp-related__heading">{group.heading}</h2>
+            <h2 className="sp-related__heading"><Emphasis>{group.heading}</Emphasis></h2>
             <ul className="sp-related__list">
               {group.links.map((key) => (
                 <li key={key}>
                   <Link href={SUBPAGE_HREFS[key]} className="sp-related__link">
-                    <span>{SUBPAGE_LABELS[key]}</span>
+                    <span><Emphasis>{SUBPAGE_LABELS[key]}</Emphasis></span>
                     <ArrowUpRight aria-hidden="true" strokeWidth={1.6} className="sp-related__arrow" />
                   </Link>
                 </li>

@@ -125,16 +125,20 @@
   .beat-title--tagline { margin-top: 0.5rem; font-size: 1.15rem; line-height: 1.35; font-family: var(--font-sans); }
 }
 
-/* Words that pop. Left column of the scene only (components/ui/Emphasis.tsx);
-   the right column, the other pages and the footer stay plain.
-   Names: bold, a light orange each, because the brand orange itself sinks into
-   the brown sky. Key phrase: one per text, quieter. */
-.brand { font-weight: 800; white-space: nowrap; color: #ffd08a; }
-.beat-title .brand--nexr { color: #ffa033; }
-.beat-title .brand--meloworld { color: #ffb54a; }
-.beat-title .brand--melovr { color: #ffca66; }
-.key { font-weight: 700; color: #fff6e8; }
-.beat-title .key { font-weight: inherit; color: #ffcf9c; }
+/* Words that pop, on the scene (components/ui/Emphasis.tsx).
+   Names: a light orange each, because the brand orange itself sinks into the
+   brown sky; on the dark rock at the foot it can be itself. Key phrase: one
+   per text, full cream in small text, apricot in headlines. */
+:is(.beat-layer, .static-home) .brand { color: #ffd08a; }
+:is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .brand--nexr { color: #ffa033; }
+:is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .brand--meloworld { color: #ffb54a; }
+:is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .brand--melovr { color: #ffca66; }
+:is(.beat-layer, .static-home) .key { color: #fff6e8; }
+:is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .key { font-weight: inherit; color: #ffcf9c; }
+.big-word .brand { font-weight: inherit; }
+.big-word .brand--nexr { color: #ff7901; }
+.big-word .brand--meloworld { color: #ff9a3c; }
+.big-word .brand--melovr { color: #ffb866; }
 
 /* ── right column ────────────────────────────────────────────────────── */
 
@@ -297,6 +301,24 @@
 .scene-form__field input:-webkit-autofill {
   -webkit-text-fill-color: var(--scene-cream);
   transition: background-color 99999s;
+}
+
+/* ── Let's Connect: email, phone, office under the title ─────────────── */
+.ways { display: none; }
+@media (min-width: 1024px) {
+  .ways { display: grid; margin-top: clamp(1.4rem, 3.6vh, 2.4rem); }
+  .ways .point__doodle { width: clamp(2.4rem, 3.1vw, 3.5rem); }
+  .ways__link,
+  .ways__place { font-size: clamp(1.05rem, 1.35vw, 1.5rem); font-weight: 600; line-height: 1.4; }
+  .ways__place { display: block; max-width: 24em; font-size: clamp(0.98rem, 1.1vw, 1.2rem); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+  .ways__link {
+    pointer-events: auto;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 0.25s ease;
+  }
+  .ways__link:hover { text-decoration-color: #ff9a3c; }
+  .ways__link:focus-visible { outline: 2px solid var(--scene-cream); outline-offset: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
