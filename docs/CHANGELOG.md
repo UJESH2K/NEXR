@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session: what changed, where, and who supplied the words.
 
+## 2026-12-22 (fifth round) — alignment, words that pop, contact form
+
+- One page edge for header, home, sub pages and footer (`--edge`, `--frame` in `app/globals.css`). Before, there were three different margins.
+- Sub pages: the top picture no longer runs off the right of the screen; it ends under "Let's Connect" with four rounded corners.
+- Home: every right side uses one column; the four points and the contact form moved right, away from the figure. "Contact details:" is a centred heading over the form.
+- Home, left column only: our names in orange, and one key phrase per text lifted. List in `lib/content/emphasis.ts`.
+- Fixed: on tablets (1024 to 1279px) the header buttons on sub pages drifted to the middle.
+
 ## 2026-12-22 (fourth round) — home: "Who Can Benefit" and "What Makes NEXR Different"
 
 - Who Can Benefit: the three names are now the standard buttons. Black at rest, orange while open; pointing at one opens its text and closes the last. Text enlarged: question 19 → 26px, description 16 → 20px on a 1920 screen. Files: `Audiences` in `components/overlay/BeatAside.tsx`, `.door*` in `app/home-scene.css`.

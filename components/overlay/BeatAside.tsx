@@ -211,7 +211,7 @@ function ConnectForm({ aside }: { aside: Extract<Aside, { kind: 'form' }> }) {
   }
   return (
     <form onSubmit={onSubmit} noValidate className="scene-form pointer-events-auto">
-      <p className="aside-lead">{aside.heading}</p>
+      <p className="scene-form__heading">{aside.heading}</p>
       {aside.fields.map((f) => (
         <label key={f.name} htmlFor={`${base}-${f.name}`} className="scene-form__field">
           <span>{f.label}</span>
@@ -224,7 +224,7 @@ function ConnectForm({ aside }: { aside: Extract<Aside, { kind: 'form' }> }) {
           />
         </label>
       ))}
-      <button type="submit" {...hoverable} className="scene-btn mt-7">
+      <button type="submit" {...hoverable} className="scene-btn scene-form__submit">
         {aside.submit}
         <Arrow />
       </button>
@@ -261,7 +261,7 @@ export function BeatAside({ section, side }: { section: Section; side: 'left' | 
   if (!section.aside) return null
   return (
     <div
-      className="story-col story-col--mid absolute hidden lg:block"
+      className="story-col story-col--mid story-col--aside absolute hidden lg:block"
       style={{ [side]: 'var(--gutter)' }}
     >
       {renderAside(section, false)}

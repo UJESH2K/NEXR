@@ -52,7 +52,7 @@ export function Header() {
       // columns are equal (1fr each), so the route list sits on the true
       // centre of the window rather than wherever the left edge pushes it,
       // and every control shares one height and one centre line.
-      className={`safe-top fixed inset-x-0 top-0 grid grid-cols-[1fr_auto] items-center gap-4 px-4 py-4 md:px-10 md:py-5 lg:grid-cols-[1fr_auto_1fr] ${
+      className={`site-header safe-top fixed inset-x-0 top-0 grid grid-cols-[1fr_auto] items-center gap-4 py-4 md:py-5 ${overScene ? 'lg:grid-cols-[1fr_auto_1fr]' : 'xl:grid-cols-[1fr_auto_1fr]'} ${
         overScene
           ? // Over the scene the bar is see-through to the pointer as well as
             // to the eye: the beat navigator shares this row, and an empty
@@ -60,7 +60,7 @@ export function Header() {
             'pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
           : // Sub pages: the same floating chrome as the scene, no bar. The
             // empty middle of the row passes clicks through to the page.
-            'site-header--light pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
+            'site-header--framed site-header--light pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
       }`}
       style={{ zIndex: 'var(--z-chrome)' }}
     >

@@ -2,6 +2,7 @@
 
 import { Arrow, AsideBlock, CtaLink } from '@/components/overlay/BeatAside'
 
+import { Emphasis } from '@/components/ui/Emphasis'
 import { SECTIONS } from '@/lib/sections'
 
 /**
@@ -40,19 +41,19 @@ export function StaticHome() {
 
             {section.kicker ? (
               <p className="beat-lead">
-                {section.kicker}
+                <Emphasis>{section.kicker}</Emphasis>
               </p>
             ) : null}
 
             <Heading
               className="beat-title"
             >
-              {section.headline}
+              <Emphasis>{section.headline}</Emphasis>
             </Heading>
 
             {section.body.map((paragraph) => (
               <p key={paragraph.slice(0, 24)} className="beat-body">
-                {paragraph}
+                <Emphasis>{paragraph}</Emphasis>
               </p>
             ))}
 

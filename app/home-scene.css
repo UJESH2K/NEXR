@@ -70,8 +70,11 @@
   .story-col {
     width: min(33rem, calc(50vw - var(--char-half) - var(--gutter) - 2.5rem));
   }
-  /* Room for the longest key phrase on one line. */
-  .story-col:has(.points) { width: min(37rem, calc(50vw - var(--char-half) - var(--gutter) - 2.5rem)); }
+  /* One right column for every section: same start line, same end on the page
+     edge, always clear of the figure. */
+  .story-col--aside { width: min(36.5rem, 34vw, calc(50vw - var(--char-half) - var(--gutter) - 2.5rem)); }
+  /* The list is narrower than the column; it hugs the page edge, not the figure. */
+  .story-col--aside > :has(> .points) { width: fit-content; margin-left: auto; }
 }
 
 /* ── left column ─────────────────────────────────────────────────────── */
@@ -121,6 +124,17 @@
 @media (max-width: 1023px) {
   .beat-title--tagline { margin-top: 0.5rem; font-size: 1.15rem; line-height: 1.35; font-family: var(--font-sans); }
 }
+
+/* Words that pop. Left column of the scene only (components/ui/Emphasis.tsx);
+   the right column, the other pages and the footer stay plain.
+   Names: bold, a light orange each, because the brand orange itself sinks into
+   the brown sky. Key phrase: one per text, quieter. */
+.brand { font-weight: 800; white-space: nowrap; color: #ffd08a; }
+.beat-title .brand--nexr { color: #ffa033; }
+.beat-title .brand--meloworld { color: #ffb54a; }
+.beat-title .brand--melovr { color: #ffca66; }
+.key { font-weight: 700; color: #fff6e8; }
+.beat-title .key { font-weight: inherit; color: #ffcf9c; }
 
 /* ── right column ────────────────────────────────────────────────────── */
 
@@ -244,6 +258,7 @@
 
 /* The version without 3D or motion (StaticHome): same type, plain dark ground. */
 .static-home { background: #2a1509; }
+.static-home .scene-form { margin-left: 0; }
 
 /* Voices */
 .voices { margin-top: 1.6rem; display: grid; gap: 1.5rem; }
@@ -253,7 +268,17 @@
 .template-note { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: rgb(246 237 223 / 0.72); }
 
 /* Form: lines on the scene, not a card. */
-.scene-form { max-width: 26rem; }
+.scene-form { max-width: 26rem; margin-left: auto; }
+.scene-form__heading {
+  margin-bottom: clamp(0.9rem, 2.4vh, 1.6rem);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.1vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--scene-cream);
+}
+.scene-form__submit { display: flex; margin: clamp(1.4rem, 3.6vh, 2.1rem) auto 0; }
 .scene-form__field { display: block; margin-top: clamp(0.7rem, 2vh, 1.15rem); }
 .scene-form__field > span { display: block; font-size: 14px; font-weight: 500; color: rgb(246 237 223 / 0.88); }
 .scene-form__field input {
@@ -310,6 +335,8 @@
   .door__btn { min-height: 46px; padding-inline: 1.25rem; }
   .door__question { padding-top: 0.5rem; font-size: 1.02rem; font-weight: 400; }
   .scene-form { max-width: none; }
+  .scene-form__heading { margin-bottom: 0.4rem; text-align: left; }
+  .scene-form__submit { margin: 1.1rem 0 0; }
   .scene-form__field { margin-top: 0.55rem; }
   .scene-form__field input { min-height: 38px; }
   .beat-title--long { font-size: 1.6rem; }

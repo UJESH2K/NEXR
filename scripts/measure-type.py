@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 STYLES = {
     '/': ['beat-eyebrow', 'beat-title', 'beat-title--long', 'beat-title--tagline', 'beat-lead', 'beat-body',
           'aside-statement', 'aside-lead', 'aside-body', 'door__btn', 'door__question', 'door__body',
-          'point__key', 'point__rest', 'scene-btn', 'template-note'],
+          'point__key', 'point__rest', 'scene-form__heading', 'scene-btn', 'template-note'],
     '/meloworld': None, '/melovr': None, '/about': None,
 }
 SIZES = [(1920, 970), (1440, 900), (390, 844)]

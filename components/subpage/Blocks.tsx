@@ -120,7 +120,7 @@ export function Hero({ block, name }: { block: HeroBlock; name: string }) {
       </div>
 
       <div className="sp-collage">
-        <Picture src={block.world} priority className="sp-collage__world" sizes="(min-width: 1024px) 62vw, 100vw" />
+        <Picture src={block.world} priority className="sp-collage__world" sizes="(min-width: 1024px) 52vw, 92vw" />
         {pictureFor(block.world)?.includes('/world/gathering.webp') ? <Campfire /> : null}
         <FigureImage figure={block.figure} />
       </div>
@@ -207,7 +207,7 @@ export function Features({ block }: { block: FeaturesBlock }) {
 export function Steps({ block }: { block: StepsBlock }) {
   return (
     <section className="sp-band sp-steps-band" aria-labelledby="sp-steps">
-      <div className="sp-wrap sp-wrap--wide">
+      <div className="sp-wrap">
         <h2 id="sp-steps" className="sp-h2 sp-steps__heading">
           {block.heading}
         </h2>

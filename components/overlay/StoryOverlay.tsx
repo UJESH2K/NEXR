@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { Emphasis } from '@/components/ui/Emphasis'
 import { SECTIONS, type Section } from '@/lib/sections'
 import { useScrollSnapshot } from '@/lib/useScrollSnapshot'
 import { Arrow, AsideInline, BeatAside, CtaLink } from './BeatAside'
@@ -54,16 +55,16 @@ function Beat({ section, visible, index }: { section: Section; visible: boolean;
 
         {named ? (
           <>
-            <h2 className="beat-title beat-title--name">{section.headline}</h2>
-            <p className="beat-title beat-title--tagline">{section.kicker}</p>
+            <h2 className="beat-title beat-title--name"><Emphasis>{section.headline}</Emphasis></h2>
+            <p className="beat-title beat-title--tagline"><Emphasis>{section.kicker ?? ''}</Emphasis></p>
           </>
         ) : (
-          <h2 className={`beat-title ${long ? 'beat-title--long' : ''}`}>{section.headline}</h2>
+          <h2 className={`beat-title ${long ? 'beat-title--long' : ''}`}><Emphasis>{section.headline}</Emphasis></h2>
         )}
 
         {section.body.map((paragraph, i) => (
           <p key={paragraph.slice(0, 24)} className={i === 0 && section.body.length > 1 ? 'beat-lead' : 'beat-body'}>
-            {paragraph}
+            <Emphasis>{paragraph}</Emphasis>
           </p>
         ))}
 

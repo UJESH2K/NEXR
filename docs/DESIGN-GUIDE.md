@@ -2,6 +2,31 @@
 
 Use a style from these tables before inventing a new size. Sizes are real pixels, measured in the browser on 22 Dec 2026. After changing one, run `python3 scripts/measure-type.py` with the site on :3000 and update the table.
 
+## Page edge and alignment
+
+One left line and one right line for the whole page, as on inner.world. The logo, headings, pictures, "Let's Connect" and the footer all start and end on them. Only background colours go past.
+
+| Token (`app/globals.css`) | Value | Meaning |
+| --- | --- | --- |
+| `--edge` | 4% of the screen, 20px to 72px | Distance from the screen side |
+| `--frame` | 1664px | Widest the content gets; past that it stays centred |
+
+- Pictures end on the page edge with all four corners rounded. Never let one run off the screen.
+- New section on a sub page: put its content in `.sp-wrap` and it lines up by itself.
+- Home scene: text on the left, she stands in the middle, the rest on the right. Every right side uses the same column (`.story-col--aside`), which keeps clear of her. Content narrower than the column (the four points, the form) hugs the page edge, not her.
+- Form: heading centred over the fields, button centred under them (left-aligned on phones).
+
+## Words that pop
+
+Only in the **left column of the home scene**. The right column, the other pages, buttons and footer stay plain.
+
+| Level | What | Look |
+| --- | --- | --- |
+| Our names | NEXR, MeloWorld, MeloVR, every time | Bold. In headings NEXR `#ffa033`, MeloWorld `#ffb54a`, MeloVR `#ffca66`; in small text `#ffd08a` |
+| Key phrase | One per headline or paragraph ("VR therapy", "privacy") | Heading: apricot `#ffcf9c`, same weight. Small text: bold cream |
+
+The pure brand orange is not used for these because it is hard to read on the brown sky. Change the phrases in `lib/content/emphasis.ts`; the component is `components/ui/Emphasis.tsx`.
+
 ## Fonts
 
 | Font | Used for | In CSS |
@@ -29,6 +54,7 @@ Loaded in `app/layout.tsx`. Sizes grow with the screen (`clamp(min, vw, max)`), 
 | **Who Can Benefit:** description | `.door__body` | 20 | 17 | not shown | Manrope 400 |
 | **What Makes NEXR Different:** key words | `.point__key` | 42 | 32 | 24 | Playfair 600 |
 | **What Makes NEXR Different:** other words | `.point__rest` | 19 | 16 | 16 | Manrope 500 |
+| Contact form heading | `.scene-form__heading` | 35 | 30 | 22 | Playfair 600 |
 
 ## Text sizes: sub pages (`app/globals.css`, "SUB PAGES v3")
 

@@ -24,7 +24,7 @@ Labels everywhere: MeloWorld, MeloVR, For Employers, For Colleges & Universities
 - Steps: four large pictures. Set `video.youtubeId` in `lib/content/subpages.ts` to show the intro video.
 - `components/subpage/assets.ts`: `pictureFor()` prefers a same-named file in public/images/final/. Also a server-side `existsSync` check. A world image that has not landed yet keeps
   its 16:10 cream-200 box with "// Image". A missing figure renders nothing. No broken images, no layout jump.
-- Hero: one world image (public/images/world/*.webp, 1600x1000) that runs off the right edge from 1024px, and
+- Hero: one world image (public/images/world/*.webp, 1600x1000) that ends on the page edge, and
   ONE person (public/images/people/*) standing on its left edge on a flat blurred contact shadow.
 - `lib/subpageMeta.ts` and `app/{meloworld,melovr,about}/page.tsx`, `app/for/*/page.tsx`: thin wrappers.
 

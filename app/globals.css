@@ -648,7 +648,11 @@ html[data-route='page'] .curtain:not(.is-driven) {
  */
 :root {
   --char-half: 11vh;
-  --gutter: clamp(20px, 3vw, 72px);
+  /* The one page edge. Header, scene, sub pages and footer all start and end
+     on it; nothing but a background colour goes past it. */
+  --edge: clamp(1.25rem, 4vw, 4.5rem);
+  --frame: 104rem;
+  --gutter: var(--edge);
 }
 
 .story-col {
@@ -731,11 +735,6 @@ html[data-route='page'] .curtain:not(.is-driven) {
 
 /* Phones proper. The gutter tightens and the type steps down a little, because
    at 390px the desktop measure leaves about four words to a line. */
-@media (max-width: 639px) {
-  :root {
-    --gutter: 20px;
-  }
-}
 
 /* ── buttons ───────────────────────────────────────────────────────────── */
 
@@ -2580,8 +2579,8 @@ html[data-returning] .overlay-layer {
    wins over Tailwind utilities on the same element without !important.
    ══════════════════════════════════════════════════════════════════════ */
 :root {
-  --sp-gutter: clamp(1.25rem, 5vw, 4.5rem);
-  --sp-max: 82rem;
+  --sp-gutter: var(--edge);
+  --sp-max: calc(var(--frame) + 2 * var(--edge));
   --sp-band: clamp(5.5rem, 11vw, 9.5rem);
   --sp-radius: clamp(1.25rem, 2vw, 1.75rem);
 }
@@ -2610,6 +2609,15 @@ html:has(.sp-page) body {
 .sp-page ::selection {
   background: var(--apricot-300);
   color: var(--espresso-900);
+}
+
+/* Header controls sit on the same two lines as the content below them. */
+.site-header {
+  padding-inline: var(--edge);
+}
+
+.site-header--framed {
+  padding-inline: max(var(--edge), calc((100% - var(--frame)) / 2));
 }
 
 .sp-wrap {
@@ -2755,9 +2763,9 @@ html:has(.sp-page) body {
 @media (min-width: 1024px) {
   .sp-hero {
     min-height: min(100svh, 62rem);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
     /* Room for the figure, half of which stands left of the image. */
-    gap: clamp(6.5rem, 9vw, 10rem);
+    gap: clamp(6.5rem, 10vw, 12rem);
   }
 }
 
@@ -2853,20 +2861,12 @@ html:has(.sp-page) body {
   }
 }
 
-/* The collage: one large world image that runs off the right edge, and one
-   figure standing at its left edge, feet on the image's bottom line. */
+/* The collage: one large world image that ends on the page edge, and one
+   figure standing at its left side, feet on the image's bottom line. */
 .sp-collage {
-  --bleed: calc(var(--sp-gutter) + 2rem);
   position: relative;
-  width: calc(100% + var(--bleed));
+  width: 100%;
   margin-bottom: 1.5rem;
-}
-
-@media (min-width: 1024px) {
-  .sp-collage {
-    --bleed: calc(var(--sp-gutter) + max(0px, (100vw - var(--sp-max)) / 2) + 3rem);
-    width: min(calc(100% + var(--bleed)), 60vw);
-  }
 }
 
 .sp-collage__world {
@@ -2887,7 +2887,7 @@ html:has(.sp-page) body {
 
 @media (max-width: 1023px) {
   .sp-figure {
-    translate: -18% 0;
+    translate: -8% 0;
     height: 104%;
   }
 }
@@ -2931,6 +2931,8 @@ html:has(.sp-page) body {
 
 .sp-story__pic {
   aspect-ratio: 1;
+  width: 100%;
+  max-width: 44rem;
 }
 
 .sp-story__line {
@@ -2958,6 +2960,7 @@ html:has(.sp-page) body {
   }
   .sp-story__panel:nth-of-type(2) .sp-story__pic {
     order: 2;
+    justify-self: end;
   }
   /* The turn: the widest picture and the largest line. */
   .sp-story__panel--turn {
@@ -3060,10 +3063,6 @@ html:has(.sp-page) body {
 }
 
 /* ── steps ────────────────────────────────────────────────────────────── */
-.sp-wrap--wide {
-  max-width: 100rem;
-}
-
 .sp-steps-band {
   background: var(--cream-100);
 }
@@ -3132,8 +3131,7 @@ html:has(.sp-page) body {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     padding-bottom: 4.5rem;
-    /* Wider than the text column: the pictures are the point here. */
-    margin-inline: calc(50% - min(50vw - 1.5rem, 50rem));
+
   }
   /* The steps climb and fall a little, like a walk rather than a table. */
   .sp-step:nth-child(even) {
