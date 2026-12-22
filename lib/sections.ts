@@ -17,6 +17,11 @@
 /** A button. `href` goes to a page; `beat` scrolls the home scene to a beat id. */
 export type Cta = { label: string; href?: string; beat?: string }
 
+export type PointDoodleName = 'individual' | 'privacy' | 'immersive' | 'everyday'
+
+/** `text` is the script's sentence. `key` is the part of it that is set large; it must appear in `text` as written. */
+export type Point = { text: string; key: string; doodle: PointDoodleName }
+
 export type Aside =
   /** A bold statement with buttons under it. */
   | { kind: 'statement'; text: string; buttons: Cta[] }
@@ -25,7 +30,7 @@ export type Aside =
   /** The three audiences, each a door to its own page. */
   | { kind: 'audiences'; items: { title: string; question: string; body: string; href: string }[] }
   /** Short points with a button. */
-  | { kind: 'points'; items: string[]; button?: Cta }
+  | { kind: 'points'; items: Point[]; button?: Cta }
   /**
    * Testimonials. The script asks for short real quotes from users, therapists,
    * partner organisations or institutions. None have been supplied, so `items`
@@ -190,10 +195,10 @@ export const SECTIONS: Section[] = [
     aside: {
       kind: 'points',
       items: [
-        'Designed around Individual needs',
-        'Privacy that encourages openness',
-        'Immersive and interactive experiences with purpose',
-        'Connecting support with everyday life',
+        { text: 'Designed around Individual needs', key: 'Individual needs', doodle: 'individual' },
+        { text: 'Privacy that encourages openness', key: 'Privacy', doodle: 'privacy' },
+        { text: 'Immersive and interactive experiences with purpose', key: 'Immersive and interactive', doodle: 'immersive' },
+        { text: 'Connecting support with everyday life', key: 'everyday life', doodle: 'everyday' },
       ],
       // Script: "The cta redirects to submit section".
       button: { label: 'Start Your Journey Today', beat: 'connect' },

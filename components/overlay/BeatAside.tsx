@@ -1,12 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useId, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { SECTIONS, type Aside, type Cta, type Section } from '@/lib/sections'
 import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { useScrollApi } from '@/lib/ScrollProvider'
 import { CONTACT_EMAIL } from '@/lib/contact'
+import { PointDoodle } from '@/components/ui/PointDoodle'
 
 /**
  * The right-hand column of a beat (desktop), and the same content inline under
@@ -87,13 +88,13 @@ function Detail({ aside }: { aside: Extract<Aside, { kind: 'detail' }> }) {
   )
 }
 
-/* ── audiences: three doors ───────────────────────────────────────────── */
+/* ── audiences: three buttons that open ───────────────────────────────────────────── */
 
 /**
- * Three names set large. The one being pointed at (or focused) opens to its
- * question and its line of copy, so the frame holds one thought at a time
- * instead of nine lines of small text. Each name is a link to its own page.
- * On phones there is no pointer, so every question is simply shown.
+ * Three buttons, the same ones used everywhere else: black at rest, orange
+ * while open. Pointing at one (or tabbing to it) opens its question and its
+ * line of copy and closes the last, so the frame holds one thought at a time.
+ * On phones there is no pointer, so all are orange and every question shows.
  */
 function Audiences({ aside, compact }: { aside: Extract<Aside, { kind: 'audiences' }>; compact: boolean }) {
   const [open, setOpen] = useState(0)
@@ -111,9 +112,9 @@ function Audiences({ aside, compact }: { aside: Extract<Aside, { kind: 'audience
             onMouseLeave={() => resetCursor()}
             onFocus={() => setOpen(i)}
           >
-            <span className="door__name">
+            <span className="scene-btn door__btn">
               {item.title}
-              <ArrowRight aria-hidden="true" size={24} strokeWidth={1.75} className="door__arrow" />
+              <Arrow />
             </span>
             <span className="door__more">
               <span>
@@ -130,15 +131,28 @@ function Audiences({ aside, compact }: { aside: Extract<Aside, { kind: 'audience
 
 /* ── points: what makes NEXR different ────────────────────────────────── */
 
+/**
+ * Each point is one sentence from the script, set in two sizes: the part worth
+ * remembering is large, the rest is quiet, so four glances give four ideas.
+ * They arrive one at a time, each with its drawing. Pointing at one dims the others.
+ */
 function Points({ aside }: { aside: Extract<Aside, { kind: 'points' }> }) {
   return (
     <div className="pointer-events-auto">
       <ul className="points">
-        {aside.items.map((item, i) => (
-          <li key={item} style={{ transitionDelay: `${180 + i * 110}ms` }}>
-            {item}
-          </li>
-        ))}
+        {aside.items.map(({ text, key, doodle }, i) => {
+          const [before, after] = text.split(key)
+          return (
+            <li key={text} className="point" style={{ '--i': i } as CSSProperties}>
+              <PointDoodle name={doodle} />
+              <p className="point__text">
+                {before ? <span className="point__rest">{before}</span> : null}
+                <strong className="point__key">{key}</strong>
+                {after ? <span className="point__rest">{after}</span> : null}
+              </p>
+            </li>
+          )
+        })}
       </ul>
       {aside.button ? (
         <CtaLink cta={aside.button} className="scene-btn mt-8">

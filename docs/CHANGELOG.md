@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session: what changed, where, and who supplied the words.
 
+## 2026-12-22 (fourth round) — home: "Who Can Benefit" and "What Makes NEXR Different"
+
+- Who Can Benefit: the three names are now the standard buttons. Black at rest, orange while open; pointing at one opens its text and closes the last. Text enlarged: question 19 → 26px, description 16 → 20px on a 1920 screen. Files: `Audiences` in `components/overlay/BeatAside.tsx`, `.door*` in `app/home-scene.css`.
+- What Makes NEXR Different: each point has its key words large (Individual needs / Privacy / Immersive and interactive / everyday life), the rest small, and a line drawing. They arrive one by one; pointing at one dims the others. Words unchanged. Files: `Points` in `BeatAside.tsx`, `components/ui/PointDoodle.tsx`, `.point*` in `app/home-scene.css`, data in `lib/sections.ts`.
+- Fixed: visitors with animations turned off never saw the four points. That version of the home page now also uses the site's own type and colours (`components/site/StaticHome.tsx`).
+- New: `docs/DESIGN-GUIDE.md` (all text sizes, buttons, colours) and `scripts/measure-type.py`, which measures them.
+
 ## 2026-12-22 (third round) — story, people, one footer
 
 - One footer on every page, home included, with all company details, the wellbeing disclaimer and helplines (words supplied by NEXR). The separate home footer strip and the sub-page notes block are gone. Trademark and clinical partners are left out on request.

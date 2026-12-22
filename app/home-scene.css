@@ -40,7 +40,8 @@
 .scene-btn__arrow { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 .scene-btn:hover .scene-btn__arrow { transform: translateX(5px); }
 .scene-btn:focus-visible,
-.door:focus-visible { outline: 2px solid var(--scene-cream); outline-offset: 4px; }
+.door:focus-visible .door__btn { outline: 2px solid var(--scene-cream); outline-offset: 4px; }
+.door:focus-visible { outline: none; }
 
 /* Header, dialogs and the guide: the same button, in black. */
 .btn-primary {
@@ -69,6 +70,8 @@
   .story-col {
     width: min(33rem, calc(50vw - var(--char-half) - var(--gutter) - 2.5rem));
   }
+  /* Room for the longest key phrase on one line. */
+  .story-col:has(.points) { width: min(37rem, calc(50vw - var(--char-half) - var(--gutter) - 2.5rem)); }
 }
 
 /* ── left column ─────────────────────────────────────────────────────── */
@@ -144,28 +147,18 @@
   text-wrap: pretty;
 }
 
-/* Three doors */
-.doors { display: grid; gap: clamp(0.9rem, 2.4vh, 1.75rem); }
-.door { display: block; color: var(--scene-cream); }
-.door__name {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.4rem, 2.35vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: rgb(246 237 223 / 0.72);
-  transition: color 0.35s ease;
+/* Three audiences: the standard button, black at rest and orange while open. */
+.doors { display: grid; gap: clamp(0.8rem, 2vh, 1.25rem); }
+.door { display: block; width: fit-content; max-width: 100%; color: var(--scene-cream); }
+.door__btn {
+  min-height: clamp(52px, 3.4vw, 64px);
+  padding-inline: clamp(1.5rem, 1.7vw, 2rem);
+  font-size: clamp(17px, 1.2vw, 22px);
+  background: var(--scene-black);
+  color: var(--scene-cream);
 }
-.door__arrow {
-  flex-shrink: 0;
-  color: #ff7901;
-  opacity: 0;
-  transform: translateX(-10px);
-  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
+.doors [data-open='true'] > .door .door__btn { background: #ff7901; color: #1a0d05; }
+.doors [data-open='true'] > .door .scene-btn__arrow { transform: translateX(5px); }
 .door__more {
   display: grid;
   grid-template-rows: 0fr;
@@ -173,33 +166,84 @@
   transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
 }
 .door__more > span { overflow: hidden; min-height: 0; }
-.door__question { display: block; padding-top: 0.7rem; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.45; }
+.door__question {
+  display: block;
+  padding-top: 1rem;
+  font-size: clamp(1.05rem, 1.45vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
 .door__body {
   display: block;
-  margin-top: 0.55rem;
-  font-size: clamp(0.92rem, 1vw, 1.03rem);
-  line-height: 1.6;
-  color: rgb(246 237 223 / 0.84);
+  margin-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  font-size: clamp(1rem, 1.15vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgb(246 237 223 / 0.92);
+  text-wrap: pretty;
 }
-[data-open='true'] > .door .door__name { color: var(--scene-cream); }
-[data-open='true'] > .door .door__arrow { opacity: 1; transform: none; color: #ffab66; }
 [data-open='true'] > .door .door__more { grid-template-rows: 1fr; opacity: 1; }
 
-/* Four points: plain lines that slide in one after another. */
-.points { display: grid; gap: clamp(0.8rem, 2.3vh, 1.5rem); }
-.points li {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.15rem, 1.8vw, 1.9rem);
-  line-height: 1.22;
-  letter-spacing: -0.01em;
+/* Four points: the key words large, the rest quiet, a drawing beside each.
+   They arrive one by one; --i is the point's place in the list. */
+.points { display: grid; }
+.point {
+  --step: calc(var(--i) * 420ms);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 1.5vw, 1.75rem);
+  padding-block: clamp(0.55rem, 1.35vh, 1rem);
   color: var(--scene-cream);
-  opacity: 0;
-  transform: translateX(28px);
-  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.35s ease;
 }
-.beat-layer[data-visible='true'] .points li,
-.static-home .points li { opacity: 1; transform: none; }
+.point__doodle {
+  width: clamp(3rem, 4vw, 4.5rem);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--scene-apricot);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.point__doodle path { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+.point__text { margin: 0; opacity: 0; transform: translateX(24px); }
+.point__key,
+.point__rest { display: block; }
+.point__key {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.25vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.point__rest {
+  font-size: clamp(0.98rem, 1.1vw, 1.2rem);
+  line-height: 1.45;
+  font-weight: 500;
+}
+.beat-layer[data-visible='true'] .point__text,
+.static-home .point__text {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease calc(150ms + var(--step)), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(150ms + var(--step));
+}
+.beat-layer[data-visible='true'] .point__doodle path,
+.static-home .point__doodle path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s ease calc(200ms + var(--step)), opacity 0.1s linear calc(200ms + var(--step));
+}
+@media (hover: hover) {
+  .points:hover .point:not(:hover) { opacity: 0.42; }
+}
+
+/* The version without 3D or motion (StaticHome): same type, plain dark ground. */
+.static-home { background: #2a1509; }
 
 /* Voices */
 .voices { margin-top: 1.6rem; display: grid; gap: 1.5rem; }
@@ -231,7 +275,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .points li, .door__more, .door__arrow, .scene-btn__arrow { transition: none; }
+  .door__more, .scene-btn__arrow { transition: none; }
+  .point, .point .point__text, .point .point__doodle path { transition: none !important; }
 }
 
 /* "Scroll down": bottom right, in open sky, clear of both columns. */
@@ -261,6 +306,9 @@
   }
   .scene-btn--dark { background: var(--scene-cream); color: #1a0d05; }
   .scroll-doodle { top: 21%; }
+  .doors { gap: 1.2rem; }
+  .door__btn { min-height: 46px; padding-inline: 1.25rem; }
+  .door__question { padding-top: 0.5rem; font-size: 1.02rem; font-weight: 400; }
   .scene-form { max-width: none; }
   .scene-form__field { margin-top: 0.55rem; }
   .scene-form__field input { min-height: 38px; }

@@ -59,6 +59,7 @@ See `docs/ARCHITECTURE-subpages.md` (`components/subpage/*`).
 ## Docs folder
 - `docs/ARCHITECTURE.md` — this file.
 - `docs/ARCHITECTURE-subpages.md` — the light sub-page system.
+- `docs/DESIGN-GUIDE.md` — every text size, the button rules, colours. Check it before adding a style.
 - `docs/IMAGE-SLOTS.md` — every image and video slot: name, size, what it should show.
 - `docs/CHANGELOG.md` — dated log of changes.
 - `docs/SCRIPT-home-v2.txt` — plain-text copy of the approved script (source of truth for words).
