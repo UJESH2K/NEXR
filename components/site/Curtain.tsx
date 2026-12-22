@@ -12,9 +12,9 @@
  * never sees a dead screen. Preloader then drives `--p` (0 to 1) from the real
  * download progress and adds the classes that open the door.
  *
- * The line under the door is the home page's own opening headline.
+ * The line under the door is the script's own closing line.
  */
-const LINE = ['Heading', '1']
+const LINE = 'Support that meets you where you are.'.split(' ')
 
 export function Curtain() {
   return (
@@ -40,7 +40,7 @@ export function Curtain() {
         </p>
         <p className="curtain__line">
           {LINE.map((word, i) => (
-            <span key={word} style={{ animationDelay: `${0.75 + i * 0.09}s` }}>
+            <span key={i} style={{ animationDelay: `${0.75 + i * 0.09}s` }}>
               {word}
             </span>
           ))}

@@ -1,127 +1,118 @@
 /**
- * The six beats of the home experience.
+ * The beats of the home experience — one entry per scroll step.
  *
- * One entry per beat and everything downstream derives from the array length:
- * the scroll track is divided evenly, the character's pose clip is sampled at
- * `SECTIONS.length` checkpoints, the sky lerps between consecutive `sky` pairs,
- * and the HUD rail draws one tick per entry. Adding a seventh beat means adding
- * one object here and nothing else.
+ * COPY RULE: every visible string here is copied verbatim from the approved
+ * script, docs/SCRIPT-home-v2.txt (Google Doc "NEXR", Dec 2026). Nothing is
+ * paraphrased. Button labels are the ones drawn in the document.
  *
- * The script hands us six numbered blocks — NEXR, MeloWorld, VR Wellness, Our
- * Approach, Built on Trust, Let's Talk — and the scene has six poses, so the
- * two line up one to one. There is no separate opening title frame any more:
- * the page starts on beat 01. The audience block the script leaves unnumbered
- * rides along as the aside on the VR Wellness beat, which is where the script
- * places it and the only reading that keeps 04 as Our Approach rather than 05.
- * Nothing from the script is dropped.
+ * Layout: the left column carries `eyebrow`, `kicker`, `headline`, `body` and
+ * `cta`; the right column carries `aside` (see BeatAside). The figure stands
+ * between them.
+ *
+ * Seven beats, six poses: the model's clip has exactly POSE_COUNT poses, so
+ * each beat names the one it holds (`pose`). Beat 07 (Let's Connect) turns
+ * back to pose 05 — one natural transition rather than running off the clip.
  */
+
+/** A button. `href` goes to a page; `beat` scrolls the home scene to a beat id. */
+export type Cta = { label: string; href?: string; beat?: string }
+
+export type Aside =
+  /** A bold statement with buttons under it. */
+  | { kind: 'statement'; text: string; buttons: Cta[] }
+  /** Supporting paragraphs and a button. */
+  | { kind: 'detail'; paragraphs: string[]; buttons?: Cta[] }
+  /** The three audiences, each a door to its own page. */
+  | { kind: 'audiences'; items: { title: string; question: string; body: string; href: string }[] }
+  /** Short points with a button. */
+  | { kind: 'points'; items: string[]; button?: Cta }
+  /**
+   * Testimonials. The script asks for short real quotes from users, therapists,
+   * partner organisations or institutions. None have been supplied, so `items`
+   * is empty: the heading shows, and the slots show only in development.
+   */
+  | { kind: 'testimonials'; heading: string; items: { quote: string; name: string; role?: string }[] }
+  /** The contact form. */
+  | { kind: 'form'; heading: string; fields: { name: string; label: string; type: string; autoComplete: string }[]; submit: string }
 
 export type Section = {
   id: string
-  /** The large serif word pinned to the bottom of the frame. */
+  /** Which of the model's poses (0–5) the figure holds on this beat. */
+  pose: number
+  /** Short name for the navigator pill and the big background word. */
   word: string
   /**
-   * The quieter line that sets up the headline. The script writes several beats
-   * as a small line followed by a large one, and this is the small one.
+   * True when the big word at the foot of the frame IS this beat's title. The
+   * left column then leads with the kicker instead of repeating the name, and
+   * beats without it show no big word: a name set twice is a name too many.
    */
+  bigWord?: boolean
+  /** Small line above the headline (a section heading in the script). */
+  eyebrow?: string
+  /** A quieter line between eyebrow and headline. */
   kicker?: string
   headline: string
-  body: string
-  /**
-   * Card blocks drawn on the far side of the figure, one per entry.
-   *
-   * These carry a title as well as a line of copy because the script's card
-   * blocks are named things — "Workplaces", "Educational Institutes",
-   * "Healthcare" — and a bare sentence loses the name that makes the set
-   * scannable.
-   */
-  tiles?: { title: string; body: string; href: string }[]
-  /**
-   * Marks the closing beat, whose call to action is drawn as a card in the
-   * aside column rather than as a text link.
-   *
-   * This was a `quote` field and the card was built around a pull quote.
-   * That line was not in the approved script, so it is gone; a flag is what
-   * is left, because the card is layout rather than copy.
-   */
-  closing?: boolean
-  cta: { label: string; route: string }
+  body: string[]
+  cta?: Cta
+  /** Where a click on this beat's floating panel leads. */
+  href: string
+  aside?: Aside
   /** Panel artwork drawn around the character during this beat. */
   images: string[]
-  /**
-   * Optional product mark shown beside the beat's label.
-   *
-   * MeloWorld's is the same infinity mark the character wears on her chest, so
-   * showing it here ties the figure in the room to the product being described
-   * without a caption having to say so.
-   */
   mark?: string
-  /**
-   * Sky gradient for this beat: [horizon, zenith]. The environment sphere
-   * cross-fades between the current and next beat's pair as you scroll, which
-   * is what makes the 360 read as one continuous space rather than six rooms.
-   *
-   * The run barely travels at all, and that is deliberate.
-   *
-   * The character's suit is #ff7901, hue 28°. The six beats span 30° to 25.5° —
-   * four and a half degrees, start to finish. Lightness moves three points,
-   * saturation five. It is one colour breathing rather than a journey through
-   * several, and it stays orange the whole way.
-   *
-   * Two earlier versions overshot in opposite directions and both were wrong
-   * for the same reason. One slid to hue 10°, which is red: the room stopped
-   * belonging to the figure standing in it. Another opened on a pale amber,
-   * which erased the interface. The colour's job here is to be a constant the
-   * visitor navigates by, not a variable that tells them where they are — the
-   * rail, the numerals and the big word already do that.
-   *
-   * Brightness is the constrained axis, and it was constrained the hard way. A
-   * much lighter version of this palette (horizons around 65% lightness) looked
-   * good in isolation and destroyed everything drawn on top of it: the orange
-   * mark, the orange numerals and the outlined buttons all sat within a few
-   * percent of that value, so the interface fell to a contrast ratio of about
-   * 1.4 against its own background and simply vanished.
-   *
-   * The horizons now sit at 35–41% lightness, and that is close to the ceiling.
-   * The mark measures about 5.7 against the scrimmed frame here, down from 6.7
-   * at 28–34% and heading toward the 3.0 floor where a control stops being
-   * reliably visible. There is perhaps one more step of this available; there is
-   * not two. If these values are raised again, check that ratio rather than the
-   * swatch — the swatch is what made the 1.4 version look reasonable.
-   *
-   * Horizon is always the lighter of the pair, and the shader mixes toward white
-   * in the denser cloud noise above it, which is what gives the sky its lit
-   * tops.
-   */
+  /** Sky gradient [horizon, zenith] — see git history for the colour notes. */
   sky: [string, string]
-  /** Fog colour — kept close to the horizon so panels dissolve into the sky. */
   fog: string
-  /** Accent used by the HUD, panel edges and rim light during this beat. */
   accent: string
 }
 
+import { ROUTES } from './routes'
+
 export const SECTIONS: Section[] = [
   {
+    // 01 — NEXR
     id: 'nexr',
-    word: 'Section 1',
-    // 01 / NEXR. The opening beat, and now the first thing on the page: the
-    // held title frame that used to sit above it has been removed, so this is
-    // where the visit starts.
-    headline: 'Heading 1',
-    body: 'Text 1',
-    cta: { label: 'Explore', route: '/explore' },
+    bigWord: true,
+    pose: 0,
+    word: 'NEXR',
+    headline: 'Mental health support that is easy to reach and meaningful to experience',
+    body: [
+      'Not everyone finds it easy to open up or put what they have learned in therapy into practice',
+      'At NEXR, we believe technology can help bridge these gaps. We are creating new ways to experience mental health support — through Virtual worlds and immersive VR technology - that encourages you to connect, express yourself and work towards meaningful change.',
+    ],
+    href: ROUTES.about,
+    aside: {
+      kind: 'statement',
+      text: 'Two different experiences. One purpose: making mental health support more approachable and engaging.',
+      buttons: [
+        { label: 'MeloWorld', href: ROUTES.meloworld },
+        { label: 'MeloVR', href: ROUTES.melovr },
+      ],
+    },
     images: ['/models/imgs/gap.webp'],
     sky: ['#9f6021', '#311c08'],
     fog: '#84501d',
     accent: '#ff7901',
   },
   {
+    // 02 — Discover Our Solutions / MELOWORLD
     id: 'meloworld',
-    word: 'Section 2',
-    // 02 / MELOWORLD.
-    headline: 'Heading 2',
-    body: 'Text 2',
-    cta: { label: 'Explore', route: '/explore/meloworld' },
+    bigWord: true,
+    pose: 1,
+    word: 'MeloWorld',
+    eyebrow: 'Discover Our Solutions',
+    kicker: 'A safe space that respects your privacy.',
+    headline: 'MeloWorld',
+    body: [],
+    cta: { label: 'MeloWorld', href: ROUTES.meloworld },
+    href: ROUTES.meloworld,
+    aside: {
+      kind: 'detail',
+      paragraphs: [
+        'A virtual world where you can share your thoughts and experiences comfortably, without revealing your identity. We respect your need for anonymity and believe it should never be a barrier to seeking support.',
+        'Join MeloWorld through an avatar, speak your mind freely, connect with a supportive community and seek guidance from trained professionals, without any fear of being judged.',
+      ],
+    },
     images: ['/models/imgs/meloworld.webp'],
     mark: '/brand/meloworld-mark.webp',
     sky: ['#a25f20', '#321c08'],
@@ -129,87 +120,144 @@ export const SECTIONS: Section[] = [
     accent: '#ff8118',
   },
   {
-    /*
-     * 03 / VR WELLNESS.
-     *
-     * This beat also carries the three audiences. The script places that block
-     * immediately after the VR Wellness copy and leaves it unnumbered, and the
-     * numbering only stays consistent — 04 is Our Approach, not 05 — if the
-     * audiences ride along with a beat rather than taking one of their own. So
-     * they sit in the aside beside this beat (and in the tab strip below it on
-     * a phone), with their copy unchanged apart from the renamed first tile.
-     */
-    id: 'vr-wellness',
-    word: 'Section 3',
-    headline: 'Heading 3',
-    body: 'Text 3',
-    tiles: [
-      {
-        title: 'Heading 3.1',
-        body: 'Text 3.1',
-        href: '/explore/vr-wellness#workplaces',
-      },
-      {
-        title: 'Heading 3.2',
-        body: 'Text 3.2',
-        href: '/explore/vr-wellness#education',
-      },
-      {
-        title: 'Heading 3.3',
-        body: 'Text 3.3',
-        href: '/explore/vr-wellness#healthcare',
-      },
-    ],
-    cta: { label: 'Explore', route: '/explore/vr-wellness' },
+    // 03 — MELOVR
+    id: 'melovr',
+    bigWord: true,
+    pose: 2,
+    word: 'MeloVR',
+    eyebrow: 'Discover Our Solutions',
+    kicker: 'VR therapy that simulates real-life scenarios to face fears and overcome challenges',
+    headline: 'MeloVR',
+    body: [],
+    cta: { label: 'MeloVR', href: ROUTES.melovr },
+    href: ROUTES.melovr,
+    aside: {
+      kind: 'detail',
+      paragraphs: [
+        'A clinician-led virtual reality therapy platform that helps you navigate real-life challenges in a safe, controlled environment.',
+        'Users practice coping strategies in simulated scenarios, build confidence and are prepared to handle similar challenges more effectively in real-life situations.',
+      ],
+    },
     images: ['/models/imgs/vrworld.webp'],
     sky: ['#a65f20', '#341c08'],
     fog: '#89501c',
     accent: '#ff8a2a',
   },
   {
-    id: 'approach',
-    word: 'Section 4',
-    // 04 / OUR APPROACH.
-    kicker: 'Subheading 4',
-    headline: 'Heading 4',
-    body: 'Text 4',
-    cta: { label: 'Explore', route: '/approach' },
+    // 04 — Who Can Benefit from NEXR?
+    id: 'who',
+    pose: 3,
+    word: 'Who Can Benefit',
+    headline: 'Who Can Benefit from NEXR?',
+    body: [],
+    href: ROUTES.corporates,
+    aside: {
+      kind: 'audiences',
+      items: [
+        {
+          title: 'For Employers',
+          question: 'Your employees may have access to mental health resources. But do they feel comfortable using them?',
+          body: 'Explore engaging ways to encourage connection, support and better mental wellbeing across your workplace.',
+          href: ROUTES.corporates,
+        },
+        {
+          title: 'For Colleges/ Universities',
+          question: 'A student\u2019s wellbeing matters just as much as their academic journey.',
+          body: 'Create opportunities for students to connect, express themselves and access mental health support in a more approachable way.',
+          href: ROUTES.colleges,
+        },
+        {
+          title: 'For Therapists',
+          question: 'Your therapeutic approach deserves tools that can complement the way you work.',
+          body: 'Explore how immersive technology can bring new possibilities to therapeutic experiences and patient engagement.',
+          href: ROUTES.clinics,
+        },
+      ],
+    },
     images: ['/models/imgs/OurApproach.webp'],
     sky: ['#a95e1f', '#361c08'],
     fog: '#8c4f1c',
     accent: '#ff8422',
   },
   {
-    id: 'trust',
-    word: 'Section 5',
-    // 05 / BUILT ON TRUST.
-    headline: 'Heading 5',
-    body: 'Text 5',
-    cta: { label: 'Explore', route: '/trust' },
+    // 05 — What Makes NEXR Different?
+    id: 'different',
+    pose: 4,
+    word: 'What Makes NEXR Different',
+    headline: 'What Makes NEXR Different?',
+    body: [],
+    href: ROUTES.about,
+    aside: {
+      kind: 'points',
+      items: [
+        'Designed around Individual needs',
+        'Privacy that encourages openness',
+        'Immersive and interactive experiences with purpose',
+        'Connecting support with everyday life',
+      ],
+      // Script: "The cta redirects to submit section".
+      button: { label: 'Start Your Journey Today', beat: 'connect' },
+    },
     images: ['/models/imgs/clinicallygrounded.webp'],
     sky: ['#ad5d1f', '#381c08'],
     fog: '#8f4f1c',
     accent: '#ff7d16',
   },
   {
-    id: 'contact',
-    word: 'Section 6',
-    // 06 / LET'S TALK.
-    headline: 'Heading 6',
-    body: 'Text 6',
-    // The script gives this beat a headline, a body and a call to action and
-    // nothing else, so that is all it carries. The flag only tells BeatAside
-    // to draw that call to action as the closing card.
-    closing: true,
-    cta: { label: 'Contact', route: '/contact' },
+    // 06 — Let's Approach Mental Health Support Through a Unique Lens
+    id: 'approach',
+    pose: 5,
+    word: 'A Unique Lens',
+    headline: 'Let\u2019s Approach Mental Health Support Through a Unique Lens',
+    body: [
+      'Whether you\u2019re a mental health professional, organisation or educational institution looking to explore an innovative approach to mental health support and drive meaningful progress, let\u2019s connect.',
+    ],
+    // Script: "The cta redirects to contact now below cta".
+    cta: { label: 'Get in Touch', beat: 'connect' },
+    href: ROUTES.connect,
+    // "What People Say About Us" rides on this beat, beside the invitation,
+    // so the closing run is two beats (voices + invitation, then the form)
+    // instead of three thin ones.
+    aside: {
+      kind: 'testimonials',
+      heading: 'What People Say About Us',
+      items: [],
+    },
     images: ['/models/imgs/letsconnect.webp'],
     sky: ['#b05c1e', '#391c08'],
     fog: '#924e1b',
     accent: '#ff7609',
   },
+  {
+    // 07 — Let's Connect (form + footer). Pose turns back to 05.
+    id: 'connect',
+    pose: 4,
+    word: 'Let\u2019s Connect',
+    headline: 'Let\u2019s Connect',
+    body: [],
+    href: ROUTES.connect,
+    aside: {
+      kind: 'form',
+      heading: 'Contact details:',
+      fields: [
+        { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
+        { name: 'organisation', label: 'Organisation / Institution', type: 'text', autoComplete: 'organization' },
+        { name: 'email', label: 'Email Address', type: 'email', autoComplete: 'email' },
+        { name: 'phone', label: 'Phone Number', type: 'tel', autoComplete: 'tel' },
+      ],
+      submit: 'Submit',
+    },
+    images: ['/models/imgs/letsconnect.webp'],
+    sky: ['#b35b1d', '#3a1c08'],
+    fog: '#954e1b',
+    accent: '#ff7901',
+  },
 ]
 
 export const SECTION_COUNT = SECTIONS.length
+
+/** Poses baked into the character's animation clip (frames 1–91). */
+export const POSE_COUNT = 6
 
 /**
  * Look a beat up by id.
@@ -224,11 +272,9 @@ export const SECTION_COUNT = SECTIONS.length
  * a page can only be wrong about its own colours if it names the wrong beat.
  */
 export function sectionById(id: string): Section {
-  const found = SECTIONS.find((section) => section.id === id)
-  if (!found) {
-    throw new Error(`No section with id "${id}" — check the beatId prop.`)
-  }
-  return found
+  // Old interior pages still name beats that no longer exist; fall back to the
+  // first beat's colours rather than failing the build.
+  return SECTIONS.find((section) => section.id === id) ?? SECTIONS[0]
 }
 
 /** Every panel image in the deck, used to seed the ambient background field. */

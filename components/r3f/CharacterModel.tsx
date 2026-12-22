@@ -13,7 +13,7 @@ import {
   Vector3,
 } from 'three'
 import { DRACO_PATH, MODEL_URL } from '@/lib/cards'
-import { SECTION_COUNT } from '@/lib/sections'
+import { POSE_COUNT, SECTIONS, SECTION_COUNT } from '@/lib/sections'
 import { clamp, clamp01, damp, scroll, smoothstep } from '@/lib/scrollStore'
 
 /**
@@ -179,8 +179,13 @@ function Character({ reduced }: { reduced: boolean }) {
 
     // Hold, then change. Clamped to the last pose so the final section keeps
     // its pose through its dwell instead of wrapping to the first.
-    const posed = section + smoothstep(CHANGE_START, CHANGE_END, within)
-    const targetPose = clamp(posed, 0, SECTION_COUNT - 1)
+    // Each beat names the pose it holds (lib/sections.ts → `pose`), so the
+    // story can have more beats than the model has poses: a seventh beat can
+    // return to an earlier pose instead of running off the end of the clip.
+    const from = SECTIONS[clamp(section, 0, SECTION_COUNT - 1)].pose
+    const to = SECTIONS[clamp(section + 1, 0, SECTION_COUNT - 1)].pose
+    const posed = from + (to - from) * smoothstep(CHANGE_START, CHANGE_END, within)
+    const targetPose = clamp(posed, 0, POSE_COUNT - 1)
 
     // Damped rather than assigned: a flick of the wheel would otherwise jump
     // the skeleton several poses in one frame, which reads as a glitch.
@@ -190,7 +195,7 @@ function Character({ reduced }: { reduced: boolean }) {
     // i/(n-1) of the way through it. Offset by the first frame because the clip
     // is keyed from frame 1, not frame 0 — starting at 0 would sample before
     // the first keyframe and hold a pose the animator never made.
-    const normalised = clamp01(poseRef.current / (SECTION_COUNT - 1))
+    const normalised = clamp01(poseRef.current / (POSE_COUNT - 1))
     const first = FIRST_POSE_FRAME / FPS
     mixer.setTime(first + normalised * (durationRef.current - first))
   })

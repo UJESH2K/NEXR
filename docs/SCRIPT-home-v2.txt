@@ -1,0 +1,66 @@
+
+=================== TAB: Tab 1 ===================
+[HEADING_1] NEXR
+[NORMAL_TEXT] Mental health support that is easy to reach and meaningful to experience
+[NORMAL_TEXT] Not everyone finds it easy to open up or put what they have learned in therapy into practice
+[NORMAL_TEXT] At NEXR, we believe technology can help bridge these gaps. We are creating new ways to experience mental health support — through Virtual worlds and immersive VR technology - that encourages you to connect, express yourself and work towards meaningful change.
+[NORMAL_TEXT] Two different experiences. One purpose: making mental health support more approachable and engaging.
+[HEADING_2] Discover Our Solutions
+[HEADING_3] MELOWORLD
+[NORMAL_TEXT] A SAFE SPACE THAT RESPECTS YOUR PRIVACY.
+[NORMAL_TEXT] A virtual world where you can share your thoughts and experiences comfortably, without revealing your identity. We respect your need for anonymity and believe it should never be a barrier to seeking support.
+[NORMAL_TEXT] Join MeloWorld through an avatar, speak your mind freely, connect with a supportive community and seek guidance from trained professionals, without any fear of being judged.
+[HEADING_2] MELOVR
+[NORMAL_TEXT] VR THERAPY THAT SIMULATES REAL-LIFE SCENARIOS TO face fears and overcome challenges
+[NORMAL_TEXT] A clinician-led virtual reality therapy platform that helps you navigate real-life challenges in a safe, controlled environment.
+[NORMAL_TEXT] Users practice coping strategies in simulated scenarios, build confidence and are prepared to handle similar challenges more effectively in real-life situations.
+[HEADING_2] Who Can Benefit from NEXR?
+[NORMAL_TEXT] Your employees may have access to mental health resources. But do they feel comfortable using them?
+[NORMAL_TEXT] Explore engaging ways to encourage connection, support and better mental wellbeing across your workplace.
+[NORMAL_TEXT] A student's wellbeing matters just as much as their academic journey.
+[NORMAL_TEXT] Create opportunities for students to connect, express themselves and access mental health support in a more approachable way.
+[NORMAL_TEXT] Your therapeutic approach deserves tools that can complement the way you work.
+[NORMAL_TEXT] Explore how immersive technology can bring new possibilities to therapeutic experiences and patient engagement.
+[HEADING_2] What Makes NEXR Different?
+[NORMAL_TEXT] Designed around Individual needs
+[NORMAL_TEXT] Privacy that encourages openness
+[NORMAL_TEXT] Immersive and interactive experiences with purpose
+[NORMAL_TEXT] Connecting support with everyday life
+[NORMAL_TEXT] (The cta redirects to submit section)
+[HEADING_2] What People Say About Us
+[NORMAL_TEXT] Show testimonials from users, therapists, partner organisations or institutions, depending on whose feedback NEXR has received.
+[NORMAL_TEXT] Keep each testimonial short, highlighting how NEXR's approach, technology or products have made a difference.
+[HEADING_2] Let's Approach Mental Health Support Through a Unique Lens
+[NORMAL_TEXT] Whether you're a mental health professional, organisation or educational institution looking to explore an innovative approach to mental health support and drive meaningful progress, let's connect.
+[NORMAL_TEXT] (The cta redirects to contact now below cta)
+[HEADING_2] Let's Connect
+[NORMAL_TEXT] Contact details:
+[NORMAL_TEXT] • Name
+[NORMAL_TEXT] • Organisation / Institution
+[NORMAL_TEXT] • Email Address
+[NORMAL_TEXT] • Phone Number
+[NORMAL_TEXT] CTA
+[HEADING_2] Footer
+[NORMAL_TEXT] NEXR Logo
+[NORMAL_TEXT] Quick Links
+[NORMAL_TEXT] • About Us
+[NORMAL_TEXT] • MeloVR
+[NORMAL_TEXT] • MeloWorld
+[NORMAL_TEXT] Contact Details
+[NORMAL_TEXT] • Email Address
+[NORMAL_TEXT] • Phone Number
+[NORMAL_TEXT] • Office Address
+[NORMAL_TEXT] Connect With Us
+[NORMAL_TEXT] • LinkedIn
+[NORMAL_TEXT] • Other Social Media Links
+[NORMAL_TEXT] Legal
+[NORMAL_TEXT] • Privacy Policy
+[NORMAL_TEXT] • Terms of Use
+[NORMAL_TEXT] Support that meets you where you are.
+--- Button labels (drawings in the doc, read by eye 22 Dec 2026) ---
+Hero: MeloWorld | MeloVR
+MELOWORLD: MeloWorld      MELOVR: MeloVR
+Who Can Benefit: For Employers | For Colleges/ Universities | For Therapists
+What Makes NEXR Different: Start Your Journey Today
+Let's Approach: Get in Touch
+Let's Connect: SUBMIT

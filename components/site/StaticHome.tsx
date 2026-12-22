@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { Arrow, AsideBlock, CtaLink } from '@/components/overlay/BeatAside'
+
 import { SECTIONS } from '@/lib/sections'
 
 /**
@@ -29,6 +29,7 @@ export function StaticHome() {
         return (
           <section
             key={section.id}
+            id={section.id}
             className={
               i === 0
                 ? 'mx-auto max-w-5xl'
@@ -36,7 +37,7 @@ export function StaticHome() {
             }
           >
             <p className="eyebrow">
-              {section.word}
+              {section.eyebrow ?? section.word}
             </p>
 
             {section.kicker ? (
@@ -55,53 +56,22 @@ export function StaticHome() {
               {section.headline}
             </Heading>
 
-            <p className="mt-7 max-w-2xl leading-relaxed text-sand/70">
-              {section.body}
-            </p>
+            {section.body.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="mt-5 max-w-2xl leading-relaxed text-sand/70">
+                {paragraph}
+              </p>
+            ))}
 
-            {/* The three audiences, on the beat that carries them. Plain
-                cards rather than the scene's hover rows: there is no pointer
-                choreography to preserve here, only the three doors. */}
-            {section.tiles ? (
-              <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {section.tiles.map((tile) => (
-                  <li key={tile.title}>
-                    <Link
-                      href={tile.href}
-                      className="group block h-full rounded-lg border border-bone/12 p-6 transition-colors hover:border-ember/60"
-                      style={{
-                        backgroundImage: `linear-gradient(150deg, ${section.sky[1]}, ${section.sky[0]})`,
-                      }}
-                    >
-                      <h3 className="font-display text-2xl text-bone">
-                        {tile.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-sand/75">
-                        {tile.body}
-                      </p>
-                      <span className="mt-6 inline-block font-mono text-[11px] uppercase tracking-[0.24em] text-bone/60 transition-colors group-hover:text-ember">
-                        Explore &rarr;
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            {section.aside ? <AsideBlock section={section} /> : null}
+
+            {section.cta ? (
+              <div className="mt-9">
+                <CtaLink cta={section.cta} className="scene-btn">
+                  {section.cta.label}
+                  <Arrow />
+                </CtaLink>
+              </div>
             ) : null}
-
-            {/* The same solid button the scene uses on every beat, so the way
-                into each page reads as something to press. */}
-            <div className="mt-9">
-              <Link href={section.cta.route} className="btn-cta group">
-                <span>{section.cta.label}</span>
-                <span className="btn-cta__icon" aria-hidden="true">
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={2.2}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </span>
-              </Link>
-            </div>
           </section>
         )
       })}

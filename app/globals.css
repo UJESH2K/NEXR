@@ -2548,3 +2548,1296 @@ html[data-returning] .overlay-layer {
     stroke-dashoffset: 0;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   SITE TOKENS v3 — one palette for the whole site (home scene and sub
+   pages). Rich cream, brand orange, and espresso that echoes the home
+   scene's deep brown (#311c08). No pure white anywhere.
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --cream-50: #f4e8d5; /* page */
+  --cream-100: #eadac0; /* alternate sections */
+  --cream-200: #d6c0a0; /* hairlines, image grounds */
+  --sand-400: #d8b993;
+  --espresso-900: #24150c; /* main text, dark bands */
+  --espresso-700: #4a2e1c;
+  --cocoa-500: #5f3d26; /* muted text: 8.0:1 on cream-50, 7.0 on cream-100, 5.5 on cream-200 */
+  --orange-500: #ff7901; /* brand fills; carries espresso text, never white */
+  --orange-600: #e06400; /* hover */
+  /* Orange TEXT on cream. #b34e00 fell to 4.3:1 on the new cream-50, so it is
+     one step darker: 5.3:1 on cream-50, 4.6:1 on cream-100. */
+  --orange-700: #9e4300;
+  --apricot-300: #ffc08a;
+}
+/* ═══════════════════ end SITE TOKENS v3 ═══════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════
+   SUB PAGES v3 — /meloworld, /melovr, /for/*, /about, the sub-page
+   route pill (.sp-nav) and the espresso footer.
+   Owner: components/subpage/*, docs/ARCHITECTURE-subpages.md.
+   Namespaced (.sp-*, .btn-link; .scene-btn only under .sp-page). Touches
+   nothing the home scene uses. Unlayered, so it
+   wins over Tailwind utilities on the same element without !important.
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --sp-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --sp-max: 82rem;
+  --sp-band: clamp(5.5rem, 11vw, 9.5rem);
+  --sp-radius: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+html:has(.sp-page) body {
+  background: var(--cream-50);
+}
+
+.sp-page {
+  display: block;
+  background: var(--cream-50);
+  color: var(--espresso-900);
+  overflow-x: clip;
+}
+
+.sp-page :focus-visible {
+  outline: 3px solid var(--orange-700);
+  outline-offset: 3px;
+}
+
+.sp-foot :focus-visible {
+  outline: 3px solid var(--apricot-300);
+  outline-offset: 3px;
+}
+
+.sp-page ::selection {
+  background: var(--apricot-300);
+  color: var(--espresso-900);
+}
+
+.sp-wrap {
+  width: 100%;
+  max-width: var(--sp-max);
+  margin-inline: auto;
+  padding-inline: var(--sp-gutter);
+}
+
+.sp-band {
+  padding-block: var(--sp-band);
+}
+
+.sp-band--alt {
+  background: var(--cream-100);
+}
+
+.sp-h2 {
+  margin: 0 0 clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--espresso-900);
+}
+
+/* `// template` lines for content still to come. */
+.sp-todo {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--cocoa-500);
+}
+
+.sp-todo p {
+  margin: 0;
+}
+
+.sp-todo--dark {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: rgb(255 192 138 / 0.8);
+}
+
+/* A fixed-ratio picture on a cream ground; the image fills it when it lands. */
+.sp-picture {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--sp-radius);
+  background: var(--cream-200);
+}
+
+.sp-picture__img {
+  object-fit: cover;
+}
+
+.sp-picture__todo {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.1rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--cocoa-500);
+}
+
+/* ── buttons ──────────────────────────────────────────────────────────
+   The sub pages use the home scene's own buttons (.scene-btn, .scene-btn--dark
+   in app/home-scene.css). Only what a cream ground needs is adjusted here:
+   the home hover turns orange to cream (invisible on cream), and on phones
+   the home dark button turns cream (it sits on the dark scene there). */
+.sp-page .scene-btn:hover {
+  background: var(--orange-600);
+  color: #1a0d05;
+}
+
+.sp-page .scene-btn--dark,
+.sp-page .scene-btn--dark:hover {
+  background: var(--scene-black, #120a05);
+  color: var(--scene-cream, #f6eddf);
+}
+
+.sp-page .scene-btn--dark:hover {
+  background: var(--orange-500);
+  color: #1a0d05;
+}
+
+.sp-page .scene-btn:focus-visible {
+  outline: 3px solid var(--orange-700);
+  outline-offset: 3px;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding-inline: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--espresso-900);
+}
+
+.btn-link span {
+  padding-bottom: 3px;
+  background-image: linear-gradient(var(--orange-500), var(--orange-500)), linear-gradient(var(--sand-400), var(--sand-400));
+  background-repeat: no-repeat;
+  background-position:
+    0 100%,
+    0 100%;
+  background-size:
+    0% 2px,
+    100% 1px;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-link:hover span {
+  background-size:
+    100% 2px,
+    100% 1px;
+}
+
+/* ── hero ─────────────────────────────────────────────────────────────── */
+.sp-hero {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  width: 100%;
+  max-width: var(--sp-max);
+  margin-inline: auto;
+  padding: clamp(6.25rem, 12vw, 8rem) var(--sp-gutter) clamp(3.5rem, 7vw, 5rem);
+}
+
+@media (min-width: 1024px) {
+  .sp-hero {
+    min-height: min(100svh, 62rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* Room for the figure, half of which stands left of the image. */
+    gap: clamp(6.5rem, 9vw, 10rem);
+  }
+}
+
+.sp-hero__name {
+  margin: 0 0 1.1rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--orange-700);
+}
+
+.sp-hero__title {
+  margin: 0;
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 4.3vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--espresso-900);
+  text-wrap: balance;
+}
+
+.sp-hero__title--long {
+  max-width: 21ch;
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  hyphens: manual;
+  line-height: 1.08;
+}
+
+.sp-hero__sub {
+  margin: 1.5rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--espresso-700);
+}
+
+.sp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 0.85rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  scroll-margin-top: 40vh;
+}
+
+.sp-hero__note {
+  margin: 1.25rem 0 0;
+  font-size: 14px;
+  color: var(--cocoa-500);
+}
+
+/* Tap the campfire: sparks. */
+.sp-fire {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sp-fire__burst {
+  position: absolute;
+}
+
+.sp-fire__burst i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  border-radius: 50%;
+  background: #ffc14d;
+  opacity: 0;
+  animation: sp-ember 1.7s var(--wait) cubic-bezier(0.2, 0.6, 0.4, 1) both;
+}
+
+@keyframes sp-ember {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), var(--rise)) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-fire {
+    display: none;
+  }
+}
+
+/* The collage: one large world image that runs off the right edge, and one
+   figure standing at its left edge, feet on the image's bottom line. */
+.sp-collage {
+  --bleed: calc(var(--sp-gutter) + 2rem);
+  position: relative;
+  width: calc(100% + var(--bleed));
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .sp-collage {
+    --bleed: calc(var(--sp-gutter) + max(0px, (100vw - var(--sp-max)) / 2) + 3rem);
+    width: min(calc(100% + var(--bleed)), 60vw);
+  }
+}
+
+.sp-collage__world {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.sp-figure {
+  position: absolute;
+  left: 0;
+  bottom: -5%;
+  height: 106%;
+  aspect-ratio: 0.58;
+  translate: -50% 0;
+  isolation: isolate;
+}
+
+@media (max-width: 1023px) {
+  .sp-figure {
+    translate: -18% 0;
+    height: 104%;
+  }
+}
+
+/* A flat, soft contact shadow under the boots, not a floating drop shadow. */
+.sp-figure::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 22%;
+  right: 22%;
+  bottom: 2%;
+  height: 4.5%;
+  border-radius: 50%;
+  background: rgb(36 21 12 / 0.32);
+  filter: blur(7px);
+}
+
+.sp-figure__img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.sp-figure--flip .sp-figure__img {
+  transform: scaleX(-1);
+}
+
+/* ── story ────────────────────────────────────────────────────────────── */
+.sp-story__inner {
+  position: relative;
+  display: grid;
+  gap: clamp(4.5rem, 10vw, 9rem);
+}
+
+.sp-story__panel {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.sp-story__pic {
+  aspect-ratio: 1;
+}
+
+.sp-story__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.9vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--espresso-900);
+  text-wrap: balance;
+}
+
+.sp-story__path {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .sp-story__panel {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 6.5rem);
+  }
+  .sp-story__panel:nth-of-type(2) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+  .sp-story__panel:nth-of-type(2) .sp-story__pic {
+    order: 2;
+  }
+  /* The turn: the widest picture and the largest line. */
+  .sp-story__panel--turn {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .sp-story__panel--turn .sp-story__line {
+    font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+    line-height: 1.16;
+  }
+  .sp-story__path {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--orange-500);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 13;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .sp-story__path {
+      animation: sp-path linear both;
+      animation-timeline: view();
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes sp-path {
+  from { clip-path: inset(0 -5% 82% -5%); }
+  to { clip-path: inset(0 -5% 0 -5%); }
+}
+
+/* ── features ─────────────────────────────────────────────────────────── */
+.sp-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.75rem);
+}
+
+@media (min-width: 640px) {
+  .sp-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sp-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sp-feature__pic {
+  aspect-ratio: 16 / 10;
+}
+
+.sp-feature__title {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+  color: var(--espresso-900);
+}
+
+.sp-feature__text {
+  margin: 0.6rem 0 0;
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cocoa-500);
+}
+
+.sp-avatars__one {
+  position: absolute;
+  bottom: -2%;
+  height: 92%;
+  width: 34%;
+}
+
+.sp-avatars__one--1 {
+  left: 6%;
+}
+
+.sp-avatars__one--2 {
+  left: 33%;
+  height: 98%;
+}
+
+.sp-avatars__one--3 {
+  left: 60%;
+}
+
+/* ── steps ────────────────────────────────────────────────────────────── */
+.sp-wrap--wide {
+  max-width: 100rem;
+}
+
+.sp-steps-band {
+  background: var(--cream-100);
+}
+
+.sp-steps__heading {
+  margin-inline: auto;
+  text-align: center;
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+}
+
+.sp-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.sp-step__pic {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.sp-step__img {
+  object-fit: contain;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sp-step:hover .sp-step__img {
+  transform: translateY(-10px) rotate(-1.5deg);
+}
+
+.sp-step__label {
+  margin: 0.75rem 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 1.9vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--espresso-900);
+}
+
+.sp-step__num {
+  color: var(--orange-700);
+}
+
+.sp-step__name::first-letter {
+  text-transform: uppercase;
+}
+
+.sp-step__name {
+  display: inline-block;
+}
+
+@media (min-width: 600px) {
+  .sp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .sp-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding-bottom: 4.5rem;
+    /* Wider than the text column: the pictures are the point here. */
+    margin-inline: calc(50% - min(50vw - 1.5rem, 50rem));
+  }
+  /* The steps climb and fall a little, like a walk rather than a table. */
+  .sp-step:nth-child(even) {
+    translate: 0 4.5rem;
+  }
+}
+
+.sp-steps__foot {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.sp-steps__note {
+  margin: 0;
+  font-size: 16px;
+  color: var(--cocoa-500);
+}
+
+.sp-steps-band .sp-todo {
+  text-align: center;
+}
+
+.sp-video {
+  margin-top: 4rem;
+  aspect-ratio: 16 / 9;
+}
+
+.sp-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ── checklist ────────────────────────────────────────────────────────── */
+.sp-gather {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* People who arrive as questions are ticked. */
+.sp-circle {
+  position: sticky;
+  top: 5.5rem;
+  z-index: 1;
+  order: -1;
+  height: 12.5rem;
+  background: var(--cream-50);
+}
+
+.sp-circle__ground {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--cream-100);
+}
+
+.sp-circle__one {
+  position: absolute;
+  bottom: 6%;
+  width: 26%;
+  height: 80%;
+  opacity: 0.13;
+  filter: brightness(0) sepia(1);
+  transition:
+    opacity 0.6s ease,
+    filter 0.6s ease,
+    translate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  translate: 0 6px;
+}
+
+.sp-circle__one[data-here] {
+  opacity: 1;
+  filter: none;
+  translate: 0 0;
+}
+
+/* Three behind, three in front. */
+.sp-circle__one--1 { left: 37%; z-index: 3; height: 84%; bottom: 1%; }
+.sp-circle__one--2 { left: 12%; z-index: 2; }
+.sp-circle__one--3 { left: 62%; z-index: 2; }
+.sp-circle__one--4 { left: 24%; z-index: 1; bottom: 13%; height: 76%; }
+.sp-circle__one--5 { left: 50%; z-index: 1; bottom: 13%; height: 76%; }
+.sp-circle__one--6 { left: 76%; z-index: 1; bottom: 11%; height: 76%; }
+
+@media (min-width: 1024px) {
+  .sp-gather[data-people] {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(3rem, 5vw, 5.5rem);
+  }
+  .sp-circle {
+    top: 20vh;
+    order: 0;
+    align-self: start;
+    height: min(34rem, 64vh);
+    background: none;
+  }
+}
+
+.sp-check__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--cream-200);
+}
+
+.sp-check__list li {
+  border-top: 1px solid var(--cream-200);
+}
+
+.sp-check__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  cursor: pointer;
+}
+
+.sp-check__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.sp-check__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--sand-400);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.sp-check__box svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--espresso-900);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.sp-check__input:checked + .sp-check__box {
+  border-color: var(--orange-500);
+  background: var(--orange-500);
+}
+
+.sp-check__input:checked + .sp-check__box svg {
+  stroke-dashoffset: 0;
+}
+
+.sp-check__input:focus-visible + .sp-check__box {
+  outline: 3px solid var(--orange-700);
+  outline-offset: 3px;
+}
+
+.sp-check__row:hover .sp-check__box {
+  border-color: var(--orange-500);
+}
+
+.sp-check__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  line-height: 1.35;
+  color: var(--espresso-900);
+}
+
+.sp-check__outro {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.sp-check__yes {
+  margin: 0;
+  max-width: 24em;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.7vw, 2.3rem);
+  line-height: 1.2;
+  color: var(--espresso-900);
+}
+
+.sp-check__body {
+  margin: 1rem 0 2rem;
+  max-width: 44ch;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--espresso-700);
+}
+
+/* ── split ────────────────────────────────────────────────────────────── */
+.sp-split__grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .sp-split__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .sp-split--flip .sp-split__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .sp-split--flip .sp-split__copy {
+    order: 2;
+  }
+}
+
+.sp-split__text {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--espresso-900);
+}
+
+.sp-split__body {
+  margin: 1.5rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 1.25vw, 1.125rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--espresso-700);
+}
+
+.sp-split__copy > .sp-todo:first-child {
+  margin-top: 0;
+}
+
+.sp-split__pic {
+  aspect-ratio: 4 / 3;
+}
+
+.sp-split + .sp-split {
+  padding-top: 0;
+}
+
+/* ── list (About) ─────────────────────────────────────────────────────── */
+.sp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 56rem;
+  border-bottom: 1px solid var(--cream-200);
+}
+
+.sp-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--cream-200);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  line-height: 1.25;
+  color: var(--espresso-900);
+}
+
+.sp-list li::before {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--orange-500);
+  translate: 0 -0.2em;
+}
+
+/* ── related ──────────────────────────────────────────────────────────── */
+.sp-related__grid {
+  display: grid;
+  gap: 3.5rem clamp(2rem, 6vw, 6rem);
+}
+
+@media (min-width: 900px) {
+  .sp-related__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sp-related__heading {
+  margin: 0 0 1rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cocoa-500);
+}
+
+.sp-related__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-related__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--cream-200);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--espresso-900);
+  transition: color 0.3s ease;
+}
+
+.sp-related__list li:last-child .sp-related__link {
+  border-bottom: 1px solid var(--cream-200);
+}
+
+.sp-related__arrow {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--orange-700);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-related__link:hover {
+  color: var(--orange-700);
+}
+
+.sp-related__link:hover .sp-related__arrow {
+  transform: translate(4px, -4px);
+}
+
+/* ── closing line ─────────────────────────────────────────────────────── */
+.sp-closing {
+  overflow: hidden;
+  background: var(--orange-500);
+}
+
+.sp-closing__inner {
+  position: relative;
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+.sp-closing__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 4.25vw, 4.7rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--espresso-900);
+}
+
+.sp-closing__word {
+  display: inline-block;
+  white-space: pre;
+  transition:
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s ease;
+}
+
+.sp-closing__word[data-found] {
+  translate: 0 -0.12em;
+  color: var(--cream-50);
+}
+
+/* Found all four: words settle back to dark, and she looks in. */
+[data-all] .sp-closing__word[data-found] {
+  color: var(--espresso-900);
+  translate: 0 0;
+}
+
+.sp-closing__guest {
+  position: absolute;
+  right: var(--sp-gutter);
+  bottom: 0;
+  width: clamp(9rem, 19vw, 18rem);
+  height: 82%;
+  translate: 0 105%;
+  transition: translate 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+[data-all] .sp-closing__guest {
+  translate: 0 0;
+}
+
+/* Phones: the line fills the width, so she comes up underneath it. */
+@media (max-width: 899px) {
+  .sp-closing__inner {
+    padding-block: 4.5rem 9.5rem;
+  }
+  .sp-closing__guest {
+    height: 9rem;
+    width: 9.5rem;
+  }
+}
+
+/* ── footer: one, on every page ───────────────────────────────────────── */
+/* opacity .999: on the home route this slides over the fixed WebGL canvas, and a
+   fully opaque cover makes Chrome cull the wrong half of it (a dark block
+   appears above the footer). Not being "opaque" skips that culling. */
+.sp-foot {
+  opacity: 0.999;
+  background: var(--espresso-900);
+  color: var(--cream-50);
+}
+
+.sp-foot__inner {
+  padding-top: clamp(4rem, 8vw, 6rem);
+  padding-bottom: 2rem;
+}
+
+.sp-foot__top {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .sp-foot__top {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    gap: 4rem;
+  }
+}
+
+.sp-foot__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.24em;
+  color: var(--cream-50);
+}
+
+.sp-foot__tagline {
+  margin: 1.5rem 0 0;
+  max-width: 15ch;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.12;
+  color: var(--cream-50);
+}
+
+.sp-foot__cols {
+  display: grid;
+  gap: 2.5rem 2.5rem;
+}
+
+.sp-foot__cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) {
+  .sp-foot__cols {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}
+
+/* Wellbeing disclaimer with the two numbers to call. */
+.sp-foot__care,
+.sp-foot__company {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+  padding-top: clamp(2.25rem, 4vw, 3rem);
+  border-top: 1px solid rgb(251 246 238 / 0.16);
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+}
+
+@media (min-width: 900px) {
+  .sp-foot__care {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .sp-foot__company {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.sp-foot__text {
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.6;
+  color: rgb(251 246 238 / 0.8);
+}
+
+.sp-foot__text--strong {
+  font-weight: 600;
+  color: var(--cream-50);
+}
+
+.sp-foot__company address + .sp-foot__text--strong {
+  color: var(--apricot-300);
+}
+
+.sp-foot__link--on {
+  text-decoration-color: var(--orange-500);
+}
+
+.sp-foot__intro {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream-50);
+}
+
+.sp-foot__lines {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-foot__helpline {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0.9rem 0;
+}
+
+.sp-foot__number {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--orange-500);
+}
+
+.sp-foot__helpline:hover .sp-foot__number {
+  color: var(--apricot-300);
+}
+
+.sp-foot__name,
+.sp-foot__note {
+  display: block;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.sp-foot__name {
+  font-weight: 600;
+  color: var(--cream-50);
+}
+
+.sp-foot__note {
+  color: rgb(251 246 238 / 0.75);
+}
+
+.sp-foot__notes {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.sp-foot__heading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--orange-500);
+}
+
+.sp-foot__list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sp-foot__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 15px;
+  color: rgb(251 246 238 / 0.8);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition:
+    color 0.25s ease,
+    text-decoration-color 0.25s ease;
+}
+
+.sp-foot__link:hover {
+  color: var(--cream-50);
+  text-decoration-color: var(--orange-500);
+}
+
+.sp-foot__base {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(251 246 238 / 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 14px;
+  color: rgb(251 246 238 / 0.6);
+}
+
+.sp-foot__base p {
+  margin: 0;
+}
+
+.sp-foot__up {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgb(251 246 238 / 0.25);
+  color: var(--cream-50);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sp-foot__up:hover {
+  border-color: var(--orange-500);
+  background: var(--orange-500);
+  color: var(--espresso-900);
+}
+
+/* ── header on the sub pages ──────────────────────────────────────────
+   Same floating chrome as the home scene: no bar, the home's black button
+   and menu (styled in home-scene.css), and the routes in one black pill. */
+.sp-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: 999px;
+  background: var(--scene-black, #120a05);
+}
+
+.sp-nav__link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--scene-cream, #f6eddf);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.sp-nav__link:hover {
+  background: rgb(246 237 223 / 0.12);
+}
+
+.sp-nav__link[aria-current='page'] {
+  background: var(--orange-500);
+  color: #1a0d05;
+  font-weight: 600;
+}
+
+.sp-nav__link:focus-visible {
+  outline: 2px solid var(--orange-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-circle__one,
+  .sp-closing__word,
+  .sp-closing__guest,
+  .sp-step__img,
+  .btn-link span,
+  .sp-check__box svg,
+  .sp-related__arrow,
+  .sp-nav__link {
+    transition: none;
+  }
+  .sp-related__link:hover .sp-related__arrow {
+    transform: none;
+  }
+}
+/* ═══════════════════ end SUB PAGES v3 ═══════════════════ */

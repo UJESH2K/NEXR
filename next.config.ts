@@ -43,20 +43,41 @@ const nextConfig: NextConfig = {
    * standing it had — a permanent redirect passes that on to the index, which
    * lists every room that still exists.
    */
-  async redirects() {
+  /*
+   * Long cache for static assets that never change in place. Vercel serves
+   * /public with a short default cache, so the 3D model, decoder and images
+   * were re-validated on every visit. A changed asset must get a new file
+   * name (character-v2.glb → character-v3.glb), never be overwritten.
+   */
+  async headers() {
+    const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+    // Images may be replaced under the same name by the team, so they get a
+    // day in cache and are refreshed in the background after that.
+    const daily = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }]
     return [
-      { source: '/explore/clinical', destination: '/explore', permanent: true },
-      // Let's Talk is the contact page, not a room of its own.
-      { source: '/explore/contact', destination: '/contact', permanent: true },
-      // The product pages were thinner copies of their explore rooms; the
-      // rooms carry the content document in full, so they are the one route.
-      { source: '/platform/meloworld', destination: '/explore/meloworld', permanent: true },
-      { source: '/platform/vr-wellness', destination: '/explore/vr-wellness', permanent: true },
-      // The audience pages had one line each; the same cards live on the VR
-      // Wellness room, anchored.
-      { source: '/for/workplaces', destination: '/explore/vr-wellness#workplaces', permanent: true },
-      { source: '/for/education', destination: '/explore/vr-wellness#education', permanent: true },
-      { source: '/for/healthcare', destination: '/explore/vr-wellness#healthcare', permanent: true },
+      { source: '/models/:file*.glb', headers: immutable },
+      { source: '/draco/:path*', headers: immutable },
+      { source: '/models/imgs/:path*', headers: daily },
+      { source: '/brand/:path*', headers: daily },
+    ]
+  },
+  async redirects() {
+    // Dec 2026 restructure: the old rooms and pages point at their new homes.
+    // Temporary (307) so the old pages can be brought back without browsers
+    // having cached a permanent move.
+    return [
+      { source: '/explore', destination: '/', permanent: false },
+      { source: '/explore/meloworld', destination: '/meloworld', permanent: false },
+      { source: '/explore/vr-wellness', destination: '/melovr', permanent: false },
+      { source: '/explore/:slug', destination: '/about', permanent: false },
+      { source: '/approach', destination: '/about', permanent: false },
+      { source: '/trust', destination: '/about', permanent: false },
+      { source: '/contact', destination: '/#connect', permanent: false },
+      { source: '/platform/meloworld', destination: '/meloworld', permanent: false },
+      { source: '/platform/vr-wellness', destination: '/melovr', permanent: false },
+      { source: '/for/workplaces', destination: '/for/corporates', permanent: false },
+      { source: '/for/education', destination: '/for/colleges', permanent: false },
+      { source: '/for/healthcare', destination: '/for/clinics', permanent: false },
       { source: '/scroll-demo', destination: '/', permanent: false },
     ]
   },

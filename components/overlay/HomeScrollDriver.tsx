@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { SECTION_COUNT } from '@/lib/sections'
+import { SCENE_BEATS } from '@/lib/sceneTrack'
 import { SECTION_REST_POINT, setHomeProgress, syncSnapshot } from '@/lib/scrollStore'
 import { useScrollApi } from '@/lib/ScrollProvider'
 
@@ -16,7 +17,7 @@ import { useScrollApi } from '@/lib/ScrollProvider'
  * enough to land on a pose, read the copy beside it and click the panel without
  * having to time anything. Shorten this and the hold shortens with it.
  */
-export const TRACK_VH = 1800
+export const TRACK_VH = SCENE_BEATS * 300
 
 /**
  * The spacer that gives the home page its scroll length, plus the single master
@@ -45,9 +46,12 @@ export function HomeScrollDriver() {
           // upward scroll is the classic way a snapped page starts fighting the
           // person using it.
           snapTo: (value: number) => {
-            const nearest = Math.round(value * SECTION_COUNT - SECTION_REST_POINT)
+            const nearest = Math.round(value * SCENE_BEATS - SECTION_REST_POINT)
             const clamped = Math.min(Math.max(nearest, 0), SECTION_COUNT - 1)
-            const rest = (clamped + SECTION_REST_POINT) / SECTION_COUNT
+            const rest = (clamped + SECTION_REST_POINT) / SCENE_BEATS
+            // Past the last rest point the visitor is on the way to the
+            // footer: never pull them back.
+            if (clamped === SECTION_COUNT - 1 && value > rest) return value
             // The very top is a resting place of its own: the page loads there
             // and beat 01 is already in the frame, with the NEXR wordmark
             // behind the figure until the scroll carries it off.
@@ -61,16 +65,28 @@ export function HomeScrollDriver() {
         // No tween, so there is no ease to set: progress is read straight off
         // the trigger and is linear by construction.
         onUpdate: (self) => {
-          setHomeProgress(self.progress)
+          setHomeProgress((self.progress * SCENE_BEATS) / SECTION_COUNT)
           syncSnapshot()
         },
+      })
+
+      // The navigator steps aside once the footer is over the scene.
+      const past = ScrollTrigger.create({
+        trigger: element,
+        start: 'bottom 70%',
+        onEnter: () => document.documentElement.setAttribute('data-past-scene', ''),
+        onLeaveBack: () => document.documentElement.removeAttribute('data-past-scene'),
       })
 
       // Lenis can finish measuring after this runs on a cold load, which would
       // otherwise leave the trigger sized against a stale document height.
       ScrollTrigger.refresh()
 
-      return () => trigger.kill()
+      return () => {
+        trigger.kill()
+        past.kill()
+        document.documentElement.removeAttribute('data-past-scene')
+      }
     },
     { dependencies: [lenis] },
   )

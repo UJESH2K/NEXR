@@ -14,17 +14,16 @@ import { usePathname, useRouter } from 'next/navigation'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CARDS } from './cards'
+import { beatOffset, sceneSpan } from './sceneTrack'
+import { SECTIONS } from './sections'
 import { consumeReturnIntent, rememberSection } from './returnStore'
 import {
-  SECTION_REST_POINT,
   clamp01,
   resetScrollState,
   scroll,
   scrollCommands,
   syncSnapshot,
 } from './scrollStore'
-import { SECTION_COUNT } from './sections'
 import { usePointer } from './usePointer'
 import { useReducedMotion } from './useReducedMotion'
 
@@ -148,8 +147,8 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
 
       if (scroll.transitionProgress >= NAVIGATE_AT && !navigatedRef.current) {
         navigatedRef.current = true
-        const card = scroll.armedCard === null ? null : CARDS[scroll.armedCard]
-        if (card) router.push(card.route)
+        const card = scroll.armedCard === null ? null : SECTIONS[scroll.armedCard]
+        if (card) router.push(card.href)
       }
     }
 
@@ -228,7 +227,11 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       // clears it. Every other way home — the logo, a bookmark, a fresh tab —
       // starts the story at beat 01, which is the whole reason the intent is
       // stored separately from the remembered beat.
-      const returnTo = consumeReturnIntent()
+      // A link to a beat by hash (e.g. "/#connect" from a sub page's Let's
+      // Connect button) lands on that beat, the same way a return does.
+      const hashBeat = SECTIONS.findIndex((s) => `#${s.id}` === window.location.hash)
+      const intent = consumeReturnIntent()
+      const returnTo = hashBeat >= 0 ? hashBeat : intent
 
       if (returnTo === null) {
         lenis?.scrollTo(0, { immediate: true })
@@ -268,7 +271,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
           return
         }
         ScrollTrigger.refresh()
-        const span = document.documentElement.scrollHeight - window.innerHeight
+        const span = sceneSpan()
         if (span <= 0) {
           reveal()
           return
@@ -276,7 +279,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
         // Straight to the beat's rest point rather than an animated scroll:
         // easing through five beats they did not ask to see again is exactly
         // the trip this feature exists to save them.
-        lenis?.scrollTo(((returnTo + SECTION_REST_POINT) / SECTION_COUNT) * span, {
+        lenis?.scrollTo(beatOffset(returnTo), {
           immediate: true,
           force: true,
         })
@@ -324,14 +327,31 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
    */
   const goToSection = useCallback(
     (index: number) => {
-      const span =
-        document.documentElement.scrollHeight - window.innerHeight
-      if (span <= 0) return
-      const target = ((index + 0.55) / SECTION_COUNT) * span
-      lenis?.scrollTo(target, { duration: 1.6 })
+      if (sceneSpan() <= 0) return
+      lenis?.scrollTo(beatOffset(index), { duration: 1.6 })
     },
     [lenis],
   )
+
+  // On the home scene, a link to "/#<beat>" glides to that beat instead of
+  // doing nothing (the beats are fixed layers, not scroll targets).
+  useEffect(() => {
+    if (pathname !== '/') return
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as HTMLElement | null)?.closest?.('a[href]')
+      if (!(link instanceof HTMLAnchorElement)) return
+      const url = new URL(link.href, window.location.href)
+      if (url.pathname !== '/' || !url.hash) return
+      const index = SECTIONS.findIndex((s) => `#${s.id}` === url.hash)
+      if (index < 0) return
+      event.preventDefault()
+      goToSection(index)
+    }
+    // Capture phase: Next's <Link> cancels the click itself, so by the bubble
+    // phase there would be nothing left to act on.
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [pathname, goToSection])
 
   const api = useMemo<ScrollApi>(
     () => ({ lenis, armCard, disarm, goToSection }),

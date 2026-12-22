@@ -10,8 +10,8 @@
 export type Audience = 'workplaces' | 'education' | 'healthcare'
 
 export function audienceFromHref(href: string): Audience {
-  if (href.includes('education')) return 'education'
-  if (href.includes('healthcare')) return 'healthcare'
+  if (href.includes('education') || href.includes('colleges')) return 'education'
+  if (href.includes('healthcare') || href.includes('clinics')) return 'healthcare'
   return 'workplaces'
 }
 

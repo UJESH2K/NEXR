@@ -121,19 +121,21 @@ export function PanelDetail() {
                 {section.headline}
               </h2>
 
-              <p className="mt-5 text-[14px] leading-[1.85] text-bone/70">
-                {section.body}
-              </p>
+              {section.body.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className="mt-5 text-[14px] leading-[1.85] text-bone/70">
+                  {paragraph}
+                </p>
+              ))}
 
               <div className="mt-10 flex items-center gap-7">
                 <Link
-                  href={section.cta.route}
+                  href={section.href}
                   onClick={close}
                   onMouseEnter={() => setCursor({ active: true })}
                   onMouseLeave={resetCursor}
                   className="btn-primary group"
                 >
-                  {section.cta.label}
+                  {section.cta?.label ?? section.word}
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                     &rarr;
                   </span>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-import { EXPLORE_TOPICS } from '@/lib/explore'
+import { ROUTES } from '@/lib/routes'
 import { SITE_URL } from '@/lib/seo'
 
 /**
@@ -17,15 +17,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
 
   const routes: { path: string; priority: number }[] = [
-    { path: '/', priority: 1 },
-    { path: '/explore', priority: 0.9 },
-    ...EXPLORE_TOPICS.map((topic) => ({
-      path: `/explore/${topic.slug}`,
-      priority: 0.8,
-    })),
-    { path: '/approach', priority: 0.8 },
-    { path: '/trust', priority: 0.8 },
-    { path: '/contact', priority: 0.6 },
+    { path: ROUTES.home, priority: 1 },
+    { path: ROUTES.meloworld, priority: 0.9 },
+    { path: ROUTES.melovr, priority: 0.9 },
+    { path: ROUTES.corporates, priority: 0.8 },
+    { path: ROUTES.colleges, priority: 0.8 },
+    { path: ROUTES.clinics, priority: 0.8 },
+    { path: ROUTES.about, priority: 0.7 },
   ]
 
   return routes.map(({ path, priority }) => ({

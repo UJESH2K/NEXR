@@ -1,202 +1,266 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { AudienceIcon, audienceFromHref } from '@/components/ui/AudienceDoodle'
-import type { Section } from '@/lib/sections'
+import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { SECTIONS, type Aside, type Cta, type Section } from '@/lib/sections'
 import { setCursor, resetCursor } from '@/lib/cursorStore'
+import { useScrollApi } from '@/lib/ScrollProvider'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
 /**
- * The column on the far side of the character.
- *
- * The scene deliberately keeps one half of the frame empty so the figure has
- * air on at least one side. That worked while every beat was a headline and a
- * paragraph — but two beats carry more than that: the credibility beat has three
- * statements, and the closing beat has the page's own call to action. Stacked
- * under the body copy they turned the text column into a wall while the other
- * half of the screen sat unused.
- *
- * So the extras move across. The copy column keeps the argument, this column
- * takes the artefacts, and the figure stands between them — which is the
- * composition the empty side was being held open for in the first place.
- *
- * Held to large screens on purpose: below 1024px `.story-col` collapses to a
- * single block along the bottom of the frame, and two of those would land on
- * top of each other. Beat renders the same content inline there instead, so
- * nothing is lost on a phone.
+ * The right-hand column of a beat (desktop), and the same content inline under
+ * the left column on phones (AsideInline). One renderer per `aside.kind` in
+ * lib/sections.ts. Words come only from lib/sections.ts / lib/content.
  */
 
-/** How far the card leans, in degrees, at the very corner of its own box. */
-const TILT = 9
+const hoverable = {
+  onMouseEnter: () => setCursor({ active: true }),
+  onMouseLeave: () => resetCursor(),
+}
 
-function TiltCard({
-  children,
-  accent,
-  className = '',
-}: {
-  children: React.ReactNode
-  accent: string
-  className?: string
-}) {
-  const box = useRef<HTMLDivElement>(null)
-
-  // Raw pointer position inside the card, -0.5..0.5 on each axis.
-  const px = useMotionValue(0)
-  const py = useMotionValue(0)
-
-  // Sprung, so the card settles rather than tracking the mouse exactly. A card
-  // that follows a pointer one-to-one reads as a texture being dragged; one
-  // that lags slightly reads as a physical object with weight.
-  const sx = useSpring(px, { stiffness: 150, damping: 18, mass: 0.6 })
-  const sy = useSpring(py, { stiffness: 150, damping: 18, mass: 0.6 })
-
-  const rotateY = useTransform(sx, [-0.5, 0.5], [-TILT, TILT])
-  const rotateX = useTransform(sy, [-0.5, 0.5], [TILT, -TILT])
-
-  const onMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const node = box.current
-    if (!node) return
-    const rect = node.getBoundingClientRect()
-    px.set((event.clientX - rect.left) / rect.width - 0.5)
-    py.set((event.clientY - rect.top) / rect.height - 0.5)
-    // The sheen is plain CSS custom properties rather than more motion values:
-    // it is a gradient position, so there is nothing for a spring to improve.
-    node.style.setProperty('--gx', `${((event.clientX - rect.left) / rect.width) * 100}%`)
-    node.style.setProperty('--gy', `${((event.clientY - rect.top) / rect.height) * 100}%`)
+/** A button that either opens a page (`href`) or glides the scene to a beat (`beat`). */
+export function CtaLink({ cta, className, children }: { cta: Cta; className: string; children: ReactNode }) {
+  const { goToSection, lenis } = useScrollApi()
+  if (cta.beat) {
+    const index = SECTIONS.findIndex((s) => s.id === cta.beat)
+    // A real anchor, so it still works on the static (no-WebGL) home page;
+    // on the 3D scene it glides to the beat instead of jumping.
+    return (
+      <a
+        href={`#${cta.beat}`}
+        {...hoverable}
+        className={className}
+        onClick={(event) => {
+          if (!lenis || index < 0) return
+          event.preventDefault()
+          goToSection(index)
+        }}
+      >
+        {children}
+      </a>
+    )
   }
-
-  const onLeave = () => {
-    px.set(0)
-    py.set(0)
-    resetCursor()
-  }
-
   return (
-    <motion.div
-      ref={box}
-      // No entrance animation. Every beat is mounted for the whole page now, so
-      // a mount-triggered entrance would fire once at load, behind the curtain,
-      // and never again. The parent layer fades and moves this with scroll
-      // instead; what is left here is the hover tilt, which is a live
-      // interaction and belongs on the card itself.
-      onPointerMove={onMove}
-      onPointerEnter={() => setCursor({ active: true })}
-      onPointerLeave={onLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformPerspective: 900,
-        transformStyle: 'preserve-3d',
-        // The accent is per beat, so the hover glow belongs in an inline
-        // variable rather than in a class the stylesheet would have to fork.
-        ['--tilt-accent' as string]: accent,
-      }}
-      // pointer-events has to be turned back on: the overlay plane above the
-      // canvas is transparent to clicks by default, and only links and buttons
-      // opt back in through globals.css.
-      className={`beat-card pointer-events-auto ${className}`}
-    >
+    <Link href={cta.href ?? '/'} {...hoverable} className={className}>
       {children}
-    </motion.div>
+    </Link>
   )
 }
 
-export function BeatAside({
-  section,
-  side,
-}: {
-  section: Section
-  /**
-   * Which edge this column hugs. The copy column is pinned left at every beat,
-   * so in practice this is always 'right' — it stays a prop because the column
-   * is positioned from it and hard-coding the edge here would hide that.
-   */
-  side: 'left' | 'right'
-}) {
-  if (section.tiles) {
-    return (
-      <div
-        className="story-col story-col--mid story-col--slim absolute hidden lg:block"
-        style={{ [side]: 'clamp(20px, 3vw, 72px)' }}
-      >
-        {/* A plain list, not cards: three doors, one hairline apart. The
-            heading says they open; the arrow on each row is the handle. */}
-        <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.28em] text-bone/55">
-          Heading 1 <span className="text-ember-soft/90">&middot; Text 1</span>
+export function Arrow() {
+  return <ArrowRight aria-hidden="true" size={17} strokeWidth={2} className="scene-btn__arrow" />
+}
+
+/* Everything below is type set straight onto the scene. No panels, no glass,
+   no boxes: hierarchy comes from size, weight and space. */
+
+/* ── statement: a bold line and two doors ─────────────────────────────── */
+
+function Statement({ aside }: { aside: Extract<Aside, { kind: 'statement' }> }) {
+  return (
+    <div className="pointer-events-auto">
+      <p className="aside-statement">{aside.text}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {aside.buttons.map((b, i) => (
+          <CtaLink key={b.label} cta={b} className={`scene-btn ${i === 0 ? '' : 'scene-btn--dark'}`}>
+            {b.label}
+            <Arrow />
+          </CtaLink>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ── detail: the description, first paragraph larger ──────────────────── */
+
+function Detail({ aside }: { aside: Extract<Aside, { kind: 'detail' }> }) {
+  return (
+    <div>
+      {aside.paragraphs.map((p, i) => (
+        <p key={p.slice(0, 24)} className={i === 0 ? 'aside-lead' : 'aside-body'}>
+          {p}
         </p>
+      ))}
+    </div>
+  )
+}
 
-        <ul className="border-t border-bone/15">
-          {section.tiles.map((tile) => (
-            <li key={tile.title} className="border-b border-bone/15">
-              <Link
-                href={tile.href}
-                onMouseEnter={() => setCursor({ active: true })}
-                onMouseLeave={resetCursor}
-                className="audience-row group pointer-events-auto"
-              >
-                <span className="audience-row__icon">
-                  <AudienceIcon kind={audienceFromHref(tile.href)} className="h-auto w-[30px]" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-display text-[17px] leading-[1.25] text-bone transition-colors duration-300 group-hover:text-ember-soft">
-                    {tile.title}
-                  </span>
-                  <span className="mt-1 block text-[12.5px] leading-[1.5] text-bone/65">{tile.body}</span>
-                </span>
-                <span className="audience-row__go" aria-hidden="true">
-                  <ArrowUpRight size={14} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
+/* ── audiences: three doors ───────────────────────────────────────────── */
+
+/**
+ * Three names set large. The one being pointed at (or focused) opens to its
+ * question and its line of copy, so the frame holds one thought at a time
+ * instead of nine lines of small text. Each name is a link to its own page.
+ * On phones there is no pointer, so every question is simply shown.
+ */
+function Audiences({ aside, compact }: { aside: Extract<Aside, { kind: 'audiences' }>; compact: boolean }) {
+  const [open, setOpen] = useState(0)
+  return (
+    <ul className="doors pointer-events-auto">
+      {aside.items.map((item, i) => (
+        <li key={item.href} data-open={compact || open === i ? 'true' : 'false'}>
+          <Link
+            href={item.href}
+            className="door"
+            onMouseEnter={() => {
+              setOpen(i)
+              setCursor({ active: true })
+            }}
+            onMouseLeave={() => resetCursor()}
+            onFocus={() => setOpen(i)}
+          >
+            <span className="door__name">
+              {item.title}
+              <ArrowRight aria-hidden="true" size={24} strokeWidth={1.75} className="door__arrow" />
+            </span>
+            <span className="door__more">
+              <span>
+                <span className="door__question">{item.question}</span>
+                {compact ? null : <span className="door__body">{item.body}</span>}
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/* ── points: what makes NEXR different ────────────────────────────────── */
+
+function Points({ aside }: { aside: Extract<Aside, { kind: 'points' }> }) {
+  return (
+    <div className="pointer-events-auto">
+      <ul className="points">
+        {aside.items.map((item, i) => (
+          <li key={item} style={{ transitionDelay: `${180 + i * 110}ms` }}>
+            {item}
+          </li>
+        ))}
+      </ul>
+      {aside.button ? (
+        <CtaLink cta={aside.button} className="scene-btn mt-8">
+          {aside.button.label}
+          <Arrow />
+        </CtaLink>
+      ) : null}
+    </div>
+  )
+}
+
+/* ── testimonials: what people say ───────────────────────────────────── */
+
+function Testimonials({ aside }: { aside: Extract<Aside, { kind: 'testimonials' }> }) {
+  // Never invent a quote. Until real ones are added (lib/sections.ts, beat 6)
+  // the space is held by // comments.
+  const slots = aside.items.length ? aside.items : [null, null]
+  return (
+    <div>
+      <p className="aside-statement">{aside.heading}</p>
+      <ul className="voices">
+        {slots.map((t, i) => (
+          <li key={i}>
+            {t ? (
+              <>
+                <p className="voices__quote">&ldquo;{t.quote}&rdquo;</p>
+                <p className="voices__name">
+                  {t.name}
+                  {t.role ? `, ${t.role}` : ''}
+                </p>
+              </>
+            ) : (
+              <p className="template-note">{`// Testimonial ${i + 1}: short quote, then name and role`}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/* ── form: let's connect ──────────────────────────────────────────────── */
+
+function ConnectForm({ aside }: { aside: Extract<Aside, { kind: 'form' }> }) {
+  const base = useId()
+  const [sent, setSent] = useState(false)
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    if (!form.reportValidity()) return
+    const data = new FormData(form)
+    const lines = aside.fields.map((f) => `${f.label}: ${String(data.get(f.name) ?? '').trim()}`)
+    // No form backend yet: the details open in the visitor's mail app.
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Let\u2019s Connect')}&body=${encodeURIComponent(lines.join('\n'))}`
+    setSent(true)
   }
-
-  if (section.closing) {
-    return (
-      <div
-        className="story-col story-col--mid absolute hidden lg:block"
-        style={{ [side]: 'clamp(20px, 3vw, 72px)' }}
-      >
-        <TiltCard accent={section.accent} className="beat-card--action">
-          <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-bone/40">
-            Book A Demo
-          </p>
-
-          <Link
-            href="/contact"
-            onMouseEnter={() => setCursor({ active: true })}
-            onMouseLeave={resetCursor}
-            className="btn-primary group mt-5 w-full justify-center"
-          >
-            Book A Demo
-            <ArrowUpRight
-              size={13}
-              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
-
-          <Link
-            href="/explore"
-            onMouseEnter={() => setCursor({ active: true })}
-            onMouseLeave={resetCursor}
-            className="mt-4 flex items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-bone/40 transition-colors hover:text-ember"
-          >
-            Or explore every room
-          </Link>
-
-          <span
-            className="beat-card__rule"
-            style={{ backgroundColor: section.accent }}
+  return (
+    <form onSubmit={onSubmit} noValidate className="scene-form pointer-events-auto">
+      <p className="aside-lead">{aside.heading}</p>
+      {aside.fields.map((f) => (
+        <label key={f.name} htmlFor={`${base}-${f.name}`} className="scene-form__field">
+          <span>{f.label}</span>
+          <input
+            id={`${base}-${f.name}`}
+            name={f.name}
+            type={f.type}
+            autoComplete={f.autoComplete}
+            required={f.name === 'name' || f.name === 'email'}
           />
-        </TiltCard>
-      </div>
-    )
-  }
+        </label>
+      ))}
+      <button type="submit" {...hoverable} className="scene-btn mt-7">
+        {aside.submit}
+        <Arrow />
+      </button>
+      {sent ? (
+        <p role="status" className="aside-body">
+          {CONTACT_EMAIL}
+        </p>
+      ) : null}
+    </form>
+  )
+}
 
-  return null
+function renderAside(section: Section, compact: boolean) {
+  const aside = section.aside
+  if (!aside) return null
+  switch (aside.kind) {
+    case 'statement':
+      return <Statement aside={aside} />
+    case 'detail':
+      return <Detail aside={aside} />
+    case 'audiences':
+      return <Audiences aside={aside} compact={compact} />
+    case 'points':
+      return <Points aside={aside} />
+    case 'testimonials':
+      return <Testimonials aside={aside} />
+    case 'form':
+      return <ConnectForm aside={aside} />
+  }
+}
+
+/** Desktop: the column on the far side of the figure. */
+export function BeatAside({ section, side }: { section: Section; side: 'left' | 'right' }) {
+  if (!section.aside) return null
+  return (
+    <div
+      className="story-col story-col--mid absolute hidden lg:block"
+      style={{ [side]: 'var(--gutter)' }}
+    >
+      {renderAside(section, false)}
+    </div>
+  )
+}
+
+/** Static (no-WebGL) home: the content at every width. */
+export function AsideBlock({ section }: { section: Section }) {
+  return <div className="mt-8 max-w-xl">{renderAside(section, false)}</div>
+}
+
+/** Phones and tablets: the same content, inline under the left column. */
+export function AsideInline({ section }: { section: Section }) {
+  return <div className="mt-5 lg:hidden">{renderAside(section, true)}</div>
 }

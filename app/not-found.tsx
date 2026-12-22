@@ -1,26 +1,16 @@
 import Link from 'next/link'
-import { PageShell } from '@/components/site/PageShell'
+import { ROUTES } from '@/lib/routes'
 
-/**
- * Next's built-in 404 renders on white, which is jarring inside a dark site.
- * Routing it through PageShell keeps the page dark and gives a way back.
- */
+/** The script has no words for this page, so it carries only names and links. */
 export default function NotFound() {
   return (
-    <PageShell
-      eyebrow="Subpage 9"
-      beatId="nexr"
-      image="/models/imgs/art/approach.webp"
-      title="Heading 1"
-      lede="Text 1"
-      closing={false}
-      actions={
-        <Link href="/explore" className="btn-primary">
-          Explore
-        </Link>
-      }
-    >
-      <span />
-    </PageShell>
+    <div className="pointer-events-auto flex min-h-svh flex-col items-start justify-center gap-8 bg-[#f4e8d5] px-6 text-[#24150c] sm:px-16 lg:px-32">
+      <h1 className="font-display text-[clamp(5rem,16vw,11rem)] font-semibold leading-none">404</h1>
+      <p className="font-mono text-[14px] text-[#5f3d26]">{'// 404 message'}</p>
+      <div className="flex flex-wrap gap-3">
+        <Link href={ROUTES.home} className="scene-btn">NEXR</Link>
+        <Link href={ROUTES.meloworld} className="scene-btn scene-btn--dark">MeloWorld</Link>
+      </div>
+    </div>
   )
 }

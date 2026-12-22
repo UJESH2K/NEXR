@@ -71,7 +71,9 @@ export type RouteContext = {
  * same reason: the host beat is called "VR Wellness", which is not what this
  * list of three is.
  */
-export const AUDIENCES = (sectionById('vr-wellness').tiles ?? []).map((t) => ({ label: t.title, href: t.href }))
+const WHO = sectionById('who').aside
+export const AUDIENCES: { label: string; href: string }[] =
+  WHO && WHO.kind === 'audiences' ? WHO.items.map((t) => ({ label: t.title, href: t.href })) : []
 export const AUDIENCE_LABEL = 'Heading 1'
 
 const BACK_STEP: TourStep = {

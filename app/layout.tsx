@@ -4,16 +4,15 @@ import { CanvasHost } from '@/components/r3f/CanvasHost'
 import { ChromeScrim } from '@/components/site/ChromeScrim'
 import { RouteBackdrop } from '@/components/site/RouteBackdrop'
 import { CursorFollower } from '@/components/ui/cursor-follower'
-import { ContactModal } from '@/components/site/ContactModal'
 import { Curtain } from '@/components/site/Curtain'
 import { Header } from '@/components/site/Header'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SkipLink } from '@/components/site/SkipLink'
-import { SiteGuide } from '@/components/site/SiteGuide'
 import { ScrollProvider } from '@/lib/ScrollProvider'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { SITE_NAME, SITE_URL, clamp } from '@/lib/seo'
 import './globals.css'
+import './home-scene.css'
 
 // These CSS variables are what globals.css binds --font-sans/mono/display to.
 const manrope = Manrope({
@@ -76,6 +75,10 @@ const playfair = Playfair_Display({
   display: 'swap',
 })
 
+/** Verbatim from the script's NEXR section. */
+const SITE_DESCRIPTION =
+  'We are creating new ways to experience mental health support — through Virtual worlds and immersive VR technology - that encourages you to connect, express yourself and work towards meaningful change.'
+
 /**
  * The site-wide defaults. Every route then overrides title, description and
  * canonical for itself — see lib/seo.ts.
@@ -87,33 +90,27 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NEXR — Section 1',
+    default: 'NEXR — Mental health support that is easy to reach and meaningful to experience',
     // Pages pass a bare name ("MeloWorld") and get the brand added here, so
     // the suffix is written once instead of on every route.
     template: `%s — ${SITE_NAME}`,
   },
-  description: clamp(
-    'Text 1',
-  ),
+  description: clamp(SITE_DESCRIPTION),
   applicationName: SITE_NAME,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
-    title: 'NEXR — Section 1',
-    description: clamp(
-      'Text 1',
-    ),
+    title: 'NEXR — Mental health support that is easy to reach and meaningful to experience',
+    description: clamp(SITE_DESCRIPTION),
     url: SITE_URL,
-    images: [{ url: '/models/imgs/gap.png' }],
+    images: [{ url: '/brand/og.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NEXR — Section 1',
-    description: clamp(
-      'Text 1',
-    ),
-    images: ['/models/imgs/gap.png'],
+    title: 'NEXR — Mental health support that is easy to reach and meaningful to experience',
+    description: clamp(SITE_DESCRIPTION),
+    images: ['/brand/og.jpg'],
   },
   robots: {
     index: true,
@@ -210,8 +207,6 @@ export default function RootLayout({
           <ChromeScrim />
           <RouteBackdrop />
           <Header />
-          <SiteGuide />
-          <ContactModal />
           {/* pointer-events-none is load-bearing: on the home route this element
               stretches over the whole canvas, and with default hit testing it
               would swallow every click aimed at a 3D panel. Content that wants

@@ -22,7 +22,7 @@ export const SITE_NAME = 'NEXR'
  * the variable is set, canonicals point at that origin.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexr.com'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.meloworld.in'
 ).replace(/\/+$/, '')
 
 /** Google truncates around 160 characters; a longer line is cut mid-word. */
@@ -49,7 +49,7 @@ export function pageMeta({
   title,
   description,
   path,
-  image = '/models/imgs/gap.png',
+  image = '/brand/og.jpg',
 }: {
   title: string
   description: string

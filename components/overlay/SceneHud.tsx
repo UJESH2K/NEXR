@@ -34,7 +34,7 @@ import { BeatPill } from './BeatPill'
  */
 
 export function SceneHud() {
-  const { activeCard, past } = useScrollSnapshot()
+  const { activeCard } = useScrollSnapshot()
   const bar = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
@@ -64,16 +64,14 @@ export function SceneHud() {
       <BeatPill />
 
       {/* ── the big word, bottom centre ──────────────────────────────────── */}
-      {/* Held back until the visitor scrolls. The NEXR wordmark stands in the
-          scene at the top of the page and fades as the first beat settles, and
-          this rising as that goes is the handover between them; both arriving
-          at once would be two display-size words fighting. */}
+      {/* Only on beats whose title it is (`bigWord` in lib/sections.ts), so no
+          name is ever set twice and nothing sits behind the copy. */}
       {/* Hidden below lg: on a phone the copy block occupies the bottom of the
           frame, the word landed on top of it, and the beat's own label already
           says which section this is. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden flex-col items-center lg:flex">
         <AnimatePresence mode="wait">
-          {past ? (
+          {section.bigWord ? (
           <motion.div
             key={section.id}
             initial={{ opacity: 0, y: 26 }}
@@ -111,7 +109,7 @@ export function SceneHud() {
       {/* Also desktop-only. These sat in the same corner as the copy block on a
           phone; the mobile menu carries the same links. */}
       <div
-        className="absolute right-6 hidden flex-col items-end gap-5 md:right-10 lg:flex"
+        className="scene-progress absolute right-6 hidden flex-col items-end gap-5 md:right-10 lg:flex"
         style={{ bottom: 'calc(1.75rem + env(safe-area-inset-bottom))' }}
       >
         <div className="relative h-16 w-px bg-bone/20">

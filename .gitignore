@@ -5,3 +5,5 @@ node_modules
 *.local
 .tmp-model.glb
 tsconfig.tsbuildinfo
+
+.claude-work/

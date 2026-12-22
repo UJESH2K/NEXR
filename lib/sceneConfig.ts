@@ -26,4 +26,4 @@ export const SHOW_PANELS = false
 export const SHOW_PLINTH = true
 
 /** The oversized wordmark on a plane behind the figure. */
-export const SHOW_GHOST_WORDMARK = true
+export const SHOW_GHOST_WORDMARK = false

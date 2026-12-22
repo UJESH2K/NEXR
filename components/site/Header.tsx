@@ -8,21 +8,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, MoveUpRight, X } from 'lucide-react'
 import { HeaderNav } from './HeaderNav'
 import { NavPill, type NavItem } from './NavPill'
-import { openContactModal } from '@/lib/contactModalStore'
+import { SUBPAGE_ACTIONS, SUBPAGE_NAV, isLightRoute } from '@/lib/content/subpages'
+import { SubNav } from '@/components/subpage/SubNav'
+import { ROUTES } from '@/lib/routes'
 
-// Order is the content document's: Explore | Meloworld | VR Wellness |
-// Approach | Trust.
-const NAV: NavItem[] = [
-  {
-    label: 'Subpage 8',
-    href: '/explore',
-    match: (p) => p === '/explore' || p === '/explore/gap' || p === '/explore/belief',
-  },
-  { label: 'Subpage 3', href: '/explore/meloworld' },
-  { label: 'Subpage 4', href: '/explore/vr-wellness' },
-  { label: 'Subpage 5', href: '/approach' },
-  { label: 'Subpage 6', href: '/trust' },
-]
+// The sub pages, in the order the client gave: products, audiences, about.
+// Labels and paths live in lib/content/subpages.ts.
+const NAV: NavItem[] = SUBPAGE_NAV.map(({ label, href }) => ({ label, href }))
 
 const isActive = (item: NavItem, pathname: string) =>
   item.match ? item.match(pathname) : pathname === item.href
@@ -66,7 +58,9 @@ export function Header() {
             // to the eye: the beat navigator shares this row, and an empty
             // header column sitting on top of it used to swallow its hover.
             'pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
-          : 'border-b border-white/10 bg-void/55 backdrop-blur-md'
+          : // Sub pages: the same floating chrome as the scene, no bar. The
+            // empty middle of the row passes clicks through to the page.
+            'site-header--light pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
       }`}
       style={{ zIndex: 'var(--z-chrome)' }}
     >
@@ -92,7 +86,7 @@ export function Header() {
                 : undefined
             }
             className={`w-auto transition-opacity duration-300 group-hover:opacity-80 ${
-              overScene ? 'h-8 md:h-9' : 'h-7'
+              overScene || isLightRoute(pathname) ? 'h-8 md:h-9' : 'h-7'
             }`}
           />
           {/* Kept for anyone with images off, and for the accessible name. It is
@@ -100,9 +94,9 @@ export function Header() {
               below wide desktops, where it would crowd the way-back control. */}
           <span
             className={
-              overScene
+              overScene || isLightRoute(pathname)
                 ? 'sr-only'
-                : 'hidden font-display text-lg uppercase leading-none tracking-[0.32em] text-bone xl:inline'
+                : 'hidden font-display text-lg uppercase leading-none tracking-[0.32em] text-[#24150C] xl:inline'
             }
           >
             Nexr
@@ -112,7 +106,7 @@ export function Header() {
         {/* Back and Home, beside the logo — where people look for a way back.
             On the scene itself they are meaningless (you cannot go back to
             where you already are), so they only mount on every other route. */}
-        {!overScene ? <HeaderNav /> : null}
+        {!overScene && !isLightRoute(pathname) ? <HeaderNav /> : null}
       </div>
 
       {/* The route capsule. Over the scene the centre of this row belongs to
@@ -120,8 +114,13 @@ export function Header() {
       {overScene ? (
         <span className="hidden lg:block" aria-hidden="true" />
       ) : (
-        <div className="hidden justify-center lg:flex">
-          <NavPill items={NAV} pathname={pathname} />
+        <div className={`hidden justify-center ${isLightRoute(pathname) ? 'xl:flex' : 'lg:flex'}`}>
+          {/* Sub pages: every route in one black pill (SubNav); other routes keep the capsule. */}
+          {isLightRoute(pathname) ? (
+            <SubNav items={NAV} pathname={pathname} />
+          ) : (
+            <NavPill items={NAV} pathname={pathname} />
+          )}
         </div>
       )}
 
@@ -136,23 +135,27 @@ export function Header() {
             ContactModal. /contact still exists, and is what "book a full
             demo" inside the popup goes to; this is the fast path for someone
             who wants to send one line and not visit a whole page to do it. */}
-        <button
-          type="button"
-          onClick={openContactModal}
-          data-tour="header-demo"
-          className="btn-primary btn-primary--compact group"
-        >
-          Book A Demo
-          <MoveUpRight
-            size={13}
-            className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </button>
+        {/* Everywhere it goes to the Let's Connect beat; on the scene itself
+            ScrollProvider turns the click into a glide to that beat. */}
+        {(
+          // The same black button on every route (home-scene.css styles .btn-primary).
+          <Link
+            href={ROUTES.connect}
+            data-tour="header-demo"
+            className="btn-primary btn-primary--compact group"
+          >
+            {SUBPAGE_ACTIONS.connect.label}
+            <MoveUpRight
+              size={13}
+              className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </Link>
+        )}
 
         <button
           onClick={() => setOpen((value) => !value)}
           data-tour="header-menu"
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-void/30 text-bone/70 backdrop-blur-sm transition-colors hover:border-ember/60 hover:text-ember ${overScene ? '' : 'lg:hidden'}`}
+          className={`btn-round flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${overScene ? '' : isLightRoute(pathname) ? 'xl:hidden' : 'lg:hidden'}`}
           aria-label={open ? 'Close navigation' : 'Open navigation'}
           aria-expanded={open}
         >
@@ -167,7 +170,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className={`safe-bottom absolute inset-x-3 top-[4.6rem] max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl border border-white/10 bg-abyss/95 p-4 shadow-2xl backdrop-blur-xl lg:left-auto lg:right-10 lg:w-80 ${overScene ? '' : 'lg:hidden'}`}
+            className={`safe-bottom absolute inset-x-3 top-[4.6rem] max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl p-4 shadow-2xl lg:left-auto lg:right-10 lg:w-80 bg-[#120a05] ${overScene ? '' : isLightRoute(pathname) ? 'xl:hidden' : 'lg:hidden'}`}
           >
             <ul className="space-y-1">
               {NAV.map((item) => (
@@ -176,7 +179,7 @@ export function Header() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={isActive(item, pathname) ? 'page' : undefined}
-                    className="block rounded-2xl px-4 py-4 font-mono text-xs uppercase tracking-[0.2em] text-bone/75 hover:bg-white/5 hover:text-ember aria-[current=page]:text-ember"
+                    className="block rounded-xl px-4 py-3.5 text-[16px] font-medium text-bone/90 hover:bg-white/5 hover:text-ember aria-[current=page]:text-ember"
                   >
                     {item.label}
                   </Link>
@@ -185,16 +188,13 @@ export function Header() {
               {/* Contact belongs in the list as well as in the button: on a
                   phone the sheet is where people look for a route to a human. */}
               <li>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false)
-                    openContactModal()
-                  }}
-                  className="block w-full rounded-2xl px-4 py-4 text-left font-mono text-xs uppercase tracking-[0.2em] text-ember hover:bg-white/5"
+                <Link
+                  href={ROUTES.connect}
+                  onClick={() => setOpen(false)}
+                  className="site-sheet__connect block w-full rounded-xl px-4 py-3.5 text-[16px] font-semibold text-ember hover:bg-white/5"
                 >
-                  Contact
-                </button>
+                  {SUBPAGE_ACTIONS.connect.label}
+                </Link>
               </li>
             </ul>
 

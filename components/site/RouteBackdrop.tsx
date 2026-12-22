@@ -14,6 +14,9 @@ import { usePathname } from 'next/navigation'
  *
  * A plain fill, no transition. Anything that fades is a window in which the
  * thing underneath is visible, which is the problem rather than the solution.
+ *
+ * Warm white, not black: interior pages are the light (white + orange) theme.
+ * Pages that still paint their own dark ground simply cover it.
  */
 export function RouteBackdrop() {
   const pathname = usePathname()
@@ -22,7 +25,7 @@ export function RouteBackdrop() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 bg-void"
+      className="pointer-events-none fixed inset-0 bg-[#f4e8d5]"
       style={{ zIndex: 'var(--z-scrim)' }}
       aria-hidden="true"
     />

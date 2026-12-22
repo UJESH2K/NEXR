@@ -9,8 +9,16 @@ import { Preloader } from '@/components/site/Preloader'
 import { StaticHome } from '@/components/site/StaticHome'
 import { useReducedMotion } from '@/lib/useReducedMotion'
 import { useWebGLSupport } from '@/lib/useWebGLSupport'
+import { preload } from 'react-dom'
+import { DRACO_PATH, MODEL_URL } from '@/lib/cards'
 
 export default function HomePage() {
+  // Start the character and its decoder downloading with the HTML, not after
+  // React has mounted and the scene has asked for them.
+  preload(MODEL_URL, { as: 'fetch', crossOrigin: 'anonymous' })
+  preload(`${DRACO_PATH}draco_decoder.wasm`, { as: 'fetch', crossOrigin: 'anonymous' })
+  preload(`${DRACO_PATH}draco_wasm_wrapper.js`, { as: 'script' })
+
   const reduced = useReducedMotion()
   const webgl = useWebGLSupport()
 

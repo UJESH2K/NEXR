@@ -103,7 +103,7 @@ export const CARDS: NexrCard[] = [
  *
  * The uncompressed original stays in the repo as the source of truth.
  */
-export const MODEL_URL = '/models/final-character-draco.glb'
+export const MODEL_URL = '/models/character-v2.glb'
 
 /** Self-hosted draco decoder, copied from three's examples into /public. */
 export const DRACO_PATH = '/draco/'

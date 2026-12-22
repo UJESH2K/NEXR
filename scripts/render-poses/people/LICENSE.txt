@@ -1,0 +1,20 @@
+People models by Quaternius, from "Ultimate Modular Men" and "Ultimate Modular Women",
+with clips from the "Universal Animation Library" (Standard).
+
+Author:  Quaternius (https://quaternius.com)
+Licence: CC0 1.0 Universal, Public Domain Dedication
+         https://creativecommons.org/publicdomain/zero/1.0/
+
+Original model pages:
+  suit.glb      https://poly.pizza/m/JFrLIKqvCH
+  casual.glb    https://poly.pizza/m/kZ3DmIoGip
+  hoodie.glb    https://poly.pizza/m/gKLBoRsyKe
+  dress.glb     https://poly.pizza/m/nIItLV9nxS
+  tee.glb       https://poly.pizza/m/qJ2gsTUBHL
+  explorer.glb  https://poly.pizza/m/ZwF0K7WBmu
+Clips retargeted into anim-m.glb and anim-f.glb:
+  https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip
+
+The files here are the merged, compressed versions prepared in the
+"virtual-office-portfolio" repository by abdullah-dev191. The compression and
+palette slots come from that project's build script; the art is Quaternius'.

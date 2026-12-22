@@ -1,0 +1,48 @@
+SOURCE: Google Drive "Meloverse_Main_Page_Content_Structure.docx" (read 22 Dec 2026). Words are verbatim.
+Notes in (( )) are layout instructions from the document or from us, not copy.
+
+MeloWorld Product Page  ((document title))
+
+Have you ever felt surrounded by people, yet had no one to share your worries with?
+Do you hesitate to open up to family or friends, afraid they won't understand you, or might judge you?
+Imagine how relieving it would be to have a safe, judgment-free space where you can speak your mind, anytime and anywhere.
+
+You're not alone. We hear you.
+
+Welcome to MeloWorld, an inclusive, safe virtual space where you can connect with real people through avatars without revealing your real-world identity to other users. Share what's on your mind, find a supportive community and access guidance from trained professionals, anytime and anywhere.
+
+Your privacy matters to us, and we take it seriously.
+
+[BUTTON] For Employers     [BUTTON] For Colleges & Universities
+
+HEADING: Explore MeloWorld
+((six items, each: title, Image, text))
+1. Your Avatar, Your Identity | Join with an avatar to feel safer to open up and share
+2. Support, Anytime | Access the space and support anytime you need
+3. Guided Group & One-on-One sessions | Insight-led mental health resources by trained professionals
+4. Fun Meets Wellbeing | A variety of gamified activities that turn support into an engaging experience
+5. Personalised Privacy Bubbles | Choose who you invite for deep, honest talks.
+6. No Language Barriers | Connect with peers who speak your language
+
+HEADING: Your Journey Starts Here
+((four steps, each an Image + caption))
+Download the app | login with credentials | Create your Avatar | Start your journey
+Available on iOS and Android
+[BUTTON] Get started ((when clicked will redirect to above tabs = the For Employers / For Colleges & Universities buttons))
+
+HEADING: Still wondering if MeloWorld is the right step for you?
+- Do you wish you had someone to talk to without worrying about being judged?
+- Do you feel more comfortable opening up anonymously?
+- Are you looking for a safe space to share, listen and feel heard?   ((doc comment: sounds similar to point 6))
+- Would you like access to mental health support and guidance from trained professionals?
+- Do you wish to connect with people who understand what you're going through?   ((doc comment: feels repetitive from 3 point))
+- Would you like a safe space to talk about what's on your mind, whenever you need it?
+If you answered yes to any of these, MeloWorld is here for you. Take the first step towards feeling heard, supported and connected.
+[BUTTON] Get started ((when clicked will redirect to above tabs))
+
+Create. Connect. Confide. Care.
+
+FOOTER
+Privacy: Your privacy matters to us. We are committed to protecting your personal information. Read our [Privacy Policy].
+Age Eligibility: MeloWorld is intended for individuals aged 18 and above.
+Wellbeing Disclaimer: MeloWorld is not a substitute for professional medical care, mental health treatment or emergency/crisis management. Please seek immediate professional assistance in an emergency.
