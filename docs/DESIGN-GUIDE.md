@@ -87,13 +87,18 @@ Phone styles go only inside `@media (max-width: 1023px)` / `(max-width: 767px)` 
 | Part | Rule |
 | --- | --- |
 | Header row | Logo, section name, menu. Nothing hangs in front of her face |
-| Figure | From under the header to the words: raised hand to knees, same size in every section |
-| Heading | Always starts on `--phone-top` (the screen height minus 372px, at least 36%) |
+| Heading | Always starts on `--phone-top`. Measured on the phone: the tallest section's words set it, the figure gets everything above |
+| Figure | Whole, raised hand to boots, never cut. The orange room is the ground for the words: no black sheet |
 | Button | Always full width on the same line at the bottom |
 | Words | One idea per section. Second paragraphs are left out; they are on the inner pages |
 | Smallest text | 14px, body 16px |
 
-**Inner pages.** First screen: title, button, figure, words. Clay illustrations stand left of their words in a list, larger pictures above them. The six cards, the six models and the four steps come one at a time (`components/subpage/Rail.tsx`): swipe sideways or use the arrows. Ten small ones are two by two. Steps run down a line instead of across.
+**Inner pages.** Not the desktop page in one long column:
+
+- pictures with words (products, places, doors, examples) are swiped sideways in a `Rail`; the next one always shows at the edge, dots underneath;
+- four short points stand two by two, their titles and texts on shared lines; a whole process fits one screen;
+- figures stand in two columns; three boxes are swiped;
+- first screen: title, button, figure, words; nothing is wider than the screen or cut off.
 
 **Who Can Benefit** on phones: tap one to read it, the button opens its page.
 
@@ -200,7 +205,7 @@ One button everywhere: `.scene-btn`. 14px corners, at least 54px tall, arrow on 
 | Hover on a single button | Turns cream, arrow slides right |
 | Opens a new tab | Same button, arrow pointing up and out |
 
-In the 3D scene on phones the ground is near black, so `.scene-btn--dark` is cream there.
+In the 3D scene on phones `.scene-btn--dark` is cream, so the two buttons differ clearly on the orange ground.
 
 ## Lists of points
 

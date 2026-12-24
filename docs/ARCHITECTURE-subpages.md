@@ -31,7 +31,7 @@ Labels everywhere: MeloWorld, MeloVR, For Employers, For Colleges & Universities
 - `components/subpage/Blocks.tsx`: one component per block kind. Client parts: `WorldCards`, `Trail`, `Lens`, `CountUp`,
   `GatherChecklist`, `Rail`, `ActionButton`.
 - `ActionButton.tsx`: the home's `.scene-btn`. An `href` of `#id` glides there (`lib/glideTo.ts`).
-- `Rail.tsx`: below 768px a row becomes one item at a time; invisible above.
+- `Rail.tsx`: below 768px a row is swiped sideways, `--slide` (app/subpages.css) sets how wide one item is; invisible above.
 - `assets.ts`: `pictureFor()` prefers a same-named file in public/images/final/.
 
 ## Shared chrome (changed)

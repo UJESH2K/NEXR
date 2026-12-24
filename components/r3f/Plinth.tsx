@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import {
   Color,
   DoubleSide,
@@ -58,6 +58,8 @@ function displaced() {
 }
 
 export function Plinth() {
+  // On a phone the words begin just under her feet, so the rock is a low, flat stone.
+  const upright = useThree((s) => s.size.width < 1024 && s.size.width < s.size.height)
   const rock = useRef<Mesh>(null)
   const shade = useRef<MeshBasicMaterial>(null)
 
@@ -92,13 +94,13 @@ export function Plinth() {
   // at exactly -14, and the rock's crown has to land just under that: high
   // enough to be stood on, low enough that the shoes are not swallowed.
   return (
-    <group position={[0, -20, 0]}>
+    <group position={[0, upright ? -14.95 : -20, 0]}>
       {/* Wider than the figure (20.4 units across) and flattened, so it reads
           as an outcrop rather than a boulder balanced on a point. */}
-      <mesh ref={rock} geometry={geometry} material={material} scale={[15, 6.4, 15]} />
+      <mesh ref={rock} geometry={geometry} material={material} scale={upright ? [8.6, 1.05, 7] : [15, 6.4, 15]} />
 
       {/* A soft dark disc that grounds the silhouette from every camera angle. */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.6, 0]}>
+      <mesh visible={!upright} rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.6, 0]}>
         <circleGeometry args={[26, 48]} />
         <meshBasicMaterial
           ref={shade}

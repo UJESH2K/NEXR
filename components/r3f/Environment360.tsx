@@ -12,6 +12,7 @@ import {
   type Mesh,
 } from 'three'
 import { SECTIONS, SECTION_COUNT } from '@/lib/sections'
+import { phoneFrame, phoneTopGuess } from '@/lib/phoneFrame'
 import { clamp01, damp, scroll } from '@/lib/scrollStore'
 
 /**
@@ -54,6 +55,7 @@ const FRAG = /* glsl */ `
   uniform vec2  uPointer;
   uniform float uGrain;
   uniform vec3  uHighlight;
+  uniform vec2  uPhone;
 
   // Value noise. Cheap, and at this scale the lattice never shows.
   float hash(vec3 p) {
@@ -127,8 +129,17 @@ const FRAG = /* glsl */ `
     col += uAccent * pow(d, 5.0) * (0.10 + uEnergy * 0.10);
     col += uAccent * pow(d, 48.0) * 0.16;
 
+    // Phones: the words sit on the room itself, so from where they begin (uPhone,
+    // in device pixels: that line, and the height of the screen) the clouds calm
+    // down into one deep, even orange. Zero on desktop.
+    if (uPhone.y > 0.0) {
+      float low = 1.0 - smoothstep(uPhone.x - uPhone.y * 0.05, uPhone.x + uPhone.y * 0.16, gl_FragCoord.y);
+      vec3 ground = uHorizon * mix(0.72, 0.9, clamp(gl_FragCoord.y / uPhone.x, 0.0, 1.0)) + (clouds - 0.5) * 0.03;
+      col = mix(col, ground, low);
+    }
+
     // Vignette toward the poles keeps the eye on the horizon band.
-    col *= 1.0 - 0.28 * pow(abs(dir.y), 2.2);
+    if (uPhone.y == 0.0) col *= 1.0 - 0.28 * pow(abs(dir.y), 2.2);
 
     // Film grain, tied to pointer energy so a resting frame is genuinely still.
     float g = hash(vec3(gl_FragCoord.xy, floor(uTime * 24.0)));
@@ -180,6 +191,7 @@ export function Environment360({ reduced = false }: { reduced?: boolean }) {
           // Near-white, warmed very slightly so the lit edges belong to the same
           // light as the sky rather than looking like paper laid over it.
           uHighlight: { value: new Color('#fff6ec') },
+          uPhone: { value: new Vector2() },
         },
       }),
     [],
@@ -228,6 +240,11 @@ export function Environment360({ reduced = false }: { reduced?: boolean }) {
     u.uEnergy.value = reduced ? 0 : scroll.pointerEnergy
     ;(u.uPointer.value as Vector2).set(scroll.pointerX, scroll.pointerY)
 
+    const { width, height } = state.size
+    const pixels = state.gl.getPixelRatio()
+    if (width < 1024 && width < height) (u.uPhone.value as Vector2).set((height - (phoneFrame.top || phoneTopGuess(height))) * pixels, height * pixels)
+    else (u.uPhone.value as Vector2).set(0, 0)
+
     // ── the room turns as you travel ───────────────────────────────────────
     const node = mesh.current
     if (node) {
@@ -245,7 +262,15 @@ export function Environment360({ reduced = false }: { reduced?: boolean }) {
     // animated here, so panels always dissolve into the sky at exactly the
     // shade the sphere is painting behind them.
     const fog = scene.fog
-    if (fog instanceof Fog) fog.color.copy(_fogA).lerp(_fogB, t)
+    // On a small phone the camera stands much further back. The room and the fog
+    // step back with it, so she stays clear and the sky never ends.
+    const back = width < 1024 && width < height ? Math.max(0, scroll.camRadius - 80) : 0
+    if (node) node.position.z = back
+    if (fog instanceof Fog) {
+      fog.color.copy(_fogA).lerp(_fogB, t)
+      fog.near = 110 + back
+      fog.far = 330 + back
+    }
   })
 
   return (

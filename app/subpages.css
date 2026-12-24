@@ -787,54 +787,142 @@
   white-space: nowrap;
 }
 
-/* ── phones ───────────────────────────────────────────────────────────── */
+/* ── phones ───────────────────────────────────────────────────────────────
+   A layout of its own, not the desktop page in one long column:
+     - places, products and examples are swiped sideways (Rail.tsx);
+     - short points stand two by two, their titles and texts on shared lines;
+     - text fills its lines, nothing is wider than the screen. */
 @media (max-width: 767px) {
-  :root { --figure-h: 14.5rem; }
-  .sp-hero { gap: 1.5rem; padding-top: 5.75rem; }
-  .sp-hero__title { font-size: 2.05rem; }
-  .sp-hero__art { order: 1; margin-top: 0.25rem; }
-  .sp-hero--world .sp-hero__art { margin-top: 1rem; }
+  :root { --figure-h: 13.5rem; }
+  :is(.sp-hero__sub, .sp-hero__text, .sp-hero__lead, .sp-tile__text, .sp-clays__text, .sp-intro, .sp-stat__text, .sp-stats__note .sp-stat__note) { text-wrap: wrap; }
+  .sp-head { margin-bottom: 1.25rem; }
+  .sp-head .sp-h2 + .sp-intro { margin-top: 0.7rem; }
+  .sp-over { margin-bottom: 0.5rem; }
+
+  /* first screen */
+  .sp-hero { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.25rem; min-height: 100svh; padding-top: 5.5rem; padding-bottom: 2.25rem; }
+  .sp-hero__title { font-size: clamp(1.85rem, 8.4vw, 2.3rem); }
+  .sp-hero__art { order: 1; }
   .sp-hero__side { order: 2; }
-  .sp-hero__side--right { padding-bottom: 3rem; }
-  .sp-hero--room .sp-hero__art { height: 65vw; }
-  .sp-hero--ward .sp-hero__art { height: 46vw; }
-  .sp-hero--campus .sp-hero__art { height: 41vw; width: 100vw; }
-  /* The row of people is wider than the phone: it starts at the left edge and runs out on the right. */
-  .sp-hero--stage .sp-hero__art { height: 88vw; margin-top: 0.75rem; }
-  .sp-hero--stage .sp-hero__side--right { order: 2; padding-bottom: 0; }
-  .sp-hero--stage .sp-hero__side--left { order: 3; padding-bottom: 3rem; }
-  .sp-hero--crowd .sp-hero__art { justify-self: start; justify-content: start; height: 14rem; overflow: hidden; width: calc(100% + var(--sp-gutter)); }
-  .sp-hero--crowd .sp-hero__figure { flex: none; width: 36rem; }
+  .sp-hero__lead, .sp-hero__heading { font-size: 1.3rem; line-height: 1.32; }
+  .sp-hero__heading { margin-bottom: 0.5rem; }
+  .sp-hero__side .scene-btn { margin-top: 0.9rem; }
+  .sp-hero--room .sp-hero__art { height: 62vw; }
+  .sp-hero--ward .sp-hero__art { height: 44vw; }
+  /* Edge to edge, nothing cut off. */
+  :is(.sp-hero--campus, .sp-hero--crowd) .sp-hero__art { width: calc(100% + 2 * var(--sp-gutter) - 1rem); margin-inline: calc(0.5rem - var(--sp-gutter)); }
+  .sp-hero--campus .sp-hero__art { height: 41vw; }
+  .sp-hero--crowd .sp-hero__art { height: 40vw; }
+  .sp-hero--stage .sp-hero__art { height: 68vw; }
+  .sp-hero--stage .sp-hero__side--left { order: 3; }
+  .sp-hero__points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .sp-hero__points li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.4rem; font-size: clamp(0.92rem, 4.1vw, 1.05rem); text-align: center; }
+  :is(.sp-hero__points, .sp-clays:not(.sp-rail), .sp-thoughts) span { white-space: normal; }
+  .sp-hero__point { height: 4.75rem; aspect-ratio: auto; }
   :is(.sp-hero, .sp-col, .sp-steps__foot, .sp-check__outro, .sp-invite, .sp-connect, .sp-band--trail) .scene-btn { width: 100%; justify-content: space-between; }
-  .sp-steps__foot { align-items: stretch; text-align: center; }
-  .sp-step__label { font-size: 1.4rem; }
 
+  /* welcome */
   .sp-welcome__words { justify-items: start; text-align: left; }
-  .sp-welcome__note { align-items: flex-start; }
-  .sp-faces { display: flex; justify-content: space-between; --face: 4.4rem; }
-  .sp-faces--left { margin-bottom: 1.75rem; }
-  .sp-faces--right { margin-top: 1.75rem; }
+  .sp-welcome__note { align-items: flex-start; margin-top: 1.1rem; }
+  .sp-welcome .sp-h2 { margin-bottom: 0.8rem; }
+  .sp-welcome .sp-intro { margin-top: 0.8rem; }
+  .sp-faces { display: flex; justify-content: space-between; --face: clamp(3.75rem, 18vw, 5rem); }
+  .sp-faces--left { margin-bottom: 1.25rem; }
+  .sp-faces--right { margin-top: 1.25rem; }
 
-  .sp-tiles--wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 0.9rem; }
-  .sp-tiles--gallery { gap: 1.9rem; }
-  .world-card { min-height: 25rem; }
+  /* swiped sideways: always from edge to edge of the screen */
+  .sp-rail.sp-rail { gap: 0.875rem; margin-inline: calc(-1 * var(--sp-gutter)); padding: 1px var(--sp-gutter); }
+  .sp-cols, .sp-tiles--worlds, .sp-tiles--models { --slide: 86%; }
+  .sp-steps, .sp-tiles--gallery { --slide: 80%; }
+  .sp-tiles--doors { --slide: 76%; }
+  .sp-stats--boxes { --slide: 80%; }
+  .sp-rail.sp-clays { --slide: 72%; }
+  /* The picture takes what the shorter text leaves, so both buttons share a line. */
+  .sp-col { grid-template-rows: 1fr auto; gap: 1.1rem; }
+  .sp-col .sp-tile__text { margin-top: 0.55rem; }
+  .sp-col .scene-btn { margin-top: 1.1rem; }
+  .sp-col__panel { height: auto; min-height: 13.5rem; border-radius: 24px; }
+  .sp-col__pic { inset: 1rem 0 0 0; }
+  .sp-tiles--gallery .sp-tile__words { margin-top: 0.8rem; }
+  .sp-tile__title { font-size: 1.22rem; }
+  .sp-tiles--doors .sp-tile__pic { height: 14.5rem; }
+  .world-card { min-height: 23.5rem; }
   .world-card .world-card__pic { height: 68% !important; top: auto !important; bottom: 0; mask-image: linear-gradient(transparent, #000 30%); }
-  .world-card__title { font-size: 1.55rem; }
-  .sp-tiles--doors { gap: 2.5rem; }
-  /* Illustration left, words right. */
-  .sp-clays li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.1rem; align-items: center; text-align: left; }
-  .sp-clay { grid-row: span 2; height: 7rem; }
-  .sp-clays__title { margin: 0; align-self: end; }
-  .sp-clays__text { margin: 0.35rem 0 0; align-self: start; }
-  .sp-clays__text--lead { grid-row: span 2; margin: 0; align-self: center; }
-  .sp-trail li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.1rem; align-items: center; }
-  .sp-trail .sp-clay { grid-row: span 3; }
-  .sp-trail__num { width: 2rem; height: 2rem; margin-bottom: 0.5rem; font-size: 1rem; }
-  .sp-trail__stops { margin-bottom: 1.75rem; }
+  .world-card__title { font-size: 1.5rem; }
+  .sp-tile__model { height: 13rem; }
+  .sp-step__pic { width: min(100%, 15rem); }
+  .sp-step__label { margin-top: 0; font-size: 1.35rem; }
+  .sp-steps__foot { align-items: stretch; margin-top: 1.25rem; text-align: center; }
+  /* ten names: two rows that move together */
+  .sp-rail.sp-tiles--wall { --slide: 44%; grid-template-rows: repeat(2, auto); gap: 1.1rem 0.8rem; }
+  .sp-tiles--wall .sp-tile__words { margin-top: 0.55rem; }
+
+  /* two by two */
+  .sp-clays:not(.sp-rail), .sp-thoughts ul, .sp-trail__stops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.15rem; }
+  .sp-clays:not(.sp-rail) .sp-clays__text, .sp-trail .sp-clays__text, .sp-thoughts p, .sp-stats:not(.sp-stats--boxes) .sp-stat__text { font-size: 0.9688rem; }
+  .sp-clays:not(.sp-rail) li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .sp-clays li { text-align: left; }
+  .sp-clay, .sp-trail .sp-clay { width: 100%; height: 6rem; }
+  .sp-clay .sp-cutout { object-position: 0 100%; }
+  .sp-clays__title, .sp-trail .sp-clays__title { margin: 0.7rem 0 0; font-size: 1.16rem; line-height: 1.2; text-wrap: wrap; }
+  .sp-clays__title .sp-step__num { margin-right: 0.3em; }
+  .sp-clays__text, .sp-trail .sp-clays__text { margin: 0.3rem 0 0; max-width: none; line-height: 1.45; }
+  .sp-clays:not(.sp-rail) .sp-clays__text--lead { margin-top: 0.7rem; font-size: 1.16rem; line-height: 1.25; }
+  .sp-rail.sp-clays .sp-clay { height: 8.5rem; }
+  .sp-rail.sp-clays .sp-clays__title { font-size: 1.3rem; }
+  /* the fifth one takes the last row, picture beside its words */
+  .sp-clays[data-count='5']:not(.sp-rail) li:last-child { grid-column: 1 / -1; grid-row: auto; grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.15rem; }
+  .sp-clays[data-count='5']:not(.sp-rail) li:last-child .sp-clay { grid-row: span 2; }
+  .sp-clays[data-count='5']:not(.sp-rail) li:last-child .sp-clays__title { align-self: end; }
+  .sp-outro { margin-top: 1.5rem; font-size: 1.1rem; }
+
+  .sp-thoughts__person { height: 13rem; }
+  .sp-thoughts ul { margin-top: 1.25rem; }
+  .sp-thoughts li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.6rem; }
+  .sp-thoughts .sp-clay { height: 5.25rem; }
+  .sp-thoughts strong { font-size: 1.36rem; text-wrap: wrap; }
+
+  .sp-trail__stops { margin-bottom: 1.5rem; }
+  .sp-trail li { position: relative; display: block; text-align: left; }
+  .sp-trail__num { position: absolute; right: 0; top: 0; width: 1.9rem; height: 1.9rem; font-size: 0.95rem; }
+
+  /* figures */
+  .sp-stats:not(.sp-stats--boxes) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.15rem; }
+  .sp-stats li { padding: 1.1rem 0; }
+  .sp-stats:not(.sp-stats--boxes) .sp-stat__value { font-size: 2.35rem; }
+  .sp-stats:not(.sp-stats--boxes) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sp-stat__text { margin-top: 0.5rem; line-height: 1.42; }
+  .sp-stat__source { margin-top: 0.45rem; font-size: 0.8125rem; }
+  .sp-stats.sp-stats--boxes li { padding: 1.3rem; border-radius: 22px; }
+  .sp-stats--boxes .sp-stat__value { font-size: 3.6rem; }
+  .sp-stats__note { margin-top: 1.4rem; }
+  .sp-stats__note .sp-stat__note { font-size: 1.15rem; }
+
+  /* imagine */
   .sp-lens__sentence { text-align: left; }
-  .sp-lens__choices { display: grid; }
-  .sp-lens__choice { width: 100%; justify-content: space-between; flex-direction: row-reverse; }
-  .sp-imagine__answer { margin-top: 1.5rem; text-align: left; }
+  .sp-lens__choices { display: grid; gap: 0.5rem; margin: 0.6rem 0; }
+  .sp-lens__choice { width: 100%; min-height: 2.9rem; justify-content: space-between; flex-direction: row-reverse; }
+  .sp-lens__headset { margin-top: 1.1rem; }
+  .sp-imagine__answer { margin-top: 1.25rem; text-align: left; font-size: 1.95rem; }
+  .sp-imagine__body { gap: 0.7rem; margin-top: 0.7rem; }
+
+  /* questions, invitation, links, contact */
+  .sp-check__row { padding-block: 0.75rem; }
+  .sp-circle { height: 10.5rem; }
+  .sp-gather { gap: 1.25rem; }
+  .sp-faq summary { padding-block: 0.95rem; font-size: 1.15rem; }
+  .sp-invite { padding-block: 2.75rem; }
+  .sp-invite .sp-wrap { gap: 1.25rem; }
+  .sp-missing, .sp-related { padding-block: 2rem; }
+  .sp-missing .sp-todo { margin-top: 0; }
+  .sp-connect .sp-wrap { gap: 1.5rem; }
+  .sp-connect .sp-h2 { margin-bottom: 0.8rem; }
+  .sp-connect .sp-intro { margin-bottom: 1.1rem; }
+  /* the letter stands beside the two short lines, the address has a row of its own */
+  .sp-connect__words { position: relative; }
+  .sp-connect__ways { gap: 0.8rem; }
+  .sp-connect__ways li { --gold-size: 1.8rem; gap: 0.8rem; font-size: 1.05rem; }
+  .sp-connect__pic { position: absolute; right: 0; bottom: 4.9rem; width: 6.5rem; height: 5.6rem; }
 }
 
 /* Laptop windows with the browser bars showing. */

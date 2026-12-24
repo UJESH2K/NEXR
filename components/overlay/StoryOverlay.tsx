@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Emphasis } from '@/components/ui/Emphasis'
 import { SECTIONS, type Section } from '@/lib/sections'
+import { measurePhone } from '@/lib/phoneFrame'
 import { useScrollSnapshot } from '@/lib/useScrollSnapshot'
 import { AudienceList } from './Audiences'
 import { ConnectDetails } from './ConnectDetails'
@@ -95,36 +96,37 @@ function Beat({ section, visible, index }: { section: Section; visible: boolean;
 }
 
 /**
- * Phones only: how high the dark ground has to rise so the copy never runs
- * over the figure's white suit. Measured, because each beat's copy is a
- * different height; written to `--copy-top`, which .story-scrim reads.
+ * Phones only: how much height the words need. Every section's column is
+ * measured at its natural height; the tallest one sets the line where the
+ * words begin, in all of them, and the figure gets the rest of the screen.
  */
-function useCopyTop(activeCard: number) {
+function usePhoneFrame() {
   const layer = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const node = layer.current
     if (!node) return
     const measure = () => {
-      const col = node.querySelector<HTMLElement>(`[data-beat-index="${activeCard}"] .story-col`)
-      if (col) node.style.setProperty('--copy-top', `${Math.round(col.offsetTop)}px`)
+      const { clientWidth: width, clientHeight: height } = node
+      if (width >= 1024 || width > height) return node.style.removeProperty('--phone-top')
+      node.dataset.measuring = ''
+      const words = Math.max(...[...node.querySelectorAll<HTMLElement>('.story-col--mid:not(.story-col--aside)')].map((col) => col.offsetHeight))
+      delete node.dataset.measuring
+      node.style.setProperty('--phone-top', `${measurePhone(width, height, words + 14)}px`)
     }
     measure()
     document.fonts?.ready.then(measure)
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-  }, [activeCard])
+  }, [])
   return layer
 }
 
 export function StoryOverlay() {
   const { activeCard } = useScrollSnapshot()
-  const layer = useCopyTop(activeCard)
+  const layer = usePhoneFrame()
 
   return (
     <div ref={layer} className="overlay-layer fixed inset-0" style={{ zIndex: 'var(--z-overlay)' }}>
-      {/* One scrim for every beat, not one inside each, so it never blinks as
-          beats swap. Phone layout only. */}
-      <div className="story-scrim" data-visible="true" aria-hidden="true" />
       {SECTIONS.map((section, index) => (
         <Beat key={section.id} section={section} index={index} visible={index === activeCard} />
       ))}

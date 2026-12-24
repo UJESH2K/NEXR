@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react'
@@ -235,7 +235,7 @@ export function Columns({ block }: { block: ColumnsBlock }) {
     <section className={ground(block.ground)}>
       <div className="sp-wrap">
         <Heading over={block.over} text={block.heading} intro={block.intro} />
-        <div className="sp-cols">
+        <Rail as="div" className="sp-cols" count={block.items.length}>
           {block.items.map((item) => (
             <article key={item.heading} className="sp-col">
               <div className="sp-col__panel">
@@ -254,7 +254,7 @@ export function Columns({ block }: { block: ColumnsBlock }) {
               </div>
             </article>
           ))}
-        </div>
+        </Rail>
       </div>
     </section>
   )
@@ -326,8 +326,9 @@ export function Tiles({ block }: { block: TilesBlock }) {
       <div className="sp-wrap">
         <Heading over={block.over} text={block.heading && say(block.heading, block)} intro={block.intro} />
         {block.subheading ? <h3 className="sp-h3">{block.subheading}</h3> : null}
-        {block.layout === 'worlds' || block.layout === 'models' ? (
-          <Rail className={list} count={block.items.length}>
+        {/* On a phone every row of pictures is swiped sideways; the six views stay together in one grid. */}
+        {block.layout !== 'views' ? (
+          <Rail className={list} count={block.layout === 'wall' ? Math.ceil(block.items.length / 2) - 1 : block.items.length}>
             {items}
           </Rail>
         ) : (
@@ -370,19 +371,28 @@ const Clay = ({ src }: { src: string }) => <Cutout src={src} className="sp-clay"
 export function Icons({ block }: { block: IconsBlock }) {
   const heading = <Heading text={say(block.heading, block)} intro={block.intro ? [block.intro] : undefined} />
   const outro = block.outro ? <p className="sp-outro">{block.outro}</p> : null
+  // Phones: four stand two by two, five with their words are swiped.
+  const swipe = block.items.length > 4
+  const items = block.items.map((item) => (
+    <li key={item.text}>
+      {item.image ? <Clay src={item.image} /> : null}
+      {item.title ? <h3 className="sp-clays__title">{whole(item.title)}</h3> : null}
+      <p className={item.title ? 'sp-clays__text' : 'sp-clays__text sp-clays__text--lead'}>{item.text}</p>
+    </li>
+  ))
   return (
     <section className={ground(block.ground)}>
       <div className="sp-wrap">
         {heading}
-        <ul className="sp-clays" data-count={block.items.length}>
-          {block.items.map((item) => (
-            <li key={item.text}>
-              {item.image ? <Clay src={item.image} /> : null}
-              {item.title ? <h3 className="sp-clays__title">{whole(item.title)}</h3> : null}
-              <p className={item.title ? 'sp-clays__text' : 'sp-clays__text sp-clays__text--lead'}>{item.text}</p>
-            </li>
-          ))}
-        </ul>
+        {swipe ? (
+          <Rail className="sp-clays" count={block.items.length}>
+            {items}
+          </Rail>
+        ) : (
+          <ul className="sp-clays" data-count={block.items.length}>
+            {items}
+          </ul>
+        )}
         {outro}
       </div>
     </section>
@@ -562,12 +572,24 @@ const Source = ({ label, href }: { label: string; href?: string }) => (
   </p>
 )
 
+/** Phones: boxes are swiped, plain figures stand in two columns. */
+const StatsList = ({ boxes, count, children }: { boxes: boolean; count: number; children: ReactNode }) =>
+  boxes ? (
+    <Rail className="sp-stats sp-stats--boxes" count={count}>
+      {children}
+    </Rail>
+  ) : (
+    <ul className="sp-stats" data-count={count}>
+      {children}
+    </ul>
+  )
+
 export function Stats({ block }: { block: StatsBlock }) {
   return (
     <section className={`${ground('cocoa')} sp-band--low`}>
       <div className="sp-wrap">
         <Heading text={block.heading} intro={block.intro ? [block.intro] : undefined} />
-        <ul className={block.note ? 'sp-stats sp-stats--boxes' : 'sp-stats'} data-count={block.items.length}>
+        <StatsList boxes={Boolean(block.note)} count={block.items.length}>
           {block.items.map((item) => (
             <li key={item.value + item.text}>
               <p className="sp-stat__value">
@@ -578,7 +600,7 @@ export function Stats({ block }: { block: StatsBlock }) {
               <Source label={item.source} href={item.href} />
             </li>
           ))}
-        </ul>
+        </StatsList>
         {block.note ? (
           <div className="sp-stats__note">
             <p className="sp-stat__note">

@@ -438,10 +438,9 @@
 }
 
 /* ── phones and tablets held upright ─────────────────────────────────────
-   One frame for all seven sections: her on top, words below. The heading
-   starts on the same line (--phone-top) and the button sits on the same line
-   at the bottom, whatever is between them. lib/phoneFrame.ts has the same
-   formula for the camera. */
+   One frame for all seven sections: her on top, whole, words below, the
+   orange room behind both. --phone-top is measured on the phone itself
+   (lib/phoneFrame.ts); this is only the value before that. */
 :root { --phone-top: max(36svh, 100svh - 372px); }
 
 @media (max-width: 1023px) {
@@ -458,12 +457,9 @@
   }
   /* The right column's content is drawn inline here (AsideInline). */
   .story-col--aside { display: none; }
-  .story-scrim {
-    inset: auto 0 0 0;
-    top: calc(var(--phone-top) - 5.25rem);
-    height: auto;
-    background: linear-gradient(to bottom, transparent, rgb(18 10 5 / 0.92) 78px, #120a05 170px);
-  }
+  [data-measuring] .story-col { height: auto; }
+  /* Air above the button is part of what the words need. */
+  [data-measuring] :is(.beat-cta, .aside-actions, .points ~ .scene-btn, .scene-form__submit, .who-panel__go) { margin-top: 0.9rem; }
   .aside-inline { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 0.9rem; }
   .aside-inline > * { flex: 1; display: flex; flex-direction: column; width: 100%; }
 
@@ -510,7 +506,7 @@
   .who-panel .aside-body { display: none; }
   .who-panel__go { margin: auto 0 0; }
 
-  .point { padding-block: 0.32rem; gap: 0.9rem; }
+  .point { padding-block: 0.2rem; gap: 0.9rem; }
   .point__doodle { width: 2.5rem; }
   .point__key { font-size: 1.28rem; }
   .point__rest { font-size: 0.92rem; line-height: 1.35; }
@@ -532,6 +528,17 @@
   .scene-form { max-width: none; margin: 0; }
   .story-col .scene-form { display: flex; flex-direction: column; gap: 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; }
   .aside-inline:has(.scene-form) { margin-top: 0.5rem; }
+  /* Email and phone share a row; the button keeps its own. */
+  .story-col .scene-form { flex-direction: row; flex-wrap: wrap; }
+  .story-col .scene-form > * { flex: 1 1 100%; min-width: 0; }
+  .story-col .scene-form__field:is([data-field='email'], [data-field='phone']) { flex-basis: calc(50% - 0.25rem); }
+  /* The words stand on the orange room itself. */
+  .who__name, .who__item { color: var(--scene-cream); }
+  .who__item[data-on='true'] .who__name { font-weight: 700; }
+  .beat-layer :is(.beat-title, .aside-statement) .brand--nexr { color: #ffbe66; }
+  .beat-layer :is(.brand, .vr) { color: #ffd9a8; }
+  .beat-layer .beat-title .brand--meloworld { color: #ffc56b; }
+  .beat-eyebrow { color: #ffe0c2; }
   .story-col .scene-form__heading { display: none; }
   .story-col .scene-form__choice legend { margin-bottom: 0.2rem; font-size: max(12px, 0.8438rem); }
   .story-col .scene-form__options { display: grid; grid-template-columns: 1fr 1.45fr; gap: 0.4rem; }
@@ -575,7 +582,6 @@
   .story-col { top: 3.875rem; right: auto; width: 44vw; height: calc(100svh - 4.75rem); overflow-y: auto; }
   .beat-cta, .aside-actions, .points ~ .scene-btn, .scene-form__submit { margin-top: 1.1rem; }
   .scroll-doodle { display: none; }
-  .story-scrim { inset: 0 auto 0 0; width: 62vw; background: linear-gradient(to right, #120a05 45%, transparent); }
 }
 
 /* Under a finger the scene is one still frame, sized to the smallest the screen

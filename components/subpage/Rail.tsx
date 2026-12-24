@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 /**
- * A list that phones show one item at a time: swipe sideways, or use the
- * arrows. From 768px up the controls are gone and the list is laid out exactly
+ * A list that phones swipe sideways: one item in front, the edge of the next
+ * one showing, dots underneath (arrows too, where there is a mouse). From 768px up the controls are gone and the list is laid out exactly
  * as its own class says, so desktop pages do not know this exists.
  */
 export function Rail({
@@ -47,7 +47,7 @@ export function Rail({
     const node = list.current
     const slide = slides()[index]
     if (!node || !slide) return
-    node.scrollTo({ left: slide.offsetLeft - (node.clientWidth - slide.offsetWidth) / 2, behavior: 'smooth' })
+    node.scrollTo({ left: slide.offsetLeft - parseFloat(getComputedStyle(node).paddingLeft), behavior: 'smooth' })
   }
 
   return (
@@ -57,6 +57,7 @@ export function Rail({
           list.current = node
         }}
         className={`${className} sp-rail`}
+        data-count={count}
       >
         {children}
       </Tag>

@@ -2,6 +2,19 @@
 
 Newest first. One entry per working session: what changed, where, and who supplied the words.
 
+## 2026-12-24 (nineteenth round): a phone layout of its own
+
+Source: NEXR's two messages of 24 Dec, 20:27 and 20:32. Desktop looks as before, except for the new cut-out of the hand.
+
+- **Home scene on phones:** no black lower half. The orange room runs to the bottom of the screen and she is whole, from raised hand to boots, on a small stone. The space is worked out on the phone itself: the words are measured, she gets the rest (`lib/phoneFrame.ts`, `StoryOverlay.tsx`, `CameraRig.tsx`). Email and phone number share a row in the form.
+- **Sub pages on phones:** products, places, doors, workshops, conditions, the "how VR therapy can help" points and the three study boxes are swiped sideways, with the next one showing at the edge. Four short points stand two by two: "beyond numbers", outcomes, How we work, Why MeloVR, Getting started, What makes NEXR different. Figures stand in two columns.
+- Corrected: Colleges ran out of the screen on the right; About Us cut off its row of people; the letter stood on the address in Let's Connect.
+- **The hand with the phone** (Employers) was cut out again from the original picture: no white rim, no white gap beside the thumb (`cutout/hand.webp`).
+
+## 2026-12-24 (eighteenth round): two views in the headset back to the earlier ones
+
+- "experience a crowded space" shows the train again, "a situation that makes you anxious" the glass walkway. NEXR prefers them although both also appear under Environments. The market and the job interview were removed.
+
 ## 2026-12-24 (seventeenth round): replaced pictures show at once
 
 - NEXR still saw the old pictures after the last round: browser and Next keep a picture by its address, and the address had not changed. `pictureFor()` now adds a stamp of the content (`?v=...`), so a replaced picture always appears.

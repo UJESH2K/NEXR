@@ -43,7 +43,7 @@ export function ChromeScrim() {
         }}
       />
       <div
-        className="absolute inset-x-0 bottom-0 h-[clamp(150px,26vh,300px)]"
+        className="absolute inset-x-0 bottom-0 max-lg:portrait:hidden h-[clamp(150px,26vh,300px)]"
         style={{
           background:
             'linear-gradient(to top, rgb(20 9 5 / 0.76), rgb(20 9 5 / 0.35) 42%, transparent)',

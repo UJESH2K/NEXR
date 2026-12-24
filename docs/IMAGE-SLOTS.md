@@ -33,7 +33,7 @@ To make one: ask Gemini for a studio photo on pure white, everything visible dow
 | File | Where |
 | --- | --- |
 | `pov-speaking`, `-flying`, `-heights`, `-driving`, `-crowded`, `-social` (1345 x 640) | MeloVR, environments |
-| `see-audience`, `see-crowd`, `see-anxious` | MeloVR, inside the headset |
+| `see-audience` | MeloVR, inside the headset, first button. The other two use `pov-crowded` and `pov-heights` on purpose |
 | `door-corporates`, `door-colleges`, `door-clinics` (800 x 915) | MeloVR, "Who Is MeloVR For?" |
 | `cond-anxiety`, `-social`, `-phobia`, `-ptsd`, `-ocd`, `-substance`, `-flying`, `-heights`, `-test`, `-burnout` | Therapists, conditions |
 | `app-exposure`, `-anxiety`, `-relax`, `-skills` | Therapists, applications |

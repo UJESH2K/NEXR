@@ -874,49 +874,6 @@ html[data-route='page'] .curtain:not(.is-driven) { display: none; }
 }
 
 /*
- * The scene's copy block on a phone.
- *
- * The figure owns the middle of a wide frame, but on a phone there is no
- * "beside" — the copy has to sit under it, over the room. CameraRig lifts and
- * shrinks the figure to open that strip up, and this scrim covers the rest:
- * the room's own gradient is bright enough in places that body text on it
- * failed to read at all. It is drawn behind the column and bleeds past its
- * edges so there is no visible box.
- */
-.story-scrim {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  top: 36%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 600ms ease;
-  /* Eased rather than linear, and starting from nothing: a ramp that begins
-     part-way opaque draws a visible line across the figure where it starts.
-     The steps follow a smoothstep curve so there is no edge anywhere. */
-  background: linear-gradient(
-    to bottom,
-    rgb(14 8 5 / 0) 0%,
-    rgb(14 8 5 / 0.08) 8%,
-    rgb(14 8 5 / 0.26) 18%,
-    rgb(14 8 5 / 0.5) 30%,
-    rgb(14 8 5 / 0.72) 44%,
-    rgb(14 8 5 / 0.86) 60%,
-    rgb(14 8 5 / 0.93) 100%
-  );
-}
-
-.story-scrim[data-visible='true'] {
-  opacity: 1;
-}
-
-@media (min-width: 1024px) {
-  .story-scrim {
-    display: none;
-  }
-}
-
-/*
  * Gallery frames on a phone.
  *
  * The rooms mix 16:9, 4:3 and 3:4 so the grid does not read as a contact
@@ -2910,49 +2867,56 @@ html:has(.sp-page) body {
 
 /* ── phones ───────────────────────────────────────────────────────────────
    Everything below is phones only; 768px and up never sees it.
-   Rules: one picture on screen at a time, always whole and inside the page
-   edges; the same space above and below every section; body text 16px;
+   Rules: rows of pictures are swiped sideways with the next one showing at the
+   edge; short points stand two by two; the same space above and below every
+   section; body text 16px;
    nothing sticks to the screen while the rest moves, except the header. */
 @media (max-width: 767px) {
   :root {
-    --sp-band: 3.75rem;
+    --sp-band: 3rem;
   }
 
   .sp-h2 {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.25rem;
   }
 
-  /* One slide fills the space between the page edges. The list itself runs the
-     full width, so a slide leaves the screen instead of being cut mid-air. */
+  /* The list runs the full width of the screen; --slide is one item, the next
+     one looks in from the right, which says "swipe" better than any arrow. */
   .sp-rail {
     position: relative;
     display: grid;
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 100%;
-    align-items: start;
-    gap: calc(2 * var(--sp-gutter));
+    grid-auto-columns: var(--slide, 84%);
+    align-items: stretch;
+    gap: 0.875rem;
     width: auto;
     max-width: none;
     margin-inline: calc(-1 * var(--sp-gutter));
     padding-inline: var(--sp-gutter);
+    scroll-padding-inline: var(--sp-gutter);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
   .sp-rail::-webkit-scrollbar {
     display: none;
   }
   .sp-rail > * {
-    scroll-snap-align: center;
+    scroll-snap-align: start;
     scroll-snap-stop: always;
   }
   .sp-rail__bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-top: 1.5rem;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.1rem;
+  }
+  @media (hover: none) {
+    .sp-rail__go { display: none !important; }
   }
   .sp-rail__go {
     display: grid;
@@ -3012,8 +2976,16 @@ html:has(.sp-page) body {
     padding-top: 2rem;
     gap: 1.9rem;
   }
+  /* The two emergency numbers stand side by side. */
+  .sp-foot__lines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
   .sp-foot__helpline {
-    grid-template-columns: 6.25rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.35rem;
   }
   .sp-foot__company {
     grid-template-columns: minmax(0, 1fr) auto;

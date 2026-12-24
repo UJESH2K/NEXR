@@ -46,8 +46,8 @@ export const MELOVR: SubpageContent = {
       start: 'Imagine being able to',
       scenes: [
         { text: 'practise a presentation in front of an audience,', image: photo('see-audience') },
-        { text: 'experience a crowded space', image: photo('see-crowd') },
-        { text: 'or work through a situation that makes you anxious', image: photo('see-anxious') },
+        { text: 'experience a crowded space', image: photo('pov-crowded') },
+        { text: 'or work through a situation that makes you anxious', image: photo('pov-heights') },
       ],
       end: '— without having to face it in the real world first.',
       answer: 'That’s what MeloVR makes possible.',
