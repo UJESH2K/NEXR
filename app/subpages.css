@@ -168,12 +168,13 @@
   .sp-hero--ward .sp-cutout { object-position: 50% 50%; }
 
   .sp-hero--campus {
-    grid-template: 'top top top' auto 'mid mid mid' auto 'left art right' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template: 'top top top' auto 'mid mid mid' auto 'left art right' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2.3fr) minmax(0, 1fr);
     column-gap: clamp(1.25rem, 2vw, 2.5rem);
   }
   .sp-hero--campus .sp-hero__mid { margin-top: 1rem; }
   .sp-hero--campus .sp-hero__side { align-self: center; padding-bottom: 2rem; }
-  .sp-hero--campus .sp-hero__art { height: clamp(15rem, 45svh, 28rem); }
+  /* The lawn and the pavement reach a little into the gaps beside the words. */
+  .sp-hero--campus .sp-hero__art { height: clamp(15rem, 45svh, 28rem); width: 106%; }
 
   .sp-hero--crowd {
     grid-template: 'top top top' auto 'left mid right' auto 'art art art' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);

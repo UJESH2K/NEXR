@@ -2,6 +2,10 @@
 
 Newest first. One entry per working session: what changed, where, and who supplied the words.
 
+## 2026-12-25: larger college building
+
+- Colleges, first screen on computers: the building is about 14% larger. Phones unchanged (it already fills the width there).
+
 ## 2026-12-24 (nineteenth round): a phone layout of its own
 
 Source: NEXR's two messages of 24 Dec, 20:27 and 20:32. Desktop looks as before, except for the new cut-out of the hand.
