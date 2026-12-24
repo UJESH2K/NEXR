@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { SubpageShell } from '@/components/subpage/SubpageShell'
-import { SUBPAGES } from '@/lib/content/subpages'
+import { SUBPAGES } from '@/lib/content/pages'
 import { subpageMeta } from '@/lib/subpageMeta'
 
 const page = SUBPAGES.melovr

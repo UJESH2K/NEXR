@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Emphasis } from '@/components/ui/Emphasis'
 import { SECTIONS, type Section } from '@/lib/sections'
 import { useScrollSnapshot } from '@/lib/useScrollSnapshot'
+import { AudienceList } from './Audiences'
 import { ConnectDetails } from './ConnectDetails'
 import { Arrow, AsideInline, BeatAside, CtaLink } from './BeatAside'
 
@@ -43,6 +44,8 @@ function Beat({ section, visible, index }: { section: Section; visible: boolean;
   const named = Boolean(section.bigWord && section.kicker)
   const long = section.headline.length > 34
   const connect = section.id === 'connect'
+  // The audience being shown (beat 04 only).
+  const [at, setAt] = useState(0)
 
   return (
     <div
@@ -65,6 +68,7 @@ function Beat({ section, visible, index }: { section: Section; visible: boolean;
         )}
 
         {connect ? <ConnectDetails /> : null}
+        {section.aside?.kind === 'audiences' ? <AudienceList items={section.aside.items} at={at} pick={setAt} /> : null}
 
         {section.body.map((paragraph, i) => (
           <p key={paragraph.slice(0, 24)} className={i === 0 && section.body.length > 1 ? 'beat-lead' : 'beat-body'}>
@@ -74,18 +78,18 @@ function Beat({ section, visible, index }: { section: Section; visible: boolean;
 
         {/* Below 1024px there is no right column, so its content is drawn
             here instead — never both at once. */}
-        {section.aside ? <AsideInline section={section} /> : null}
+        {section.aside ? <AsideInline section={section} at={at} /> : null}
 
         {section.cta ? (
-          <CtaLink cta={section.cta} className="scene-btn mt-8">
+          <CtaLink cta={section.cta} className="scene-btn beat-cta mt-8">
             {section.cta.label}
-            <Arrow />
+            <Arrow out={section.cta.newTab} />
           </CtaLink>
         ) : null}
 
       </div>
 
-      <BeatAside section={section} side="right" />
+      <BeatAside section={section} at={at} />
     </div>
   )
 }

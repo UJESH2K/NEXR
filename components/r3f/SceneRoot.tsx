@@ -6,6 +6,7 @@ import { Canvas } from '@react-three/fiber'
 import { AdaptiveDpr, AdaptiveEvents, Preload } from '@react-three/drei'
 import { ACESFilmicToneMapping } from 'three'
 import { SHOW_GHOST_WORDMARK, SHOW_PANELS, SHOW_PLINTH } from '@/lib/sceneConfig'
+import { useTouchScene } from '@/lib/touchScene'
 import { useReducedMotion } from '@/lib/useReducedMotion'
 import { CameraRig } from './CameraRig'
 import { CharacterModel } from './CharacterModel'
@@ -27,6 +28,7 @@ const IDLE_AFTER_LEAVE = 900
 export default function SceneRoot() {
   const reduced = useReducedMotion()
   const pathname = usePathname()
+  const touch = useTouchScene()
   const [rendering, setRendering] = useState(true)
 
   const onHome = pathname === '/'
@@ -42,7 +44,7 @@ export default function SceneRoot() {
 
   return (
     <div
-      className="fixed inset-0"
+      className="scene-root fixed inset-0"
       style={{
         zIndex: 'var(--z-canvas)',
         /*
@@ -70,7 +72,9 @@ export default function SceneRoot() {
         // the single most expensive setting here — it is set high deliberately,
         // because the brief is fidelity first. AdaptiveDpr below still drops it
         // while the camera is moving and restores it when the frame settles.
-        dpr={[1, 2]}
+        // Phones: 1.5 is where the eye stops seeing a difference and the swipe
+        // animation keeps its full frame rate.
+        dpr={touch ? [1, 1.5] : [1, 2]}
         gl={{
           antialias: true,
           // The sky sphere covers every pixel, so there is nothing to blend

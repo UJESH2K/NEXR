@@ -6,7 +6,6 @@ import gsap from 'gsap'
 import { SECTIONS, SECTION_COUNT } from '@/lib/sections'
 import { scroll, scrollCommands } from '@/lib/scrollStore'
 import { useScrollSnapshot } from '@/lib/useScrollSnapshot'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 
 /**
  * The beat navigator: one capsule at the top of the scene, naming where you
@@ -137,10 +136,6 @@ export function BeatPill() {
     scrollCommands.goToSection(index)
   }
 
-  const hoverable = {
-    onMouseEnter: () => setCursor({ active: true }),
-    onMouseLeave: () => resetCursor(),
-  }
 
   const active = SECTIONS[Math.min(activeCard, SECTION_COUNT - 1)] ?? SECTIONS[0]
 
@@ -176,7 +171,6 @@ export function BeatPill() {
                 <button
                   type="button"
                   onClick={() => go(i)}
-                  {...hoverable}
                   aria-current={i === activeCard ? 'true' : undefined}
                 >
                   {/* The name, with a copy of itself stacked below by a text

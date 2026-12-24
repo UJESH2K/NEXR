@@ -63,7 +63,7 @@ export function StaticHome() {
               <div className="mt-9">
                 <CtaLink cta={section.cta} className="scene-btn">
                   {section.cta.label}
-                  <Arrow />
+                  <Arrow out={section.cta.newTab} />
                 </CtaLink>
               </div>
             ) : null}

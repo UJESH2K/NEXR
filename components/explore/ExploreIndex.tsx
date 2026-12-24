@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { EXPLORE_INDEX, EXPLORE_INTRO, EXPLORE_TOPICS } from '@/lib/explore'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { requestReturn } from '@/lib/returnStore'
 import { RoomSky } from '@/components/site/RoomSky'
 import { ClosingCta } from '@/components/site/ClosingCta'
@@ -27,10 +26,6 @@ import {
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-const hoverable = {
-  onMouseEnter: () => setCursor({ active: true }),
-  onMouseLeave: () => resetCursor(),
-}
 
 function Row({ index }: { index: number }) {
   const item = EXPLORE_INDEX[index]
@@ -50,9 +45,7 @@ function Row({ index }: { index: number }) {
         {...trigger}
         onMouseEnter={() => {
           trigger.onMouseEnter()
-          setCursor({ active: true })
         }}
-        onMouseLeave={resetCursor}
         className="group flex items-center gap-5 py-6 md:py-7"
       >
         <span className="min-w-0 flex-1">
@@ -125,7 +118,6 @@ export function ExploreIndex() {
         <Link
           href="/"
           onClick={requestReturn}
-          {...hoverable}
           className="group inline-flex items-center gap-2 text-[13px] text-bone/60 transition-colors hover:text-ember"
         >
           <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />

@@ -6,16 +6,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Mail, X } from 'lucide-react'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { CLOSING } from '@/lib/explore'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { closeContactModal, useContactModalOpen } from '@/lib/contactModalStore'
 import { Portal } from './Portal'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-const hoverable = {
-  onMouseEnter: () => setCursor({ active: true }),
-  onMouseLeave: resetCursor,
-}
 
 /**
  * The quick way to reach someone, without leaving the page.
@@ -88,7 +83,6 @@ export function ContactModal() {
               <button
                 type="button"
                 onClick={closeContactModal}
-                {...hoverable}
                 aria-label="Close"
                 className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/12 text-bone/50 transition-colors hover:border-ember/50 hover:text-ember"
               >
@@ -107,7 +101,6 @@ export function ContactModal() {
 
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Book a demo')}`}
-                {...hoverable}
                 className="btn-primary group relative mt-7 w-full justify-center"
               >
                 <Mail size={14} />
@@ -123,7 +116,6 @@ export function ContactModal() {
               <Link
                 href="/contact"
                 onClick={closeContactModal}
-                {...hoverable}
                 className="group relative mt-6 flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-bone/55 transition-colors hover:text-ember"
               >
                 Open the demo form

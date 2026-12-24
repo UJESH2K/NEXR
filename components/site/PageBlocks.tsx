@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Check, Mail } from 'lucide-react'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
 /**
@@ -16,10 +15,6 @@ import { CONTACT_EMAIL } from '@/lib/contact'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-const hoverable = {
-  onMouseEnter: () => setCursor({ active: true }),
-  onMouseLeave: () => resetCursor(),
-}
 
 /* ── tabs with a picture that changes ───────────────────────────────────── */
 
@@ -66,7 +61,6 @@ export function PillarTabs({ tabs, label = 'Options' }: { tabs: PillarTab[]; lab
                     document.getElementById(`${base}-tab-${n}`)?.focus()
                   }
                 }}
-                {...hoverable}
                 className={`group flex items-center gap-4 rounded-2xl border px-5 py-4 text-left transition-all duration-500 ${
                   selected
                     ? 'border-ember/60 bg-ember/[0.08]'
@@ -120,7 +114,7 @@ export function PillarTabs({ tabs, label = 'Options' }: { tabs: PillarTab[]; lab
           >
             <h3 className="font-display text-[clamp(1.5rem,2.6vw,2rem)] text-bone">{tab.label}</h3>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.8] text-sand/80">{tab.body}</p>
-            <Link href={tab.link.href} {...hoverable} className="btn-ghost group mt-6">
+            <Link href={tab.link.href} className="btn-ghost group mt-6">
               {tab.link.label}
               <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
@@ -218,7 +212,6 @@ export function FeatureLink({
     <Link
       href={href}
       data-beat-item
-      {...hoverable}
       className="group relative grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink/50 transition-colors hover:border-white/25 md:grid-cols-[0.8fr_1.2fr]"
     >
       <div className="relative isolate aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#a25f20] to-[#321c08] md:aspect-auto">
@@ -310,11 +303,11 @@ export function DemoForm() {
       </label>
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
-        <button type="submit" {...hoverable} className="btn-primary group">
+        <button type="submit" className="btn-primary group">
           <Mail size={14} />
           Book A Demo
         </button>
-        <a href={`mailto:${CONTACT_EMAIL}`} {...hoverable} className="text-[14px] text-bone/60 transition-colors hover:text-ember">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-[14px] text-bone/60 transition-colors hover:text-ember">
           {CONTACT_EMAIL}
         </a>
       </div>

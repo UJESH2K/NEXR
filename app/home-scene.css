@@ -20,18 +20,18 @@
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  min-height: 54px;
+  min-height: 3.375rem;
   padding: 0 1.6rem;
   border: 0;
   border-radius: 14px;
   background: #ff7901;
   color: #1a0d05;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.005em;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-hand);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 .scene-btn:hover { background: var(--scene-cream); }
@@ -39,9 +39,8 @@
 .scene-btn--dark:hover { color: #1a0d05; }
 .scene-btn__arrow { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 .scene-btn:hover .scene-btn__arrow { transform: translateX(5px); }
-.scene-btn:focus-visible,
-.door:focus-visible .door__btn { outline: 2px solid var(--scene-cream); outline-offset: 4px; }
-.door:focus-visible { outline: none; }
+.scene-btn:hover .scene-btn__arrow--down { transform: translateY(4px); }
+.scene-btn:focus-visible { outline: 2px solid var(--scene-cream); outline-offset: 4px; }
 
 /* Header, dialogs and the guide: the same button, in black. */
 .btn-primary {
@@ -49,7 +48,7 @@
   background: var(--scene-black);
   color: var(--scene-cream);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: max(12px, 0.9375rem);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -70,6 +69,11 @@
   .story-col {
     width: min(33rem, calc(50vw - var(--char-half) - var(--gutter) - 2.5rem));
   }
+  /* Every section sits a little above the middle of the screen, not on it: the
+     big word and the rock are at the foot. */
+  .story-col--mid { bottom: 11vh; }
+  /* Headings never run up to her hand. */
+  .beat-title { max-width: 12.5em; }
   /* One right column for every section: same start line, same end on the page
      edge, always clear of the figure. */
   .story-col--aside { width: min(36.5rem, 34vw, calc(50vw - var(--char-half) - var(--gutter) - 2.5rem)); }
@@ -81,31 +85,31 @@
 
 .beat-eyebrow {
   margin-bottom: 1rem;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--scene-apricot);
 }
 .beat-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2rem, 3.9vw, 4rem);
-  line-height: 1.06;
+  font-size: clamp(1.75rem, 2.6vw, 2.95rem);
+  line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--scene-cream);
   text-wrap: balance;
 }
-.beat-title--long { font-size: clamp(1.7rem, 2.85vw, 3.1rem); line-height: 1.12; }
-.beat-title--tagline { font-weight: 500; font-size: clamp(1.55rem, 2.6vw, 2.75rem); line-height: 1.16; }
+.beat-title--long { font-size: clamp(1.7rem, 2.5vw, 2.8rem); line-height: 1.16; }
+.beat-title--tagline { font-weight: 500; font-size: clamp(1.55rem, 2.3vw, 2.55rem); line-height: 1.2; }
 .beat-lead {
   margin-top: 1.4rem;
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-size: clamp(1.0625rem, 1.32vw, 1.4rem);
   line-height: 1.5;
   color: var(--scene-cream);
 }
 .beat-body {
   margin-top: 1.1rem;
   max-width: 34rem;
-  font-size: clamp(0.94rem, 1.02vw, 1.0625rem);
+  font-size: clamp(1rem, 1.1vw, 1.2rem);
   line-height: 1.65;
   color: rgb(246 237 223 / 0.86);
 }
@@ -132,8 +136,10 @@
 :is(.beat-layer, .static-home) .brand { color: #ffd08a; }
 :is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .brand--nexr { color: #ffa033; }
 :is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .brand--meloworld { color: #ffb54a; }
-:is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .brand--melovr { color: #ffca66; }
+:is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .brand--melovr { color: #ffc794; }
 :is(.beat-layer, .static-home) .key { color: #fff6e8; }
+:is(.beat-layer, .static-home) .vr { font-weight: 700; color: #ffc794; }
+:is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .vr { font-weight: inherit; }
 :is(.beat-layer, .static-home) :is(.beat-title, .aside-statement) .key { font-weight: inherit; color: #ffcf9c; }
 .big-word .brand { font-weight: inherit; }
 .big-word .brand--nexr { color: #ff7901; }
@@ -145,64 +151,69 @@
 .aside-statement {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.3rem, 2.1vw, 2.2rem);
-  line-height: 1.24;
+  font-size: clamp(1.25rem, 1.7vw, 1.9rem);
+  line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--scene-cream);
   text-wrap: balance;
 }
 .aside-lead {
-  font-size: clamp(1.02rem, 1.35vw, 1.375rem);
+  font-size: clamp(1.0625rem, 1.22vw, 1.35rem);
   line-height: 1.52;
   color: var(--scene-cream);
   text-wrap: pretty;
 }
 .aside-body {
   margin-top: 1.25rem;
-  font-size: clamp(0.94rem, 1.02vw, 1.0625rem);
+  font-size: clamp(1rem, 1.1vw, 1.2rem);
   line-height: 1.65;
   color: rgb(246 237 223 / 0.86);
   text-wrap: pretty;
 }
 
-/* Three audiences: the standard button, black at rest and orange while open. */
-.doors { display: grid; gap: clamp(0.8rem, 2vh, 1.25rem); }
-.door { display: block; width: fit-content; max-width: 100%; color: var(--scene-cream); }
-.door__btn {
-  min-height: clamp(52px, 3.4vw, 64px);
-  padding-inline: clamp(1.5rem, 1.7vw, 2rem);
-  font-size: clamp(17px, 1.2vw, 22px);
-  background: var(--scene-black);
-  color: var(--scene-cream);
-}
-.doors [data-open='true'] > .door .door__btn { background: #ff7901; color: #1a0d05; }
-.doors [data-open='true'] > .door .scene-btn__arrow { transform: translateX(5px); }
-.door__more {
+/* Buttons under the right column's text. */
+.aside-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+
+/* Who can benefit: the three audiences on the left, each with its gold icon.
+   The chosen one is lit; its words and its button are on the right. */
+.who { display: grid; max-width: 24rem; width: 90%; margin-top: clamp(1.4rem, 3.6vh, 2.4rem); }
+.who li + li { border-top: 1px solid rgb(255 201 155 / 0.22); }
+.who__item {
+  --gold-size: clamp(2.6rem, 2.8vw, 3.1rem);
+  pointer-events: auto;
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 1.3vw, 1.5rem);
+  padding-block: clamp(0.7rem, 1.6vh, 1rem);
+  color: rgb(246 237 223 / 0.78);
+  transition: color 0.3s ease;
+}
+.who__name { font-size: clamp(1.1rem, 1.25vw, 1.4rem); font-weight: 600; line-height: 1.25; }
+.who__item .scene-btn__arrow { width: 1.1875rem; height: 1.1875rem; color: #f7a463; }
+.who__item .gold { transition: background-color 0.35s ease; }
+.who__item .gold svg { transition: filter 0.35s ease; }
+.who__item:is([data-on='true'], :hover) { color: #fff6e8; }
+.who__item:is([data-on='true'], :hover) .scene-btn__arrow { transform: translateX(6px); }
+.who__item[data-on='true'] .gold { background: var(--gold-2); }
+.who__item[data-on='true'] .gold svg { filter: brightness(0) saturate(100%); opacity: 0.9; }
+.who__item:focus-visible { outline: 2px solid var(--scene-cream); outline-offset: 4px; border-radius: 8px; }
+
+.who-panel { display: grid; }
+.who-panel__one {
+  grid-area: 1 / 1;
   opacity: 0;
-  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  visibility: hidden;
+  transform: translateX(18px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
-.door__more > span { overflow: hidden; min-height: 0; }
-.door__question {
-  display: block;
-  padding-top: 1rem;
-  font-size: clamp(1.05rem, 1.45vw, 1.6rem);
-  font-weight: 500;
-  line-height: 1.4;
-  text-wrap: pretty;
+.who-panel__one[data-on='true'] {
+  opacity: 1;
+  visibility: inherit;
+  transform: none;
+  transition: opacity 0.5s ease 0.15s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, visibility 0s linear 0.1s;
 }
-.door__body {
-  display: block;
-  margin-top: 0.6rem;
-  padding-bottom: 0.6rem;
-  font-size: clamp(1rem, 1.15vw, 1.25rem);
-  font-weight: 400;
-  line-height: 1.55;
-  color: rgb(246 237 223 / 0.92);
-  text-wrap: pretty;
-}
-[data-open='true'] > .door .door__more { grid-template-rows: 1fr; opacity: 1; }
+.who-panel__go { margin-top: clamp(1.5rem, 3.6vh, 2.25rem); }
 
 /* Four points: the key words large, the rest quiet, a drawing beside each.
    They arrive one by one; --i is the point's place in the list. */
@@ -219,7 +230,7 @@
   transition: opacity 0.35s ease;
 }
 .point__doodle {
-  width: clamp(3rem, 4vw, 4.5rem);
+  width: clamp(2.6rem, 2.9vw, 3.25rem);
   height: auto;
   overflow: visible;
   fill: none;
@@ -235,12 +246,12 @@
 .point__key {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.5rem, 2.25vw, 2.6rem);
-  line-height: 1.12;
+  font-size: clamp(1.4rem, 1.85vw, 2.1rem);
+  line-height: 1.16;
   letter-spacing: -0.015em;
 }
 .point__rest {
-  font-size: clamp(0.98rem, 1.1vw, 1.2rem);
+  font-size: clamp(1rem, 1.08vw, 1.2rem);
   line-height: 1.45;
   font-weight: 500;
 }
@@ -264,53 +275,135 @@
 .static-home { background: #2a1509; }
 .static-home .scene-form { margin-left: 0; }
 
-/* Voices */
-.voices { margin-top: 1.6rem; display: grid; gap: 1.5rem; }
-.voices__quote { font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.55; color: var(--scene-cream); }
-.voices__name { margin-top: 0.5rem; font-size: 14px; color: var(--scene-apricot); }
-
-.template-note { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: rgb(246 237 223 / 0.72); }
-
-/* Form: lines on the scene, not a card. */
-.scene-form { max-width: 26rem; margin-left: auto; }
-.scene-form__heading {
-  margin-bottom: clamp(0.9rem, 2.4vh, 1.6rem);
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.35rem, 2.1vw, 2.2rem);
-  line-height: 1.2;
-  color: var(--scene-cream);
+/* What people say: review cards in a list that moves up slowly and stops
+   under the pointer. */
+.voices {
+  --row: clamp(8.4rem, 17.5vh, 9.75rem);
+  height: calc(var(--row) * 2.72);
+  margin-top: clamp(1rem, 2.4vh, 1.5rem);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(transparent, #000 5%, #000 92%, transparent);
+  mask: linear-gradient(transparent, #000 5%, #000 92%, transparent);
 }
-.scene-form__submit { display: flex; margin: clamp(1.4rem, 3.6vh, 2.1rem) auto 0; }
-.scene-form__field { display: block; margin-top: clamp(0.7rem, 2vh, 1.15rem); }
-.scene-form__field > span { display: block; font-size: 14px; font-weight: 500; color: rgb(246 237 223 / 0.88); }
-.scene-form__field input {
-  width: 100%;
-  min-height: 44px;
-  border: 0;
-  border-bottom: 1.5px solid rgb(246 237 223 / 0.55);
-  border-radius: 0;
-  background: transparent;
-  font-size: 18px;
-  color: var(--scene-cream);
-  outline: none;
+.voices__track { animation: voices 34s linear infinite; }
+.voices:is(:hover, :focus-visible) .voices__track,
+.beat-layer[data-visible='false'] .voices__track { animation-play-state: paused; }
+@keyframes voices { to { transform: translateY(-50%); } }
+@keyframes voices-step { to { transform: translateY(-37.5%); } }
+.voice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.55rem 0.9rem;
+  height: calc(var(--row) - 0.85rem);
+  margin-bottom: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgb(255 201 155 / 0.28);
+  border-radius: 18px;
+  background: #1c1007;
   transition: border-color 0.25s ease;
 }
-.scene-form__field input:focus { border-color: #ff9a42; box-shadow: 0 1.5px 0 #ff9a42; }
-.scene-form__field input:-webkit-autofill {
-  -webkit-text-fill-color: var(--scene-cream);
-  transition: background-color 99999s;
+.voice:hover { border-color: #ff9a42; }
+.voice__photo { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; background: var(--scene-apricot); }
+.voice__who { align-self: center; }
+.voice__name { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; color: var(--scene-cream); }
+.voice__from { font-size: max(12px, 0.875rem); line-height: 1.35; color: #f7a463; }
+.voice__stars { display: flex; gap: 2px; align-self: center; }
+.voice__stars svg { width: 1.0625rem; height: 1.0625rem; fill: none; stroke: #f7a463; stroke-width: 1.6; }
+.voice__stars svg[data-on] { fill: #f7a463; }
+.voice__quote {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgb(246 237 223 / 0.92);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.template-note { font-family: var(--font-mono); font-size: max(12px, 0.8125rem); line-height: 1.5; color: rgb(246 237 223 / 0.72); }
+
+/* Form: one framed panel with boxed fields and buttons to choose from. The
+   colours are variables, so the cream pages only change those (subpages.css). */
+.scene-form {
+  --form-ground: #1c1007;
+  --form-line: rgb(255 201 155 / 0.34);
+  --form-box: #29180c;
+  --form-text: var(--scene-cream);
+  --form-label: rgb(246 237 223 / 0.88);
+  display: grid;
+  gap: clamp(0.8rem, 1.9vh, 1.1rem);
+  max-width: 30rem;
+  margin-left: auto;
+  padding: clamp(1.25rem, 3vh, 1.75rem) clamp(1.25rem, 1.6vw, 1.75rem);
+  border: 1px solid var(--form-line);
+  border-radius: 24px;
+  background: var(--form-ground);
+  color: var(--form-text);
+}
+.scene-form__heading { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 1.6vw, 1.8rem); line-height: 1.2; }
+.scene-form__field { position: relative; display: block; }
+.scene-form__field > span,
+.scene-form__choice legend { display: block; margin-bottom: 0.4rem; padding: 0; font-size: max(12px, 0.875rem); font-weight: 500; line-height: 1.35; color: var(--form-label); }
+.scene-form__field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--form-line);
+  border-radius: 12px;
+  background: var(--form-box);
+  font-size: 1rem;
+  color: var(--form-text);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.scene-form__field input:hover { border-color: #f7a463; }
+.scene-form__field input:focus { border-color: #ff7901; box-shadow: 0 0 0 1px #ff7901; }
+.scene-form__field input:-webkit-autofill { -webkit-text-fill-color: var(--form-text); transition: background-color 99999s; }
+
+.scene-form__choice { margin: 0; padding: 0; border: 0; min-width: 0; }
+.scene-form__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.scene-form__option { position: relative; cursor: var(--cursor-hand); }
+.scene-form__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.scene-form__option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--form-line);
+  border-radius: 12px;
+  background: var(--form-box);
+  font-size: max(12px, 0.9063rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--form-text);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+/* The tick opens inside the chosen button. */
+.scene-form__option svg { flex: none; width: 0; opacity: 0; transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), margin 0.25s ease, opacity 0.2s ease; }
+.scene-form__option:hover span { border-color: #ff7901; }
+.scene-form__option input:checked + span { border-color: #ff7901; background: #ff7901; color: #1a0d05; }
+.scene-form__option input:checked + span svg { width: 0.9375rem; margin-right: 0.45rem; opacity: 1; }
+.scene-form__option input:focus-visible + span { outline: 2px solid var(--form-text); outline-offset: 3px; }
+.scene-form__submit { width: 100%; justify-content: space-between; margin-top: 0.25rem; }
+.scene-form__sent { font-size: 1rem; }
+@media (min-width: 1024px) {
+  /* Email and phone share a line, so the panel stays low. */
+  .scene-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scene-form > :not([data-field='email'], [data-field='phone']) { grid-column: 1 / -1; }
 }
 
 /* ── Let's Connect: email, phone, office under the title ─────────────── */
 .ways { display: none; }
 @media (min-width: 1024px) {
   .ways { display: grid; margin-top: clamp(1.4rem, 3.6vh, 2.4rem); }
-  .ways .point__doodle { width: clamp(2.4rem, 3.1vw, 3.5rem); }
+  .ways .point__doodle { width: clamp(2.2rem, 2.4vw, 2.75rem); }
   .ways__link,
-  .ways__place { font-size: clamp(1.05rem, 1.35vw, 1.5rem); font-weight: 600; line-height: 1.4; }
-  .ways__place { display: block; max-width: 24em; font-size: clamp(0.98rem, 1.1vw, 1.2rem); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+  .ways__place { font-size: clamp(1.05rem, 1.2vw, 1.35rem); font-weight: 600; line-height: 1.4; }
+  .ways__place { display: block; max-width: 24em; font-size: clamp(1rem, 1.08vw, 1.2rem); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
   .ways__link {
     pointer-events: auto;
     text-decoration: underline transparent 2px;
@@ -322,7 +415,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .door__more, .scene-btn__arrow { transition: none; }
+  .scene-btn__arrow, .who-panel__one { transition: none; }
+  .voices { height: auto; mask: none; -webkit-mask: none; }
+  .voices__track { animation: none; }
+  .voices__list + .voices__list { display: none; }
   .point, .point .point__text, .point .point__doodle path { transition: none !important; }
 }
 
@@ -338,31 +434,158 @@
     translate: none;
   }
   .scroll-doodle__text { font-size: clamp(1.5rem, 1.9vw, 2.1rem); transform: rotate(-3deg); }
-  .scroll-doodle__arrow { width: 30px; margin: 0; }
+  .scroll-doodle__arrow { width: 1.875rem; margin: 0; }
 }
 
-/* Phones: the dark ground rises to just above the copy (--copy-top is
-   measured in StoryOverlay), so text never crosses the figure's white suit. */
+/* ── phones and tablets held upright ─────────────────────────────────────
+   One frame for all seven sections: her on top, words below. The heading
+   starts on the same line (--phone-top) and the button sits on the same line
+   at the bottom, whatever is between them. lib/phoneFrame.ts has the same
+   formula for the camera. */
+:root { --phone-top: max(36svh, 100svh - 372px); }
+
 @media (max-width: 1023px) {
+  .story-col {
+    top: var(--phone-top);
+    bottom: auto;
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--phone-top) - 0.875rem - env(safe-area-inset-bottom));
+    max-height: none;
+    /* Never traps a finger: the swipe to the footer starts on these words. */
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
+  /* The right column's content is drawn inline here (AsideInline). */
+  .story-col--aside { display: none; }
   .story-scrim {
     inset: auto 0 0 0;
-    top: calc(var(--copy-top, 50vh) - 90px);
+    top: calc(var(--phone-top) - 5.25rem);
     height: auto;
-    background: linear-gradient(to bottom, transparent, rgb(18 10 5 / 0.9) 84px, #120a05 220px);
-    transition: top 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(to bottom, transparent, rgb(18 10 5 / 0.92) 78px, #120a05 170px);
   }
+  .aside-inline { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 0.9rem; }
+  .aside-inline > * { flex: 1; display: flex; flex-direction: column; width: 100%; }
+
+  /* Type: nothing under 14px. */
+  .beat-eyebrow { margin-bottom: 0.3rem; font-size: max(12px, 0.9375rem); }
+  .beat-title,
+  .beat-title--long { font-size: clamp(1.5rem, 6.9vw, 2.4rem); line-height: 1.12; }
+  .beat-title--tagline { margin-top: 0.4rem; font-family: var(--font-sans); font-size: 1.12rem; line-height: 1.35; text-wrap: pretty; }
+  .beat-lead,
+  .beat-body,
+  .aside-lead { margin-top: 0.75rem; font-size: 1rem; line-height: 1.5; color: var(--scene-cream); }
+  .aside-lead { margin-top: 0; }
+  .aside-statement { font-size: 1.14rem; line-height: 1.32; }
+  /* Said in full on the MeloWorld, MeloVR and About pages, one tap away. */
+  .beat-lead ~ .beat-body,
+  .aside-lead ~ .aside-body { display: none; }
+
+  /* The closed list hangs, unseen, over the words: it must not take their taps. */
+  .beatnav { pointer-events: none; }
+  .beatpill,
+  .beatnav[data-listed='true'] .beatnav__list { pointer-events: auto; }
+
+  /* Buttons: full width, on the bottom line. */
+  .story-col .scene-btn { width: 100%; min-height: 3.25rem; padding-inline: 1.25rem; justify-content: space-between; }
+  .beat-cta,
+  .aside-actions,
+  .points ~ .scene-btn,
+  .scene-form__submit { margin: auto 0 0; flex: none; }
+  .aside-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .aside-actions .scene-btn { padding-inline: 1rem; gap: 0.5rem; }
+  .scene-btn__arrow { flex: none; }
   .scene-btn--dark { background: var(--scene-cream); color: #1a0d05; }
-  .scroll-doodle { top: 21%; }
-  .doors { gap: 1.2rem; }
-  .door__btn { min-height: 46px; padding-inline: 1.25rem; }
-  .door__question { padding-top: 0.5rem; font-size: 1.02rem; font-weight: 400; }
-  .scene-form { max-width: none; }
-  .scene-form__heading { margin-bottom: 0.4rem; text-align: left; }
-  .scene-form__submit { margin: 1.1rem 0 0; }
-  .scene-form__field { margin-top: 0.55rem; }
-  .scene-form__field input { min-height: 38px; }
-  .beat-title--long { font-size: 1.6rem; }
-  .beat-body { line-height: 1.55; }
+  .scroll-doodle { top: calc(var(--phone-top) - 8.4rem); }
+
+  /* Who can benefit: tap one to read it, the button opens its page. */
+  .who { width: 100%; max-width: none; margin-top: 0.4rem; }
+  .who__item { --gold-size: 2.2rem; gap: 0.8rem; padding-block: 0.24rem; }
+  .aside-inline:has(.who-panel) { margin-top: 0.55rem; }
+  .who__name { font-size: 1.05rem; }
+  .who__item .scene-btn__arrow { display: none; }
+  .aside-inline > .who-panel { display: grid; grid-template-rows: minmax(0, 1fr); }
+  .who-panel__one { display: flex; flex-direction: column; }
+  .who-panel .aside-statement { font-family: var(--font-sans); font-size: 1rem; font-weight: 400; line-height: 1.42; letter-spacing: 0; text-wrap: pretty; }
+  .who-panel .aside-body { display: none; }
+  .who-panel__go { margin: auto 0 0; }
+
+  .point { padding-block: 0.32rem; gap: 0.9rem; }
+  .point__doodle { width: 2.5rem; }
+  .point__key { font-size: 1.28rem; }
+  .point__rest { font-size: 0.92rem; line-height: 1.35; }
+
+  /* One whole review above the button, two lines: it steps instead of sliding. */
+  .voices { --row: 3.5rem; flex: none !important; height: var(--row); margin-top: 0.4rem; mask: none; -webkit-mask: none; }
+  .voices__track { animation: voices-step 16s steps(4, jump-none) infinite; }
+  .voice { height: var(--row); margin: 0; padding: 0 0.7rem; column-gap: 0.7rem; row-gap: 0; align-content: center; grid-template-rows: auto auto; border-radius: 14px; }
+  .voice__photo { grid-row: span 2; width: 2.2rem; height: 2.2rem; align-self: center; }
+  .voice__who { display: flex; gap: 0.5rem; align-items: baseline; min-width: 0; white-space: nowrap; }
+  .voice__name, .voice__from, .voice__quote { font-size: max(12px, 0.875rem); line-height: 1.4; }
+  .voice__quote { grid-column: 2 / -1; -webkit-line-clamp: 1; }
+  .voice__stars svg { width: 0.8125rem; height: 0.8125rem; }
+  .aside-inline:has(.voices) { margin-top: 0.55rem; }
+  .story-col:has(.voices) :is(.beat-body, .aside-statement) { font-size: max(12px, 0.9375rem); line-height: 1.42; }
+  .story-col:has(.voices) .beat-body { margin-top: 0.55rem; }
+  .story-col:has(.voices) .beat-title { font-size: clamp(1.4rem, 6.3vw, 2.2rem); }
+
+  .scene-form { max-width: none; margin: 0; }
+  .story-col .scene-form { display: flex; flex-direction: column; gap: 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; }
+  .aside-inline:has(.scene-form) { margin-top: 0.5rem; }
+  .story-col .scene-form__heading { display: none; }
+  .story-col .scene-form__choice legend { margin-bottom: 0.2rem; font-size: max(12px, 0.8438rem); }
+  .story-col .scene-form__options { display: grid; grid-template-columns: 1fr 1.45fr; gap: 0.4rem; }
+  .story-col .scene-form__option span { min-height: 2.25rem; padding: 0 0.5rem; font-size: max(12px, 0.9063rem); }
+  .story-col .scene-form__field input { min-height: 2.75rem; padding-top: 0.9375rem; }
+  .story-col .scene-form__field > span { position: absolute; left: 0.95rem; top: 0.3125rem; margin: 0; font-size: max(12px, 0.7813rem); pointer-events: none; }
+  /* The label waits in the box and steps up when the field is used. */
+  @supports selector(:has(*)) {
+    .story-col .scene-form__field > span { top: 0.75rem; font-size: 0.9688rem; line-height: 1.3; transition: top 0.2s ease, font-size 0.2s ease; }
+    .story-col .scene-form__field:has(input:focus, input:not(:placeholder-shown)) > span { top: 0.3125rem; font-size: max(12px, 0.7813rem); }
+  }
+}
+
+/* Small phones, or a browser with tall bars: the second statement steps back. */
+@media (max-width: 359px) {
+  .aside-statement:has(+ .aside-actions) { display: none; }
+  .point__key { font-size: 1.12rem; }
+  .beatpill { padding-left: 0.625rem; font-size: 11.5px; }
+  .beatpill__label { padding-inline: 0.5rem; }
+  .beatpill__dot { margin-right: 0.375rem; }
+}
+@media (max-width: 1023px) and (max-height: 600px) {
+  .point { padding-block: 0.18rem; }
+  .beat-title:not(.beat-title--tagline) { font-size: clamp(1.45rem, 6.5vw, 1.7rem); }
+  .beat-title--tagline { font-size: 1.05rem; }
+}
+
+/* The home header on phones: logo, where you are, menu. One row, so nothing
+   hangs in front of her face. "Let's Connect" is the last section and in the menu. */
+@media (max-width: 767px) {
+  .site-header { padding-block: 0.6rem; }
+  .site-header--scene .btn-primary { display: none; }
+  .beatnav { top: calc(0.6rem + 3px + env(safe-area-inset-top)); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .beatnav { top: calc(1.25rem + 3px + env(safe-area-inset-top)); }
+}
+
+/* A phone held sideways: words left, her on the right, words scroll if needed. */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 560px) {
+  .story-col { top: 3.875rem; right: auto; width: 44vw; height: calc(100svh - 4.75rem); overflow-y: auto; }
+  .beat-cta, .aside-actions, .points ~ .scene-btn, .scene-form__submit { margin-top: 1.1rem; }
+  .scroll-doodle { display: none; }
+  .story-scrim { inset: 0 auto 0 0; width: 62vw; background: linear-gradient(to right, #120a05 45%, transparent); }
+}
+
+/* Under a finger the scene is one still frame, sized to the smallest the screen
+   gets, so the browser's bars folding away cannot make it jump. */
+@media (hover: none) and (pointer: coarse) {
+  .scene-root,
+  .overlay-layer { bottom: auto; height: 100svh; }
+  html[data-scene-lock] { overscroll-behavior: none; }
+  html[data-scene-lock] body { touch-action: pinch-zoom; }
+  html[data-past-scene] .site-header--scene { background: #24150c; }
 }
 
 /* The footer slides up over the scene after the last beat; the navigator and

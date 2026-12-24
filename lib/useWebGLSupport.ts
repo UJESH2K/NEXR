@@ -2,23 +2,29 @@
 
 import { useEffect, useState } from 'react'
 
+/** The answer cannot change during a visit, and asking again stalls the page: ask once. */
+let known: boolean | null = null
+
 /**
- * Probe for a real WebGL context rather than trusting feature detection.
- *
- * Returns null while probing — callers should treat that as "not yet known" and
- * render nothing rather than committing to a canvas they may have to tear down.
+ * null until the probe has run, then true or false. Checked in an effect so
+ * the server and the first client render agree; on later visits to the home
+ * page the answer is there from the first render.
  */
-export function useWebGLSupport(): boolean | null {
-  const [supported, setSupported] = useState<boolean | null>(null)
+export function useWebGLSupport() {
+  const [supported, setSupported] = useState<boolean | null>(known)
 
   useEffect(() => {
-    try {
-      const canvas = document.createElement('canvas')
-      const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl')
-      setSupported(Boolean(context))
-    } catch {
-      setSupported(false)
+    if (known === null) {
+      try {
+        const context = document.createElement('canvas').getContext('webgl2')
+        known = Boolean(context)
+        // Give it back at once; browsers allow only a few at a time.
+        context?.getExtension('WEBGL_lose_context')?.loseContext()
+      } catch {
+        known = false
+      }
     }
+    setSupported(known)
   }, [])
 
   return supported

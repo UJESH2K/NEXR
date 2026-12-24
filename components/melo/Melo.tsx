@@ -7,7 +7,6 @@ import { ArrowLeft, ArrowRight, Compass, Home } from 'lucide-react'
 import { useScrollApi } from '@/lib/ScrollProvider'
 import { useSceneReturn } from '@/lib/useSceneReturn'
 import { openContactModal, useContactModalOpen } from '@/lib/contactModalStore'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { melo, memory, useMelo, type MeloAction, type MeloBubble, type MeloPose } from '@/lib/melo/store'
 import {
   CLOSING,
@@ -50,10 +49,6 @@ const IDLE_MS = 15000
 const COOLDOWN_MS = 18000
 const MAX_UNPROMPTED = 3
 
-const hoverable = {
-  onMouseEnter: () => setCursor({ active: true }),
-  onMouseLeave: resetCursor,
-}
 
 function preload(pose: MeloPose) {
   const img = new Image()
@@ -366,7 +361,6 @@ export function Melo() {
                         key={link.href}
                         type="button"
                         onClick={() => run({ label: link.label, kind: 'href', href: link.href })}
-                        {...hoverable}
                         className="melo-chip"
                       >
                         {link.label}
@@ -383,7 +377,6 @@ export function Melo() {
                           key={action.label}
                           type="button"
                           onClick={() => run(action)}
-                          {...hoverable}
                           className="btn-primary btn-primary--compact group"
                         >
                           {action.label}
@@ -394,7 +387,6 @@ export function Melo() {
                           key={action.label}
                           type="button"
                           onClick={() => run(action)}
-                          {...hoverable}
                           className="py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-bone/50 transition-colors hover:text-bone"
                         >
                           {action.label}
@@ -422,7 +414,6 @@ export function Melo() {
                   <button
                     type="button"
                     onClick={goNext}
-                    {...hoverable}
                     className="btn-primary btn-primary--compact group mx-2 mb-2 w-[calc(100%-1rem)] justify-center !tracking-[0.14em]"
                   >
                     {ctx.isLast ? CLOSING.action : (ctx.next?.label ?? 'Take me to the next part')}
@@ -442,7 +433,6 @@ export function Melo() {
                             setMenuOpen(false)
                             router.push(link.href)
                           }}
-                          {...hoverable}
                           className={`melo-chip ${pathname === link.href ? 'melo-chip--on' : ''}`}
                         >
                           {link.label}
@@ -495,7 +485,6 @@ export function Melo() {
           type="button"
           data-tour="melo"
           onClick={toggleMenu}
-          {...hoverable}
           aria-expanded={showMenu}
           aria-label={showMenu ? 'Close Melo' : "Talk to Melo, NEXR's guide"}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -559,7 +548,6 @@ function MenuRow({
     <button
       type="button"
       onClick={onClick}
-      {...hoverable}
       className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/5"
     >
       <span className={`flex w-4 shrink-0 justify-center ${accent ? 'text-ember' : 'text-bone/40'}`}>{icon}</span>

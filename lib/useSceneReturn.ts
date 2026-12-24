@@ -9,7 +9,6 @@ import {
   returnVersion,
   subscribeReturn,
 } from './returnStore'
-import { resetCursor } from './cursorStore'
 
 /**
  * The logic behind the site's two ways home, shared by every place they
@@ -37,13 +36,11 @@ export function useSceneReturn() {
 
   const goBack = () => {
     requestReturn()
-    resetCursor()
     router.push('/')
   }
 
   const goHome = () => {
     clearReturn()
-    resetCursor()
     router.push('/')
   }
 

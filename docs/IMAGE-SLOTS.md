@@ -1,52 +1,76 @@
-# Image slots
+# Pictures
 
-Every picture on the site already has its place, with a stand-in rendered from our own scenes. When a final image is ready:
+To replace any picture: name the new file as in the tables (`.webp`, `.jpg` or `.png`), drop it in `public/images/final/`, redeploy. No code changes. Delete the file to go back. Keep the shape, or it is cropped.
 
-1. Name it exactly as in the table (`.webp`, `.jpg` or `.png`).
-2. Drop it in `public/images/final/`.
-3. Rebuild or redeploy. It replaces the stand-in; no code changes. Delete the file to go back.
+All people below were made with Google Gemini on 24 Dec 2026, in the account signed in on NEXR's computer. **They are not real.** Never present them as patients, customers or staff.
 
-"Cut-out" means a transparent background. Sizes are the recommended minimum; keep the shape, or the picture is cropped.
+Rules (NEXR, 24 Dec 2026): never the same picture twice, and not the same kind everywhere. People from everywhere, adults only. No headset unless the sentence is about it. Ask for nothing important at the bottom right and crop Gemini's star off.
 
-## MeloWorld page (`/meloworld`)
+## Cut-outs (`public/images/cutout/`, transparent)
 
-| Where | File name | Size (px) | What it shows |
-| --- | --- | --- | --- |
-| Top of the page | `gathering` | 1600 x 1000 | Different people together inside MeloWorld |
-| Person in front of it | `person-1` | 600 x 1100, cut-out | One friendly person, full length |
-| "Have you ever felt surrounded by people…" | `alone` | 1200 x 1200 | One person alone in a busy crowd |
-| "Do you hesitate to open up…" | `hesitate` | 1200 x 1200 | The same person, holding back from family or friends |
-| "Imagine how relieving it would be…" | `relief` | 1200 x 1200 | The same person at ease, talking, in MeloWorld |
-| Your Avatar, Your Identity | `person-2`, `person-3`, `person-4` | 600 x 1100 each, cut-out | Three very different avatars |
-| Support, Anytime | `arrive` | 1600 x 1000 | Someone entering MeloWorld |
-| Guided Group & One-on-One sessions | `one-on-one` | 1600 x 1000 | A guide with a small group (the mascot belongs here) |
-| Fun Meets Wellbeing | `play` | 1600 x 1000 | People playing together |
-| Personalised Privacy Bubbles | `bubble` | 1600 x 1000 | Two people in their own private bubble |
-| No Language Barriers | `language` | 1600 x 1000 | People talking across languages |
-| Download the app | `download` | 1000 x 1000, cut-out | Phone, app downloading |
-| Login with credentials | `login` | 1000 x 1000, cut-out | Phone, signing in |
-| Create your Avatar | `avatar` | 1000 x 1000, cut-out | Building an avatar |
-| Start your journey | `journey` | 1000 x 1000, cut-out | Stepping in |
-| "Still wondering…" group | `person-2` to `person-7` | 600 x 1100 each, cut-out | Six different people; one appears per ticked question |
+| File | Where |
+| --- | --- |
+| `phone`, `island` | MeloWorld, top |
+| `session` | MeloVR, top |
+| `office-room` | Employers, top |
+| `hospital` | Therapists, top |
+| `alone` | Employers, "beyond numbers" |
+| `hand`, `headset` | Employers, "Beyond Traditional Programmes" |
+| `campus` | Colleges, top |
+| `crowd` | About, top |
 
-## Other pages
+To make one: ask Gemini for a studio photo on pure white, everything visible down to the feet, then remove the background and save as transparent `.webp`.
 
-| Where | File name | Size (px) | What it shows |
-| --- | --- | --- | --- |
-| MeloVR, top | `vr-practice` + `person-6` | 1600 x 1000 | Practising a real-life situation in VR |
-| MeloVR, second; For Therapists, top | `therapy` + `person-5` | 1600 x 1000 | A therapist guiding someone in a headset |
-| For Employers, top | `workplace` + `person-4` | 1600 x 1000 | Colleagues talking |
-| For Colleges & Universities, top | `campus` + `person-8` | 1600 x 1000 | Students (18+) on campus |
-| About Us, top | `bubble` + `person-1` | 1600 x 1000 | |
-| About Us, second | `gathering` | 1600 x 1000 | |
-| About Us, third | `vr-practice` | 1600 x 1000 | |
+## Round portraits (`public/images/faces/`)
 
-A file used in two places changes in both.
+| File | Where |
+| --- | --- |
+| `face-1` to `face-8`, `avatar-1` to `avatar-8` | MeloWorld, "You're not alone". Same number, same person: photo in front, avatar behind |
+| `face-2`, `therapist`, `partner`, `institution` | Home, What People Say About Us. **Stand-ins: replace with the real reviewer's picture or logo** |
 
-## The mascot
+## Photos (`public/images/photo/`)
 
-She guides and helps; she is not one of the people in MeloWorld. On the sub pages she appears only as the guide in `one-on-one`, and as a hidden wave on "Create. Connect. Confide. Care." (touch all four words).
+| File | Where |
+| --- | --- |
+| `pov-speaking`, `-flying`, `-heights`, `-driving`, `-crowded`, `-social` (1345 x 640) | MeloVR, environments |
+| `see-audience`, `see-crowd`, `see-anxious` | MeloVR, inside the headset |
+| `door-corporates`, `door-colleges`, `door-clinics` (800 x 915) | MeloVR, "Who Is MeloVR For?" |
+| `cond-anxiety`, `-social`, `-phobia`, `-ptsd`, `-ocd`, `-substance`, `-flying`, `-heights`, `-test`, `-burnout` | Therapists, conditions |
+| `app-exposure`, `-anxiety`, `-relax`, `-skills` | Therapists, applications |
+| `exp-nature`, `-relaxation`, `-escapes`, `-centre` | Employers, experience centres |
+| `workshop`, `onsite`, `custom` | Employers, ways to support |
+
+## Models (`public/images/model/`, transparent)
+
+`speaking`, `flying`, `heights`, `driving`, `crowded`, `social`: Colleges, environments.
+
+## Clay illustrations (`public/images/clay/`, transparent)
+
+| File | Where |
+| --- | --- |
+| `help-1` to `-5` | MeloVR, "How VR Therapy can help you" |
+| `outcomes-1` to `-4`, `work-1` to `-4` | Employers |
+| `session-1` to `-5`, `why-1` to `-4` | Therapists |
+| `different-1` to `-4` | About |
+| `what-1` to `-3` | MeloVR, first screen |
+| `start-1` to `-4` | Therapists, Getting started |
+| `thought-1` to `-4` | Employers, "beyond numbers" |
+| `connect-1` | Let's Connect, every inner page |
+
+`what`, `start`, `thought` and `connect` are our own 3D models: change shapes or colours in `scripts/render-clay/index.html`, then run `python3 scripts/render-clay/render.py`.
+
+To make a set: ask Gemini for one wide sheet of the objects side by side on plain white, "matte clay, orange, teal, cream and brown, small floating balls", then cut each one out.
+
+## Inside MeloWorld
+
+| File | Where |
+| --- | --- |
+| `world/avatars`, `night`, `forest`, `games`, `dusk`, `square` | Explore MeloWorld. For a new one also set `sky` in `lib/content/pages/meloworld.ts` to the colour of its upper part |
+| `download`, `login`, `avatar`, `journey` | Your Journey Starts Here (our own 3D scenes) |
+| `person-5`, `person-2`, `person-6`, `person-3` | Still wondering: one appears per ticked question |
+
+Real screenshots of the app would be better here than any picture.
 
 ## Intro video
 
-Set `youtubeId` in the MeloWorld `steps` block of `lib/content/subpages.ts`. The `// MeloWorld intro video` line becomes the player.
+Set `youtubeId` in the `steps` block of `lib/content/pages/meloworld.ts`. The `// MeloWorld intro video` line becomes the player.

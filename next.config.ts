@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
    * and leaves the dev server's .next untouched.
    */
   distDir: process.env.NEXT_BUILD_DIR || '.next',
+  // Every picture of our own, also with the ?v= stamp from components/subpage/assets.ts.
+  images: { localPatterns: [{ pathname: '/**' }] },
   // The 3D scene owns scroll position across navigations; Next's automatic
   // restoration would fight the Lenis-driven scroll state on back/forward.
   experimental: {

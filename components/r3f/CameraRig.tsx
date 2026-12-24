@@ -5,6 +5,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three'
 import { SECTION_COUNT } from '@/lib/sections'
 import { damp, scroll } from '@/lib/scrollStore'
+import { PHONE_HEADER, phoneCopyTop } from '@/lib/phoneFrame'
 
 /** World-space point the camera holds in frame: the character's upper chest. */
 export const LOOK_Y = 3
@@ -26,6 +27,24 @@ const SWEEP = 0.34
 const PARALLAX_X = 3.4
 const PARALLAX_Y = 2.2
 
+/** World heights on the figure: her raised hand, and her knees. */
+const HAND_Y = 22.5
+const KNEE_Y = -6
+/** The widest pose, arm out, in world units. */
+const SPAN = 31
+
+/**
+ * Phones: the camera distance and look height that put her raised hand just
+ * under the header and her knees on the line where the words begin. Worked out
+ * from the screen, so she fills the same part of every phone.
+ */
+function phoneFraming(width: number, height: number) {
+  const room = phoneCopyTop(height) - PHONE_HEADER
+  const scale = Math.min(Math.max(room / (HAND_Y - KNEE_Y), 6), width / SPAN)
+  const view = 2 * Math.tan(MathUtils.degToRad(BASE_FOV - 1.6) / 2)
+  return { radius: height / (scale * view), lookY: HAND_Y - (height / 2 - PHONE_HEADER) / scale }
+}
+
 const _look = new Vector3()
 
 /**
@@ -44,6 +63,10 @@ const _look = new Vector3()
  */
 export function CameraRig({ reduced = false }: { reduced?: boolean }) {
   const camera = useThree((s) => s.camera) as PerspectiveCamera
+  const size = useThree((s) => s.size)
+  const phone = size.width < 1024 && size.width < size.height ? phoneFraming(size.width, size.height) : null
+  // A phone held sideways: the words take the left half, so she moves right.
+  const aside = size.width < 1024 && size.width > size.height && size.height <= 560 ? size.width / size.height * 9 : 0
   const state = useRef({
     azimuth: 0,
     radius: BASE_RADIUS,
@@ -73,7 +96,7 @@ export function CameraRig({ reduced = false }: { reduced?: boolean }) {
     // to have room, which is roughly nine world units of lift and a little more
     // distance than the old 0.42 gave.
     const narrow = MathUtils.clamp((1.5 - camera.aspect) / 0.7, 0, 1)
-    const fit = 1 + narrow * 0.58
+    const fit = phone ? phone.radius / (BASE_RADIUS - 7) : 1 + narrow * 0.58
 
     const azimuthTarget = reduced ? 0 : Math.sin(p * Math.PI) * SWEEP
     const radiusTarget =
@@ -91,14 +114,14 @@ export function CameraRig({ reduced = false }: { reduced?: boolean }) {
     cur.py = damp(cur.py, reduced ? 0 : -scroll.pointerY * PARALLAX_Y, 3, dt)
 
     camera.position.set(
-      Math.sin(cur.azimuth) * cur.radius + cur.px,
+      Math.sin(cur.azimuth) * cur.radius + cur.px - aside,
       cur.height + cur.py,
       Math.cos(cur.azimuth) * cur.radius,
     )
 
     // The look target trails the pointer by a fraction of the camera's own
     // shift. Matching it exactly would cancel the parallax out entirely.
-    _look.set(cur.px * 0.35, LOOK_Y - narrow * 16 + cur.py * 0.3, 0)
+    _look.set(cur.px * 0.35 - aside, (phone ? phone.lookY : LOOK_Y - narrow * 16) + cur.py * 0.3, 0)
     camera.lookAt(_look)
 
     if (Math.abs(camera.fov - cur.fov) > 0.001) {

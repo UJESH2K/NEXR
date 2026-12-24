@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 
 STYLES = {
     '/': ['beat-eyebrow', 'beat-title', 'beat-title--long', 'beat-title--tagline', 'beat-lead', 'beat-body',
-          'aside-statement', 'aside-lead', 'aside-body', 'door__btn', 'door__question', 'door__body',
+          'aside-statement', 'aside-lead', 'aside-body', 'who__name', 'voice__quote', 'voice__name',
           'point__key', 'point__rest', 'scene-form__heading', 'scene-btn', 'template-note'],
     '/meloworld': None, '/melovr': None, '/about': None,
 }

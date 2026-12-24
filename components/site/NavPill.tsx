@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 
 export type NavItem = { label: string; href: string; match?: (pathname: string) => boolean }
 
@@ -104,8 +103,6 @@ export function NavPill({ items, pathname }: { items: NavItem[]; pathname: strin
               <Link
                 href={item.href}
                 aria-current={i === activeIndex ? 'page' : undefined}
-                onMouseEnter={() => setCursor({ active: true })}
-                onMouseLeave={resetCursor}
               >
                 <span className="beatpill__label">
                   <i>{item.label}</i>

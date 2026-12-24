@@ -20,7 +20,6 @@ import {
   UserRound,
 } from 'lucide-react'
 import type { ExploreChapter, ExploreTopic } from '@/lib/explore'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { requestReturn } from '@/lib/returnStore'
 import { RoomSky } from '@/components/site/RoomSky'
 import { ClosingCta } from '@/components/site/ClosingCta'
@@ -42,10 +41,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-const hoverable = {
-  onMouseEnter: () => setCursor({ active: true }),
-  onMouseLeave: () => resetCursor(),
-}
 
 type Neighbour = { slug: string; word: string; face: string }
 
@@ -358,7 +353,6 @@ function Audiences({ topic }: { topic: ExploreTopic }) {
               {item.cta ? (
                 <Link
                   href={item.cta.href}
-                  {...hoverable}
                   className="mt-8 inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-4 py-2.5 text-[13px] font-medium text-bone/85 transition-colors hover:border-ember hover:text-ember"
                 >
                   {item.cta.label}
@@ -504,7 +498,7 @@ export function ExploreExperience({
             transition={{ duration: 0.7, ease: EASE }}
             className="flex flex-wrap items-center gap-2 text-[13px] text-bone/55"
           >
-            <Link href="/explore" {...hoverable} className="transition-colors hover:text-ember">
+            <Link href="/explore" className="transition-colors hover:text-ember">
               Explore
             </Link>
             <span aria-hidden="true" className="text-bone/25">/</span>
@@ -564,12 +558,12 @@ export function ExploreExperience({
                 transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
                 className="mt-9 flex flex-wrap items-center gap-3"
               >
-                <Link href="/contact" {...hoverable} className="btn-primary group">
+                <Link href="/contact" className="btn-primary group">
                   Book a demo
                   <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 {firstAnchor ? (
-                  <a href={`#${firstAnchor}`} {...hoverable} className="btn-ghost group">
+                  <a href={`#${firstAnchor}`} className="btn-ghost group">
                     {topic.readMoreLabel ?? 'Keep Reading'}
                     <ArrowRight size={14} className="rotate-90 transition-transform group-hover:translate-y-0.5" />
                   </a>
@@ -602,7 +596,6 @@ export function ExploreExperience({
                 <a
                   key={chapter.id}
                   href={`#${chapter.id}`}
-                  {...hoverable}
                   aria-current={active ? 'true' : undefined}
                   className="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-500"
                   style={{
@@ -664,7 +657,6 @@ export function ExploreExperience({
               <li key={link.href} data-explore-item>
                 <Link
                   href={link.href}
-                  {...hoverable}
                   className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-[14px] font-medium text-bone/85 transition-colors hover:border-ember hover:text-ember"
                 >
                   {link.label}
@@ -691,7 +683,6 @@ export function ExploreExperience({
             <Link
               key={dir}
               href={`/explore/${n.slug}`}
-              {...hoverable}
               className={`group flex items-center gap-4 rounded-2xl border border-white/10 bg-ink/40 p-5 transition-colors hover:border-white/25 md:p-6 ${
                 dir === 'next' ? 'sm:flex-row-reverse sm:text-right' : ''
               }`}
@@ -713,11 +704,11 @@ export function ExploreExperience({
         </div>
 
         <div className="page-end mt-6">
-          <Link href="/" onClick={requestReturn} {...hoverable} className="end-btn group">
+          <Link href="/" onClick={requestReturn} className="end-btn group">
             <ArrowLeft size={15} className="shrink-0 transition-transform group-hover:-translate-x-1" />
             Back to the experience
           </Link>
-          <Link href="/explore" {...hoverable} className="end-btn group">
+          <Link href="/explore" className="end-btn group">
             All rooms
             <ArrowRight size={15} className="shrink-0 transition-transform group-hover:translate-x-1" />
           </Link>

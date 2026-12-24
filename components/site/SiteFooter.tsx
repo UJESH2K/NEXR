@@ -5,22 +5,19 @@ import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
 
 import { FOOTER } from '@/lib/content/footer'
+import { sceneDriver } from '@/lib/sceneTrack'
 import { COMPANY } from '@/lib/content/company'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
+import { Ribbon } from './Ribbon'
 
 /**
  * The one footer: same content, same order, on every page. On the home route
  * it follows the scroll track, so it slides up over the 3D scene after the last
  * beat; on every other page it simply ends the page.
  *
- * Every word comes from lib/content/footer.ts and lib/content/company.ts. A
+ * From 1024px up it is about half a screen tall (NEXR, 24 Dec 2026): two rows
+ * and a line. Every word comes from lib/content/footer.ts and lib/content/company.ts. A
  * link with no URL yet shows as one `// Label` template line.
  */
-
-const hoverable = {
-  onMouseEnter: () => setCursor({ active: true }),
-  onMouseLeave: () => resetCursor(),
-}
 
 type FooterLink = { label: string; href: string }
 
@@ -40,7 +37,6 @@ function Column({ heading, links }: { heading: string; links: FooterLink[] }) {
             <li key={link.label}>
               <Link
                 href={link.href}
-                {...hoverable}
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="sp-foot__link"
               >
@@ -57,7 +53,10 @@ function Column({ heading, links }: { heading: string; links: FooterLink[] }) {
 const { grievanceOfficer: officer } = COMPANY
 
 export function SiteFooter() {
-  const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const toTop = () => {
+    if (sceneDriver.goTo) sceneDriver.goTo(0)
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
     <footer
@@ -67,11 +66,12 @@ export function SiteFooter() {
       className="sp-foot pointer-events-auto relative isolate"
       style={{ zIndex: 'var(--z-page)' }}
     >
+      <Ribbon />
       <div className="sp-wrap sp-foot__inner">
         {/* ── who we are, where to go ─────────────────────────────── */}
         <div className="sp-foot__top">
           <div>
-            <Link href="/" {...hoverable} aria-label="NEXR home" className="sp-foot__brand">
+            <Link href="/" aria-label="NEXR home" className="sp-foot__brand">
               <Image src="/brand/meloworld-mark.webp" alt="" width={192} height={139} className="h-8 w-auto" />
               <span>NEXR</span>
             </Link>
@@ -84,12 +84,12 @@ export function SiteFooter() {
               <h2 className="sp-foot__heading">{FOOTER.contact.heading}</h2>
               <ul className="sp-foot__list">
                 <li>
-                  <a href={`mailto:${COMPANY.email}`} {...hoverable} className="sp-foot__link">
+                  <a href={`mailto:${COMPANY.email}`} className="sp-foot__link">
                     {COMPANY.email}
                   </a>
                 </li>
                 <li>
-                  <a href={COMPANY.phoneHref} {...hoverable} className="sp-foot__link">
+                  <a href={COMPANY.phoneHref} className="sp-foot__link">
                     {COMPANY.phone}
                   </a>
                 </li>
@@ -100,7 +100,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* ── help, first: the numbers are the thing someone may need ── */}
+        {/* ── from 1024px up: one row. Help first, then the company ── */}
+        <div className="sp-foot__details">
         <section className="sp-foot__care" aria-labelledby="foot-care">
           <div>
             <h2 id="foot-care" className="sp-foot__heading">
@@ -117,7 +118,7 @@ export function SiteFooter() {
             <ul className="sp-foot__lines">
               {FOOTER.care.helplines.map((line) => (
                 <li key={line.number}>
-                  <a href={`tel:${line.number}`} {...hoverable} className="sp-foot__helpline">
+                  <a href={`tel:${line.number}`} className="sp-foot__helpline">
                     <span className="sp-foot__number">{line.number}</span>
                     <span>
                       <span className="sp-foot__name">{line.name}</span>
@@ -153,11 +154,11 @@ export function SiteFooter() {
               {officer.name}, {officer.designation}
             </p>
             <p className="sp-foot__text">
-              <a href={`mailto:${officer.email}`} {...hoverable} className="sp-foot__link">
+              <a href={`mailto:${officer.email}`} className="sp-foot__link">
                 {officer.email}
               </a>
               <br />
-              <a href={officer.phoneHref} {...hoverable} className="sp-foot__link">
+              <a href={officer.phoneHref} className="sp-foot__link">
                 {officer.phone}
               </a>
             </p>
@@ -173,7 +174,7 @@ export function SiteFooter() {
                       {' '}
                       {note.policy.before}
                       {note.policy.href ? (
-                        <Link href={note.policy.href} {...hoverable} className="sp-foot__link sp-foot__link--on">
+                        <Link href={note.policy.href} className="sp-foot__link sp-foot__link--on">
                           {note.policy.label}
                         </Link>
                       ) : (
@@ -188,9 +189,11 @@ export function SiteFooter() {
           </div>
         </div>
 
+        </div>
+
         <div className="sp-foot__base">
           <p>{FOOTER.copyright}</p>
-          <button type="button" onClick={toTop} {...hoverable} aria-label="Back to top" className="sp-foot__up">
+          <button type="button" onClick={toTop} aria-label="Back to top" className="sp-foot__up">
             <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>

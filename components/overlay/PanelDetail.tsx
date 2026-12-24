@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { SECTIONS } from '@/lib/sections'
 import { scroll } from '@/lib/scrollStore'
 import { useScrollApi } from '@/lib/ScrollProvider'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { Portal } from '@/components/site/Portal'
 
 /**
@@ -38,7 +37,6 @@ export function PanelDetail() {
   const close = useCallback(() => {
     scroll.expandedCard = null
     setIndex(null)
-    resetCursor()
   }, [])
 
   // Scrolling the page behind an open sheet would move the scene it came from.
@@ -81,8 +79,6 @@ export function PanelDetail() {
             onClick={close}
             aria-label="Close"
             className="absolute inset-0 cursor-none bg-black/55 backdrop-blur-[6px]"
-            onMouseEnter={() => setCursor({ label: 'close', active: true })}
-            onMouseLeave={resetCursor}
           />
 
           <motion.article
@@ -131,8 +127,6 @@ export function PanelDetail() {
                 <Link
                   href={section.href}
                   onClick={close}
-                  onMouseEnter={() => setCursor({ active: true })}
-                  onMouseLeave={resetCursor}
                   className="btn-primary group"
                 >
                   {section.cta?.label ?? section.word}
@@ -144,8 +138,6 @@ export function PanelDetail() {
                 <button
                   type="button"
                   onClick={close}
-                  onMouseEnter={() => setCursor({ active: true })}
-                  onMouseLeave={resetCursor}
                   className="font-mono text-[10px] uppercase tracking-[0.22em] text-bone/45 transition-colors hover:text-bone"
                 >
                   Close

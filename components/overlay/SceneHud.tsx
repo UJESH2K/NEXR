@@ -7,7 +7,6 @@ import { Emphasis } from '@/components/ui/Emphasis'
 import { SECTIONS, SECTION_COUNT } from '@/lib/sections'
 import { scroll } from '@/lib/scrollStore'
 import { useScrollSnapshot } from '@/lib/useScrollSnapshot'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { BeatPill } from './BeatPill'
 
 /**
@@ -51,10 +50,6 @@ export function SceneHud() {
 
   const section = SECTIONS[Math.min(activeCard, SECTION_COUNT - 1)] ?? SECTIONS[0]
 
-  const hoverable = {
-    onMouseEnter: () => setCursor({ active: true }),
-    onMouseLeave: () => resetCursor(),
-  }
 
   return (
     <div

@@ -14,9 +14,9 @@ import { usePathname, useRouter } from 'next/navigation'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { beatOffset, sceneSpan } from './sceneTrack'
+import { sceneDriver } from './sceneTrack'
 import { SECTIONS } from './sections'
-import { consumeReturnIntent, rememberSection } from './returnStore'
+import { consumeReturnIntent, rememberSection, requestReturn } from './returnStore'
 import {
   clamp01,
   resetScrollState,
@@ -197,6 +197,17 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     previousPath.current = pathname
   }, [pathname])
 
+  // The browser's own back button, or a phone's edge swipe, counts as asking
+  // for the section they left, like the Back control does.
+  useEffect(() => {
+    const onPop = () => {
+      const arriving = window.location.pathname === '/' && previousPath.current !== '/'
+      if (arriving) requestReturn()
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
   /*
    * Record the beat at the tap, too, and prefer it.
    *
@@ -231,7 +242,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       // Connect button) lands on that beat, the same way a return does.
       const hashBeat = SECTIONS.findIndex((s) => `#${s.id}` === window.location.hash)
       const intent = consumeReturnIntent()
-      const returnTo = hashBeat >= 0 ? hashBeat : intent
+      const returnTo = intent ?? (hashBeat >= 0 ? hashBeat : null)
 
       if (returnTo === null) {
         lenis?.scrollTo(0, { immediate: true })
@@ -241,11 +252,9 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
 
       lenis?.start()
 
-      // Measure only once the home track is really there. Arriving from a
-      // room, the room is still mounted while it fades out, so for the first
-      // half second the document is the room's height, not the scene's — a
-      // jump computed then lands a beat or two early. So: wait for the track,
-      // then for the height to hold still for a few frames, then jump.
+      // Move only once the scene is there and listening. Arriving from a sub
+      // page, that page is still mounted while it fades out; so wait for the
+      // scene, then for the page's height to hold still for a few frames.
       let raf = 0
       let last = -1
       let still = 0
@@ -259,9 +268,13 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       }
       const settle = () => {
         frames += 1
-        const track = document.getElementById('home-track')
+        // The version without 3D: links to a section jump by themselves.
+        if (document.querySelector('.static-home')) {
+          reveal()
+          return
+        }
         const height = document.documentElement.scrollHeight
-        if (track && height === last) still += 1
+        if (sceneDriver.goTo && height === last) still += 1
         else {
           still = 0
           last = height
@@ -271,18 +284,9 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
           return
         }
         ScrollTrigger.refresh()
-        const span = sceneSpan()
-        if (span <= 0) {
-          reveal()
-          return
-        }
-        // Straight to the beat's rest point rather than an animated scroll:
-        // easing through five beats they did not ask to see again is exactly
-        // the trip this feature exists to save them.
-        lenis?.scrollTo(beatOffset(returnTo), {
-          immediate: true,
-          force: true,
-        })
+        // Straight there rather than an animated move: easing through five
+        // beats they did not ask to see again is the trip this saves them.
+        sceneDriver.goTo?.(returnTo, true)
         raf = requestAnimationFrame(reveal)
       }
       raf = requestAnimationFrame(settle)
@@ -318,19 +322,12 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, lenis])
 
-  /**
-   * Jump to a beat's dwell.
-   *
-   * The target is 55% into the section rather than its start: that is past the
-   * pose change and inside the hold, so the landing is a settled frame with the
-   * copy already in place instead of the middle of a transition.
-   */
+  /** Move the home scene to a section. */
   const goToSection = useCallback(
     (index: number) => {
-      if (sceneSpan() <= 0) return
-      lenis?.scrollTo(beatOffset(index), { duration: 1.6 })
+      sceneDriver.goTo?.(index)
     },
-    [lenis],
+    [],
   )
 
   // On the home scene, a link to "/#<beat>" glides to that beat instead of
@@ -343,7 +340,8 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       const url = new URL(link.href, window.location.href)
       if (url.pathname !== '/' || !url.hash) return
       const index = SECTIONS.findIndex((s) => `#${s.id}` === url.hash)
-      if (index < 0) return
+      // No scene (reduced motion, no WebGL): the link jumps by itself.
+      if (index < 0 || !sceneDriver.goTo) return
       event.preventDefault()
       goToSection(index)
     }

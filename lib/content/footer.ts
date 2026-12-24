@@ -4,7 +4,7 @@ import { COMPANY } from './company'
 /**
  * The one footer, used on every page including the end of the home scene.
  *
- * Words: docs/SCRIPT-home-v2.txt ("Footer"), docs/SCRIPT-meloworld.txt
+ * Words: docs/SCRIPT-home-v3.txt ("Footer"), docs/SCRIPT-meloworld.txt
  * ("Footer": privacy, age eligibility, wellbeing disclaimer) and the company
  * and crisis wording NEXR supplied in chat (22 Dec 2026). Safety wording is
  * verbatim and must not be shortened.

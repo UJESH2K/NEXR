@@ -1,0 +1,73 @@
+=== TAB Tab 1
+## Bringing VR into Mental Healthcare
+Clinician-led VR therapy, powered by immersive technology.
+MeloVR helps hospitals, clinics and mental health professionals bring immersive virtual experiences into their therapeutic practice.
+It supports patients through guided, interactive and controlled virtual environments.
+CTA: Connect with us
+## Conditions VR Therapy May Support (use images)
+- Anxiety Disorders
+- Social Anxiety
+- Specific Phobias
+- PTSD & Trauma-Related Concerns
+- Obsessive-Compulsive Disorder (OCD)
+- Substance Use Concerns
+- Fear of Flying
+- Fear of Heights
+- Test Anxiety
+- Burnout & Stress-Related Concerns
+Clinical suitability and use depend on individual assessment and professional guidance.
+# THERAPEUTIC APPLICATIONS (use images)
+Exposure Therapy
+Support gradual exposure to selected fear-provoking situations.
+Anxiety Management
+Introduce guided experiences to practise managing anxiety.
+Relaxation Experiences
+Create immersive spaces for guided relaxation and calming exercises.
+Behavioural Skills Training
+Help patients practise responses to selected real-world situations.
+# 04. HOW MELOVR WORKS
+MeloVR brings virtual environments into the therapeutic process, with the mental health professional guiding each session.
+01. Assess
+Understand the patient's needs and therapeutic goals.
+02. Select
+Choose a suitable virtual experience.
+03. Immerse
+Introduce the patient to the VR environment.
+04. Guide
+Conduct the session with professional guidance.
+05. Review
+Discuss responses and plan the next steps.
+# WHY MELOVR?
+- Immersive Therapeutic Environments – Introduce patients to interactive virtual experiences.
+- Multiple Applications – Explore applications across selected therapeutic interventions.
+- Controlled Virtual Experiences – Use simulated environments for structured therapeutic activities.
+- Technology-Enabled Care – Access VR therapy software through a connected VR headset.
+# 07. GETTING STARTED
+01. Connect
+Tell us about your clinical requirements.
+02. Experience
+Explore MeloVR through a product demonstration.
+03. Set Up
+Get assistance with software deployment and onboarding.
+04. Integrate
+Start incorporating suitable VR experiences into your clinical practice.
+# 08. FREQUENTLY ASKED QUESTIONS
+## Frequently Asked Questions
+What is MeloVR?
+MeloVR is a VR therapy software solution designed to support mental health professionals with immersive therapeutic experiences.
+Does MeloVR replace conventional therapy?
+No. It is designed to complement existing therapeutic approaches under professional guidance.
+What equipment is required?
+A compatible VR headset and an active internet connection are required to access MeloVR.
+Can individual practitioners use MeloVR?
+Yes. Independent psychiatrists, psychologists and other eligible mental health professionals can explore using MeloVR in their practice.
+How can our hospital or clinic get started?
+Contact our team to schedule a product demonstration and understand the deployment requirements.
+# Let's Connect
+Contact details:
+- Name
+- Organisation / Institution/ practitioner/ Other (dropdown)
+- Email Address
+- Phone Number
+(Note: This form will be replicated throughout the website)
+CTA [[IMAGE kix.1k1cx72kkfm]]

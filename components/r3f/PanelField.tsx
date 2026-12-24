@@ -15,7 +15,6 @@ import {
 } from 'three'
 import { SECTIONS, SECTION_COUNT, ALL_PANEL_IMAGES } from '@/lib/sections'
 import { damp, scroll, smoothstep } from '@/lib/scrollStore'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { useCardTexture } from '@/lib/useCardTexture'
 
 /**
@@ -305,13 +304,11 @@ function Panel({
     if (!hero) return
     event.stopPropagation()
     setHovered(true)
-    setCursor({ label: 'view', active: true })
   }
 
   const onOut = () => {
     if (!hero) return
     setHovered(false)
-    resetCursor()
   }
 
   const onClick = (event: ThreeEvent<MouseEvent>) => {

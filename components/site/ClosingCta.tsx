@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { CLOSING } from '@/lib/explore'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 
 /**
  * The block every sub page closes on.
@@ -53,8 +52,6 @@ export function ClosingCta({
           </div>
           <Link
             href="/contact"
-            onMouseEnter={() => setCursor({ active: true })}
-            onMouseLeave={resetCursor}
             className="btn-primary group justify-center self-start md:self-end"
           >
             {CLOSING.action}

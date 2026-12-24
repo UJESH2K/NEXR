@@ -1,10 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import type { Action } from '@/lib/content/subpages'
 import { useScrollApi } from '@/lib/ScrollProvider'
+import { glideTo } from '@/lib/glideTo'
 
 /**
  * The site's buttons, the same classes as the home scene (app/home-scene.css):
@@ -14,8 +15,7 @@ import { useScrollApi } from '@/lib/ScrollProvider'
  * (Sub-page hover/focus adjustments for a cream ground: globals.css → SUB PAGES v3.)
  *
  * An `href` of `#id` scrolls to that element on this page (through Lenis when
- * it is running) and moves keyboard focus to its first control, so "Get
- * started" lands the reader on the buttons it points at.
+ * it is running) and moves keyboard focus to its first control.
  */
 export function ActionButton({ action }: { action: Action }) {
   const { lenis } = useScrollApi()
@@ -23,6 +23,10 @@ export function ActionButton({ action }: { action: Action }) {
     action.style === 'link'
       ? 'btn-link'
       : `scene-btn${action.style === 'solid' ? ' scene-btn--dark' : ''}`
+
+  // Down: further down this page. Right: another page.
+  const here = action.href.startsWith('#')
+  const Icon = here ? ArrowDown : ArrowRight
 
   const inner =
     action.style === 'link' ? (
@@ -33,20 +37,16 @@ export function ActionButton({ action }: { action: Action }) {
     ) : (
       <>
         {action.label}
-        <ArrowRight aria-hidden="true" size={17} strokeWidth={2} className="scene-btn__arrow" />
+        <Icon aria-hidden="true" size={17} strokeWidth={2} className={`scene-btn__arrow${here ? ' scene-btn__arrow--down' : ''}`} />
       </>
     )
 
-  if (action.href.startsWith('#')) {
+  if (here) {
     const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
       const target = document.querySelector<HTMLElement>(action.href)
       if (!target) return
       event.preventDefault()
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const offset = -Math.round(window.innerHeight * 0.35)
-      if (lenis) lenis.scrollTo(target, { offset, immediate: reduce })
-      else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-      target.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true })
+      glideTo(target, lenis)
     }
     return (
       <a href={action.href} onClick={onClick} className={cls}>

@@ -2,7 +2,7 @@
  * The beats of the home experience — one entry per scroll step.
  *
  * COPY RULE: every visible string here is copied verbatim from the approved
- * script, docs/SCRIPT-home-v2.txt (Google Doc "NEXR", Dec 2026). Nothing is
+ * script, docs/SCRIPT-home-v3.txt (Google Doc "NEXR - Landing Page", 23 Dec 2026). Nothing is
  * paraphrased. Button labels are the ones drawn in the document.
  *
  * Layout: the left column carries `eyebrow`, `kicker`, `headline`, `body` and
@@ -14,31 +14,39 @@
  * back to pose 05 — one natural transition rather than running off the clip.
  */
 
-/** A button. `href` goes to a page; `beat` scrolls the home scene to a beat id. */
-export type Cta = { label: string; href?: string; beat?: string }
+/** A button. `href` goes to a page (`newTab` opens it beside the site); `beat` moves the home scene to a beat id. */
+export type Cta = { label: string; href?: string; beat?: string; newTab?: boolean }
 
 export type PointDoodleName = 'individual' | 'privacy' | 'immersive' | 'everyday' | 'mail' | 'phone' | 'place'
 
 /** `text` is the script's sentence. `key` is the part of it that is set large; it must appear in `text` as written. */
 export type Point = { text: string; key: string; doodle: PointDoodleName }
 
+export type Audience = {
+  icon: 'corporate' | 'education' | 'therapist'
+  title: string
+  question: string
+  body: string
+  href: string
+}
+
 export type Aside =
-  /** A bold statement with buttons under it. */
-  | { kind: 'statement'; text: string; buttons: Cta[] }
   /** Supporting paragraphs and a button. */
   | { kind: 'detail'; paragraphs: string[]; buttons?: Cta[] }
-  /** The three audiences, each a door to its own page. */
-  | { kind: 'audiences'; items: { title: string; question: string; body: string; href: string }[] }
+  /** The three audiences: a list on the left, the chosen one on the right (components/overlay/Audiences.tsx). */
+  | { kind: 'audiences'; items: Audience[] }
   /** Short points with a button. */
   | { kind: 'points'; items: Point[]; button?: Cta }
   /**
    * Testimonials. The script asks for short real quotes from users, therapists,
-   * partner organisations or institutions. None have been supplied, so `items`
-   * is empty: the heading shows, and the slots show only in development.
+   * partner organisations or institutions. Each item is one of those voices;
+   * until `quote`, `name` and `stars` (1-5, only a rating really given) are
+   * filled in, a // note holds the place. `photo` is a stand-in too: replace it
+   * with the person's or organisation's own picture along with the quote.
    */
-  | { kind: 'testimonials'; heading: string; items: { quote: string; name: string; role?: string }[] }
-  /** The contact form. */
-  | { kind: 'form'; heading: string; fields: { name: string; label: string; type: string; autoComplete: string }[]; submit: string }
+  | { kind: 'testimonials'; heading: string; items: { from: string; photo: string; quote?: string; name?: string; stars?: number }[] }
+  /** The contact form; its fields are in lib/content/connect.ts. */
+  | { kind: 'form' }
 
 export type Section = {
   id: string
@@ -80,18 +88,21 @@ export const SECTIONS: Section[] = [
     bigWord: true,
     pose: 0,
     word: 'NEXR',
-    headline: 'Mental health support that is easy to reach and meaningful to experience',
+    headline: 'A space to be yourself, with support that makes a difference.',
     body: [
       'Not everyone finds it easy to open up or put what they have learned in therapy into practice',
-      'At NEXR, we believe technology can help bridge these gaps. We are creating new ways to experience mental health support — through Virtual worlds and immersive VR technology - that encourages you to connect, express yourself and work towards meaningful change.',
     ],
     href: ROUTES.about,
     aside: {
-      kind: 'statement',
-      text: 'Two different experiences. One purpose: making mental health support more approachable and engaging.',
+      kind: 'detail',
+      paragraphs: [
+        'At NEXR, we believe technology can help bridge these gaps.',
+        'We are creating new ways to experience mental health support — through Virtual worlds and immersive VR technology - that encourages you to connect, express yourself and work towards meaningful change.',
+      ],
+      // These two move down the page, to the sections of the same name.
       buttons: [
-        { label: 'MeloWorld', href: ROUTES.meloworld },
-        { label: 'MeloVR', href: ROUTES.melovr },
+        { label: 'MeloWorld', beat: 'meloworld' },
+        { label: 'MeloVR', beat: 'melovr' },
       ],
     },
     images: ['/models/imgs/gap.webp'],
@@ -109,7 +120,7 @@ export const SECTIONS: Section[] = [
     kicker: 'A safe space that respects your privacy.',
     headline: 'MeloWorld',
     body: [],
-    cta: { label: 'MeloWorld', href: ROUTES.meloworld },
+    cta: { label: 'Explore MeloWorld', href: ROUTES.meloworld, newTab: true },
     href: ROUTES.meloworld,
     aside: {
       kind: 'detail',
@@ -134,7 +145,7 @@ export const SECTIONS: Section[] = [
     kicker: 'VR therapy that simulates real-life scenarios to face fears and overcome challenges',
     headline: 'MeloVR',
     body: [],
-    cta: { label: 'MeloVR', href: ROUTES.melovr },
+    cta: { label: 'Explore MeloVR', href: ROUTES.melovr, newTab: true },
     href: ROUTES.melovr,
     aside: {
       kind: 'detail',
@@ -160,18 +171,21 @@ export const SECTIONS: Section[] = [
       kind: 'audiences',
       items: [
         {
+          icon: 'corporate',
           title: 'For Employers',
           question: 'Your employees may have access to mental health resources. But do they feel comfortable using them?',
           body: 'Explore engaging ways to encourage connection, support and better mental wellbeing across your workplace.',
           href: ROUTES.corporates,
         },
         {
+          icon: 'education',
           title: 'For Colleges/ Universities',
           question: 'A student\u2019s wellbeing matters just as much as their academic journey.',
           body: 'Create opportunities for students to connect, express themselves and access mental health support in a more approachable way.',
           href: ROUTES.colleges,
         },
         {
+          icon: 'therapist',
           title: 'For Therapists',
           question: 'Your therapeutic approach deserves tools that can complement the way you work.',
           body: 'Explore how immersive technology can bring new possibilities to therapeutic experiences and patient engagement.',
@@ -195,9 +209,9 @@ export const SECTIONS: Section[] = [
     aside: {
       kind: 'points',
       items: [
-        { text: 'Designed around Individual needs', key: 'Individual needs', doodle: 'individual' },
-        { text: 'Privacy that encourages openness', key: 'Privacy', doodle: 'privacy' },
         { text: 'Immersive and interactive experiences with purpose', key: 'Immersive and interactive', doodle: 'immersive' },
+        { text: 'Privacy that encourages openness', key: 'Privacy', doodle: 'privacy' },
+        { text: 'Designed around Individual needs', key: 'Individual needs', doodle: 'individual' },
         { text: 'Connecting support with everyday life', key: 'everyday life', doodle: 'everyday' },
       ],
       // Script: "The cta redirects to submit section".
@@ -226,7 +240,12 @@ export const SECTIONS: Section[] = [
     aside: {
       kind: 'testimonials',
       heading: 'What People Say About Us',
-      items: [],
+      items: [
+        { from: 'User', photo: '/images/faces/face-2.webp' },
+        { from: 'Therapist', photo: '/images/faces/therapist.webp' },
+        { from: 'Partner organisation', photo: '/images/faces/partner.webp' },
+        { from: 'Institution', photo: '/images/faces/institution.webp' },
+      ],
     },
     images: ['/models/imgs/letsconnect.webp'],
     sky: ['#b05c1e', '#391c08'],
@@ -243,14 +262,6 @@ export const SECTIONS: Section[] = [
     href: ROUTES.connect,
     aside: {
       kind: 'form',
-      heading: 'Contact details:',
-      fields: [
-        { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
-        { name: 'organisation', label: 'Organisation / Institution', type: 'text', autoComplete: 'organization' },
-        { name: 'email', label: 'Email Address', type: 'email', autoComplete: 'email' },
-        { name: 'phone', label: 'Phone Number', type: 'tel', autoComplete: 'tel' },
-      ],
-      submit: 'Submit',
     },
     images: ['/models/imgs/letsconnect.webp'],
     sky: ['#b35b1d', '#3a1c08'],

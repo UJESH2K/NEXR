@@ -20,9 +20,10 @@ Next.js 15 (app router) · React 19 · TypeScript · Tailwind v4 · three.js via
 ## Where the words live (copy)
 | Words | File | Source |
 | --- | --- | --- |
-| Home beats 1–7 | `lib/sections.ts` | `docs/SCRIPT-home-v2.txt` (Google Doc "NEXR") |
-| MeloWorld page | `lib/content/subpages.ts` | `docs/SCRIPT-meloworld.txt` |
-| Other sub pages | `lib/content/subpages.ts` | home script, until each gets its own |
+| Home beats 1–7 | `lib/sections.ts` | `docs/SCRIPT-home-v3.txt` |
+| Sub pages, one file each | `lib/content/pages/` | `docs/SCRIPT-meloworld.txt`, `-melovr`, `-therapist`, `-corporate` |
+| Contact form | `lib/content/connect.ts` | scripts + NEXR's comments |
+| Orange line | `lib/content/ribbon.ts` | MeloWorld script |
 | Footer | `lib/content/footer.ts` + `lib/content/company.ts` | script "Footer" + company details from NEXR |
 | Melo guide bubbles | `lib/melo/script.ts` | old placeholder text; the guide is not shown on any live page |
 
@@ -33,22 +34,26 @@ Rule: components never hold copy; they render what these files give them. Every 
 - Beats: 1 NEXR · 2 MeloWorld · 3 MeloVR · 4 Who Can Benefit · 5 What Makes NEXR Different · 6 Let's Approach… + What People Say About Us · 7 Let's Connect (form). The normal site footer follows the scene.
 - The character GLB has **6 poses** (`POSE_COUNT`). Beat 7 reuses pose 5 (index 4), so the move from beat 6 → 7 is one natural pose change instead of running past the end of the clip. Change `pose` in `lib/sections.ts` to try another.
 - `components/overlay/StoryOverlay.tsx` — left column. `bigWord: true` on a beat means its name is the big word at the foot of the scene.
-- `app/home-scene.css` — all type, buttons and form styling for the scene. Rules: no cards, no glass, no gradients; navigator and header button solid black. `.scene-btn` is THE button, used on every page.
-- `components/overlay/BeatAside.tsx` — right column, one renderer per `aside.kind` (`statement`, `detail`, `audiences`, `points`, `testimonials`, `form`) + `CtaLink` (a button is either `href` → page or `beat` → glide to a beat).
+- `app/home-scene.css` — all type, buttons and form styling for the scene. Rules: no glass, no gradients, cards only for reviews and the form; navigator and header button solid black. `.scene-btn` is THE button, used on every page.
+- `components/overlay/BeatAside.tsx` — right column, one renderer per `aside.kind` (`detail`, `audiences`, `points`, `testimonials`, `form`) + `CtaLink` (a button is `href` → page, `newTab` → page in a new tab, or `beat` → move to a beat). `Audiences.tsx` and `Voices.tsx` hold the two larger ones.
+- **Movement:** `components/overlay/SceneSteps.tsx`. One wheel turn, trackpad flick, swipe or key press = one beat, on every device. The page does not scroll while the scene is up; a tween moves one number (`scroll.homeProgress`), and camera, figure and words read it. `FEEL` holds the timing. `<html data-moving>` hides the words while it runs. It registers in `sceneDriver` (`lib/sceneTrack.ts`), which links, the navigator, the way back and back-to-top use.
+- `lib/touchScene.ts` tells a finger from a mouse. `lib/phoneFrame.ts` holds the line between figure and words on phones, shared by `CameraRig` and `--phone-top` in `app/home-scene.css`.
 - `components/overlay/ConnectDetails.tsx` — email, phone and office under "Let's Connect".
-- `components/overlay/HomeScrollDriver.tsx` — scroll track (300svh per beat) → `lib/scrollStore.ts` progress. The track ends just after the last pose comes to rest (`lib/sceneTrack.ts`), then the footer slides over the still scene. While it does, `<html data-past-scene>` fades the navigator.
+- `components/overlay/HomeScrollDriver.tsx` — one empty screen in the page; the footer follows it and slides over the scene. While it does, `<html data-past-scene>` fades the navigator.
+- `components/site/Curtain.tsx` + `Preloader.tsx` — the loader. Only while the figure is really loading.
 - `components/r3f/*` — the 3D scene (character, sky, panels, camera). `lib/cards.ts` holds the model URL.
 - `components/site/StaticHome.tsx` — the no-WebGL / reduced-motion version of the same beats.
-- Testimonials: add real quotes to beat 6 `aside.items` in `lib/sections.ts`. Until then `// Testimonial` notes hold the space.
+- Testimonials: fill in `quote`, `name`, `stars` (only a rating somebody gave) and `photo` in beat 6 `aside.items` in `lib/sections.ts`. Until then `// quote` and empty stars hold the place.
+- `components/site/ConnectForm.tsx` — the one form, home and sub pages. There is no backend: a complete form opens the visitor's mail app. To connect one, change `onSubmit` there.
 
 ## Sub pages (light theme)
 See `docs/ARCHITECTURE-subpages.md` (`components/subpage/*`).
 
 ## Images
-- **Real images go in `public/images/final/`, using the slot names in `docs/IMAGE-SLOTS.md`.** A file there replaces the stand-in on its own; no code change.
-- Stand-ins: `public/images/world/` (scenes), `steps/` (download, login, avatar, journey), `people/` (eight different people, cut out). Re-render with `scripts/render-poses/world.py` (scenes) and `people.py` (people, steps).
+- What is where, and how to replace a picture: `docs/IMAGE-SLOTS.md`.
+- `photo/`, `cutout/`, `faces/` (made with Gemini, 24 Dec 2026), `world/`, `steps/`, `people/` (rendered with `scripts/render-poses/`). Files in `final/` win over all of them.
 - The people are built from Quaternius "Ultimate Modular Men / Women" (CC0, free for commercial use; licence copy in `scripts/render-poses/people/`).
-- `public/images/melo/mascot-wave.webp` — our own mascot. She guides; she is not one of the people. On sub pages she appears only in the guided-session scene and in the closing line's surprise.
+- Not used any more, kept for now: `world/{gathering,alone,hesitate,relief,workplace,campus,therapy,vr-practice}.webp`, `people/person-{1,7,8}.webp`, `melo/`.
 - `public/models/imgs/` — OLD black/green mock-ups with baked-in text. Do not use.
 
 ## Performance notes
@@ -61,6 +66,7 @@ See `docs/ARCHITECTURE-subpages.md` (`components/subpage/*`).
 - `docs/ARCHITECTURE.md` — this file.
 - `docs/ARCHITECTURE-subpages.md` — the light sub-page system.
 - `docs/DESIGN-GUIDE.md` — page edge and alignment, words that pop, every text size, the button rules, colours. Check it before adding a style.
-- `docs/IMAGE-SLOTS.md` — every image and video slot: name, size, what it should show.
+- `docs/IMAGE-SLOTS.md` — every picture and the video slot.
+- `docs/SOURCES.md` — every figure on the site, its source, and what was left out.
 - `docs/CHANGELOG.md` — dated log of changes.
-- `docs/SCRIPT-home-v2.txt` — plain-text copy of the approved script (source of truth for words).
+- `docs/SCRIPT-*.txt` — plain-text copies of the approved scripts (source of truth for words). `home-v3` replaces `home-v2`.

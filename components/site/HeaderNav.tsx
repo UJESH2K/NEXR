@@ -1,7 +1,6 @@
 'use client'
 
 import { ArrowLeft, Home } from 'lucide-react'
-import { setCursor, resetCursor } from '@/lib/cursorStore'
 import { useSceneReturn } from '@/lib/useSceneReturn'
 
 /**
@@ -20,10 +19,6 @@ import { useSceneReturn } from '@/lib/useSceneReturn'
 export function HeaderNav() {
   const { topic, goBack, goHome } = useSceneReturn()
 
-  const hoverable = {
-    onMouseEnter: () => setCursor({ active: true }),
-    onMouseLeave: resetCursor,
-  }
 
   return (
     <div
@@ -36,7 +31,6 @@ export function HeaderNav() {
             type="button"
             data-tour="header-back"
             onClick={goBack}
-            {...hoverable}
             aria-label={`Back to ${topic.word}`}
             title={`Back to ${topic.word}`}
             className="header-return-btn"
@@ -51,7 +45,6 @@ export function HeaderNav() {
         type="button"
         data-tour="header-home"
         onClick={goHome}
-        {...hoverable}
         aria-label="Start from the beginning"
         title="Start from the beginning"
         className="header-return-btn"

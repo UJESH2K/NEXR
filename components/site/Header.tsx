@@ -3,12 +3,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, MoveUpRight, X } from 'lucide-react'
 import { HeaderNav } from './HeaderNav'
 import { NavPill, type NavItem } from './NavPill'
-import { SUBPAGE_ACTIONS, SUBPAGE_NAV, isLightRoute } from '@/lib/content/subpages'
+import { FORM_ID, SUBPAGE_ACTIONS, SUBPAGE_NAV, hasOwnForm, isLightRoute } from '@/lib/content/subpages'
+import { glideTo } from '@/lib/glideTo'
+import { useScrollApi } from '@/lib/ScrollProvider'
 import { SubNav } from '@/components/subpage/SubNav'
 import { ROUTES } from '@/lib/routes'
 
@@ -22,6 +24,21 @@ const isActive = (item: NavItem, pathname: string) =>
 export function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const { lenis } = useScrollApi()
+
+  // Sub pages carry the form themselves, so "Let's Connect" never leaves the
+  // page there; anywhere else it goes to the form at the end of the scene.
+  const connect = {
+    href: hasOwnForm(pathname) ? `#${FORM_ID}` : ROUTES.connect,
+    onClick: (event: MouseEvent) => {
+      setOpen(false)
+      const form = hasOwnForm(pathname) ? document.getElementById(FORM_ID) : null
+      if (!form) return
+      event.preventDefault()
+      // After the open menu has let go of the page's scroll.
+      requestAnimationFrame(() => glideTo(form, lenis))
+    },
+  }
 
   // On the home route the header floats over a full-bleed 3D room, so it drops
   // its bar entirely — a rule and a blurred panel across the top would cut the
@@ -57,7 +74,7 @@ export function Header() {
           ? // Over the scene the bar is see-through to the pointer as well as
             // to the eye: the beat navigator shares this row, and an empty
             // header column sitting on top of it used to swallow its hover.
-            'pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
+            'site-header--scene pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
           : // Sub pages: the same floating chrome as the scene, no bar. The
             // empty middle of the row passes clicks through to the page.
             'site-header--framed site-header--light pointer-events-none bg-transparent [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_nav]:pointer-events-auto'
@@ -125,22 +142,10 @@ export function Header() {
       )}
 
       <div className="flex items-center justify-end gap-3">
-        {/* The script names the top-page call to action "Book A Demo", so it
-            reads the same at every width. The label used to grow into "Start a
-            conversation" above 1280px, which was the only reason this carried
-            two spans: at 390px that wording pushed the menu button off the
-            screen entirely, and between 1024 and 1280 it crowded the centred
-            route list. One short label has neither problem. */}
-        {/* Opens the quick-contact popup rather than navigating — see
-            ContactModal. /contact still exists, and is what "book a full
-            demo" inside the popup goes to; this is the fast path for someone
-            who wants to send one line and not visit a whole page to do it. */}
-        {/* Everywhere it goes to the Let's Connect beat; on the scene itself
-            ScrollProvider turns the click into a glide to that beat. */}
         {(
           // The same black button on every route (home-scene.css styles .btn-primary).
           <Link
-            href={ROUTES.connect}
+            {...connect}
             data-tour="header-demo"
             className="btn-primary btn-primary--compact group"
           >
@@ -189,8 +194,7 @@ export function Header() {
                   phone the sheet is where people look for a route to a human. */}
               <li>
                 <Link
-                  href={ROUTES.connect}
-                  onClick={() => setOpen(false)}
+                  {...connect}
                   className="site-sheet__connect block w-full rounded-xl px-4 py-3.5 text-[16px] font-semibold text-ember hover:bg-white/5"
                 >
                   {SUBPAGE_ACTIONS.connect.label}

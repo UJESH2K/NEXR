@@ -3,7 +3,6 @@ import { Caveat, Chakra_Petch, DM_Mono, Dancing_Script, Manrope, Playfair_Displa
 import { CanvasHost } from '@/components/r3f/CanvasHost'
 import { ChromeScrim } from '@/components/site/ChromeScrim'
 import { RouteBackdrop } from '@/components/site/RouteBackdrop'
-import { CursorFollower } from '@/components/ui/cursor-follower'
 import { Curtain } from '@/components/site/Curtain'
 import { Header } from '@/components/site/Header'
 import { SiteFooter } from '@/components/site/SiteFooter'
@@ -13,6 +12,7 @@ import { CONTACT_EMAIL } from '@/lib/contact'
 import { SITE_NAME, SITE_URL, clamp } from '@/lib/seo'
 import './globals.css'
 import './home-scene.css'
+import './subpages.css'
 
 // These CSS variables are what globals.css binds --font-sans/mono/display to.
 const manrope = Manrope({
@@ -90,7 +90,7 @@ const SITE_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NEXR — Mental health support that is easy to reach and meaningful to experience',
+    default: 'NEXR — A space to be yourself, with support that makes a difference.',
     // Pages pass a bare name ("MeloWorld") and get the brand added here, so
     // the suffix is written once instead of on every route.
     template: `%s — ${SITE_NAME}`,
@@ -101,14 +101,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
-    title: 'NEXR — Mental health support that is easy to reach and meaningful to experience',
+    title: 'NEXR — A space to be yourself, with support that makes a difference.',
     description: clamp(SITE_DESCRIPTION),
     url: SITE_URL,
     images: [{ url: '/brand/og.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NEXR — Mental health support that is easy to reach and meaningful to experience',
+    title: 'NEXR — A space to be yourself, with support that makes a difference.',
     description: clamp(SITE_DESCRIPTION),
     images: ['/brand/og.jpg'],
   },
@@ -199,7 +199,6 @@ export default function RootLayout({
         />
         <Curtain />
         <SkipLink />
-        <CursorFollower />
         <ScrollProvider>
           <CanvasHost />
           {/* Sibling of the canvas, not a child of <main>: main carries its own
