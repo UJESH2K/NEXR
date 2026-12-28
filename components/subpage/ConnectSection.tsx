@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Skeleton } from '@/components/ui/Skeleton'
 import { Mail, MapPin, Smartphone } from 'lucide-react'
 import { ConnectForm } from '@/components/site/ConnectForm'
 import { Emphasis } from '@/components/ui/Emphasis'
@@ -35,6 +36,7 @@ export function ConnectSection({ role }: { role?: string }) {
           </ul>
           {picture ? (
             <span className="sp-connect__pic">
+              <Skeleton />
               <Image src={picture} alt="" fill sizes="(min-width: 1024px) 24vw, 80vw" className="sp-cutout" />
             </span>
           ) : null}

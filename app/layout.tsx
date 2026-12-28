@@ -5,8 +5,10 @@ import { ChromeScrim } from '@/components/site/ChromeScrim'
 import { RouteBackdrop } from '@/components/site/RouteBackdrop'
 import { Curtain } from '@/components/site/Curtain'
 import { Header } from '@/components/site/Header'
+import { RouteSkeleton } from '@/components/site/RouteSkeleton'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SkipLink } from '@/components/site/SkipLink'
+import { PICTURE_LOADED } from '@/components/ui/Skeleton'
 import { ScrollProvider } from '@/lib/ScrollProvider'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { SITE_NAME, SITE_URL, clamp } from '@/lib/seo'
@@ -189,6 +191,11 @@ export default function RootLayout({
               "try{history.scrollRestoration='manual'}catch(e){}window.scrollTo(0,0);document.documentElement.dataset.route=location.pathname==='/'?'home':'page'",
           }}
         />
+        {/* Takes a picture's placeholder away when it lands — see Skeleton. */}
+        <script dangerouslySetInnerHTML={{ __html: PICTURE_LOADED }} />
+        <noscript>
+          <style>{'.sk{display:none}'}</style>
+        </noscript>
         {/* The load curtain is server HTML, so it is in the very first paint —
             there is no frame of the site before it. Preloader drives it. */}
         <script
@@ -206,6 +213,7 @@ export default function RootLayout({
           <ChromeScrim />
           <RouteBackdrop />
           <Header />
+          <RouteSkeleton />
           {/* pointer-events-none is load-bearing: on the home route this element
               stretches over the whole canvas, and with default hit testing it
               would swallow every click aimed at a 3D panel. Content that wants

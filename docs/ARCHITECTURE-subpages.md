@@ -55,3 +55,7 @@ Sections: `app/subpages.css`. Tokens, buttons on cream, header pill, related lin
   cream, and the focus ring needs to show on cream. No `.btn-cta`, `.btn-primary` or `.beatpill` rules.
 - Reduced motion turns off the underline, arrow and tick transitions. Focus is a 3px orange-700 ring
   (apricot on espresso).
+
+## Loading
+
+A new picture on a page: put `<Skeleton />` directly before its `<Image>`, inside the same `position: relative` box (`Picture` and `Cutout` in Blocks.tsx already do). A new page whose first screen has words left and picture right: add its address to `SIDE` in `RouteSkeleton.tsx`.

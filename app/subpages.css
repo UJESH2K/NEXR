@@ -84,6 +84,12 @@
 
 /* ── pictures ─────────────────────────────────────────────────────────── */
 .sp-picture__img { transition: scale 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+/* Placeholders behind cut-outs take the picture's own footing, not the whole box. */
+:is(.sp-clay, .sp-hero__point, .sp-tile__model, .sp-step__pic, .sp-connect__pic) > .sk { inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; border-radius: 1.4rem; }
+:is(.sp-hero__figure, .sp-hero__art, .sp-thoughts__person) > .sk { border-radius: 1.75rem; }
+/* The coloured panel is placeholder enough. */
+.sp-col__pic > .sk { display: none; }
+.sp-lens__view .sk { color: var(--cream-100, #f4e8d5); }
 .sp-cutout { object-fit: contain; object-position: 50% 100%; }
 
 /* ── hero ─────────────────────────────────────────────────────────────────
@@ -865,6 +871,7 @@
   .sp-clays li { text-align: left; }
   .sp-clay, .sp-trail .sp-clay { width: 100%; height: 6rem; }
   .sp-clay .sp-cutout { object-position: 0 100%; }
+  .sp-clay > .sk { margin: 0; }
   .sp-clays__title, .sp-trail .sp-clays__title { margin: 0.7rem 0 0; font-size: 1.16rem; line-height: 1.2; text-wrap: wrap; }
   .sp-clays__title .sp-step__num { margin-right: 0.3em; }
   .sp-clays__text, .sp-trail .sp-clays__text { margin: 0.3rem 0 0; max-width: none; line-height: 1.45; }

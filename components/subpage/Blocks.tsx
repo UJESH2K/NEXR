@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
+import { Skeleton } from '@/components/ui/Skeleton'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react'
 
@@ -78,7 +79,10 @@ function Picture({ src, sizes, className = '', focus }: { src?: string; sizes: s
   return (
     <div className={`sp-picture ${className}`}>
       {file ? (
-        <Image src={file} alt="" fill sizes={sizes} style={{ objectPosition: focus }} className="sp-picture__img" />
+        <>
+          <Skeleton />
+          <Image src={file} alt="" fill sizes={sizes} style={{ objectPosition: focus }} className="sp-picture__img" />
+        </>
       ) : (
         <p className="sp-picture__todo">{'// Image'}</p>
       )}
@@ -111,7 +115,10 @@ function Cutout({ src, sizes, className = '', priority }: { src: string; sizes: 
   return (
     <span className={className}>
       {file ? (
-        <Image src={file} alt="" fill sizes={sizes} priority={priority} className="sp-cutout" />
+        <>
+          <Skeleton />
+          <Image src={file} alt="" fill sizes={sizes} priority={priority} className="sp-cutout" />
+        </>
       ) : (
         <span className="sp-picture__todo">{'// Image'}</span>
       )}
@@ -488,7 +495,10 @@ export function Steps({ block }: { block: StepsBlock }) {
               <li key={step.label} className="sp-step">
                 <div className="sp-step__pic">
                   {file ? (
-                    <Image src={file} alt="" fill sizes="(min-width: 900px) 18vw, 80vw" className="sp-step__img" />
+                    <>
+                      <Skeleton />
+                      <Image src={file} alt="" fill sizes="(min-width: 900px) 18vw, 80vw" className="sp-step__img" />
+                    </>
                   ) : (
                     <p className="sp-picture__todo">{'// Image'}</p>
                   )}

@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { Skeleton } from '@/components/ui/Skeleton'
 import { Eye } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -62,6 +63,7 @@ export function Lens({ start, scenes, end }: { start: string; scenes: Scene[]; e
         </svg>
         <span className="sp-lens__shell" />
         <span className="sp-lens__view">
+          <Skeleton />
           {scenes.map((scene, i) =>
             scene.src ? (
               <Image

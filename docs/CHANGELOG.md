@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session: what changed, where, and who supplied the words.
 
+## 2026-12-28: loading skeletons
+
+- **Pictures** on the inner pages have a quiet placeholder (`components/ui/Skeleton.tsx`). It shows only after 0.3 s of waiting and goes the moment the picture lands. No library, no React work: one listener in `app/layout.tsx`.
+- **Page changes**: if a click takes longer than 0.18 s, the outline of the next page's first screen stands in (`components/site/RouteSkeleton.tsx`). On a normal connection it never shows. The way to the home page uses the same opening line as before.
+- Not used where nothing is waited for: words, buttons, menus and the form are in the HTML already.
+- Corrected: on a very slow phone the opening screen left after 7 s and showed the footer before the site was there (now 25 s, only if the script never comes). Inner pages no longer start with a dark frame.
+- No Redis: every page is built in advance and there is no database or API to cache. Worth another look with a form backend, logins or bookings.
+
 ## 2026-12-25: larger college building
 
 - Colleges, first screen on computers: the building is about 14% larger. Phones unchanged (it already fills the width there).

@@ -2,6 +2,7 @@
 
 import { whole } from '@/components/ui/Emphasis'
 import Image from 'next/image'
+import { Skeleton } from '@/components/ui/Skeleton'
 import type { PointerEvent, ReactNode } from 'react'
 
 /**
@@ -36,6 +37,7 @@ export function WorldCard({ title, text, src, focus, wide, words = 'light', sky 
 }) {
   return (
     <article className="world-card" data-words={words} data-wide={wide || undefined} style={{ backgroundColor: sky }} onPointerMove={look} onPointerLeave={rest}>
+      {src ? <Skeleton /> : null}
       {src ? (
         <Image
           src={src}
